@@ -1,15 +1,24 @@
 /* Draaitafel service worker: snel opstarten en blijven werken bij slechte wifi.
-   De pagina komt meteen uit de cache; op de achtergrond wordt de nieuwste versie opgehaald.
+   De pagina en de liedjes (songs.js) komen meteen uit de cache; op de achtergrond wordt de nieuwste versie opgehaald.
    Is er een nieuwe versie, dan krijgt de pagina een seintje om te herladen. */
 const CACHE='draaitafel-v1';
 const STATIC=/^https:\/\/(unpkg\.com|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
-self.addEventListener('install',e=>{self.skipWaiting()});
+const LOCAL=['songs.js','jonb.js'];
+const isLocal=url=>url.origin===self.location.origin&&LOCAL.some(f=>url.pathname.endsWith('/'+f));
+const tell=async()=>{const cl=await self.clients.matchAll({type:'window'});cl.forEach(x=>x.postMessage({t:'dt-update'}))};
+self.addEventListener('install',e=>{self.skipWaiting();
+  e.waitUntil((async()=>{try{const c=await caches.open(CACHE);await Promise.all(LOCAL.map(async f=>{const u=new URL(f,self.registration.scope).href;const r=await fetch(u,{cache:'no-store'});if(r&&r.ok)await c.put(u,r)}))}catch(err){}})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim()})())});
 async function fresh(req,c,old){try{const r=await fetch(req,{cache:'no-store'});if(r&&r.ok){const txt=await r.clone().text();await c.put('page',new Response(txt,{headers:{'content-type':'text/html; charset=utf-8'}}));
-  if(old&&old!==txt){const cl=await self.clients.matchAll({type:'window'});cl.forEach(x=>x.postMessage({t:'dt-update'}))}}return r}catch(e){return null}}
+  if(old&&old!==txt)await tell()}return r}catch(e){return null}}
+async function freshLocal(url,c,old){try{const r=await fetch(url.href,{cache:'no-store'});if(r&&r.ok){const txt=await r.clone().text();await c.put(url.href,new Response(txt,{headers:{'content-type':'text/javascript; charset=utf-8'}}));
+  if(old&&old!==txt)await tell()}return r}catch(e){return null}}
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);
   if(req.mode==='navigate'&&url.origin===self.location.origin){e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match('page');
     if(hit){const old=await hit.clone().text();e.waitUntil(fresh(req,c,old));return hit}
     const r=await fresh(req,c,null);return r||new Response('Offline',{status:503})})());return}
+  if(isLocal(url)){e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match(url.href);
+    if(hit){const old=await hit.clone().text();e.waitUntil(freshLocal(url,c,old));return hit}
+    const r=await freshLocal(url,c,null);return r||Response.error()})());return}
   if(STATIC.test(req.url)){e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match(req);if(hit)return hit;
     try{const r=await fetch(req);if(r&&(r.ok||r.type==='opaque'))c.put(req,r.clone());return r}catch(err){return hit||Response.error()}})())}});
