@@ -334,6 +334,10 @@ h1,h2,h3,h4,.hd{font-family:var(--hd)}
 .links a{flex:1;text-align:center;padding:12px;border-radius:14px;font-weight:800;text-decoration:none;color:#fff;font-size:.95rem}
 .sp{background:#1db954}.dzl{background:#a238ff}
 .hostctl{display:flex;gap:8px;margin-top:auto}
+.nowp{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0;color:var(--mute);font:700 .95rem var(--bd)}.nowp .mini-vinyl{font-size:84px}
+.nowp+.hostctl{margin-top:0}
+.eqm{display:flex;gap:4px;align-items:flex-end;height:22px}.eqm i{width:5px;height:30%;border-radius:3px;background:var(--cyan);animation:eqm .7s ease-in-out infinite alternate}.eqm i:nth-child(2){animation-duration:.5s;background:var(--pink)}.eqm i:nth-child(3){animation-duration:.9s;background:var(--yel)}.eqm i:nth-child(4){animation-duration:.6s;background:var(--pink)}.eqm i:nth-child(5){animation-duration:.8s}
+@keyframes eqm{to{height:100%}}
 .hostctl .btn{flex:1;font-size:.9rem;padding:12px}
 .mini-tl{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 .mini-tl .tcard{flex:none;flex-direction:column;align-items:flex-start;gap:2px;width:122px;padding:8px 10px;border-left:0;border-top:6px solid var(--c)}
@@ -588,7 +592,10 @@ body.wizmode .reactbar{display:none}
 .modeinfo{border:2px solid color-mix(in srgb,var(--yel) 60%,transparent);background:color-mix(in srgb,var(--yel) 7%,transparent)}
 .mihead{display:flex;gap:12px;align-items:flex-start}.mihead>span{font-size:2.4rem;line-height:1}.mihead b{font-size:1.1rem}.mihead p{margin:4px 0 0;color:var(--mute);font-size:.88rem;line-height:1.35}
 .wnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
-.wnav .btn{flex:none;min-width:110px}.wnav #poolinfo{flex:1;text-align:center;margin:0}
+.wnav .btn{flex:none;min-width:110px}
+.wmode{flex:1;min-width:0;display:flex;gap:9px;align-items:center;text-align:left;color:var(--ink);background:rgba(20,10,40,.92);border:1px solid var(--yel);border-radius:14px;padding:7px 10px;font-family:var(--bd)}
+.wmode>span{font-size:1.6rem;line-height:1;flex:none}.wmode b{display:block;font-size:.88rem;line-height:1.15}.wmode b i{font-style:normal;color:var(--mute);font-weight:400}
+.wmode small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);font-size:.72rem;line-height:1.2;margin-top:1px}.wnav #poolinfo{flex:1;text-align:center;margin:0}
 .wnav #startBtn,.wnav #wnext{margin-left:auto}
 details.look summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style:none}details.look summary::after{content:' ▾';color:var(--mute)}details.look[open] summary::after{content:' ▴'}
 .dots i{display:inline-block;width:.5em;height:.5em;margin:0 .1em;border-radius:50%;background:currentColor;animation:dot 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
@@ -862,7 +869,7 @@ quickLbl:"⚡ Snelvuur-ronde",quickOff:"Uit",quickEvery:"elke {n} rondes",bingoS
 yourTeam:"Jouw team",inGame:"Je zit erin!",waitLeader:"Wachten tot de spelleider start…",waitLeaderNext:"Wachten op de spelleider…",poolN:"💿 <b>{n}</b> nummers in de mix",start:"Start het spel",
 pressTvFirst:"📺 Druk eerst op OK op de TV, anders is er geen geluid",
 teamTip:"👥 Overleg met je team · wie eerst tikt, beslist",teamChose:"👥 {n} heeft gekozen voor je team",
-placeTip:"Tik op de juiste plek in je tijdlijn",placeBtn:"Leg neer",placeHere:"🎵 Hier leggen",here:"Hier",before:"⬆ Vóór {y}",after:"⬇ Na {y}",between:"↕ Tussen {a} en {b}",
+placeTip:"Tik op de juiste plek in je tijdlijn",listenTv:"Luister naar de tv",placeBtn:"Leg neer",placeHere:"🎵 Hier leggen",here:"Hier",before:"⬆ Vóór {y}",after:"⬇ Na {y}",between:"↕ Tussen {a} en {b}",
 placedBonus:"📍 Gelegd! Nu de bonusvraag:",idk:"Geen idee",bonusPts:"Goed = +1 🪙 · snelste goed = +2 🪙",ready:"Klaar!",readyWait:"Wachten op de anderen…",replay:"Opnieuw",skipSong:"Ander nummer",
 yourStart:"Je startkaart",yourStartSub:"Dit jaar ligt al in je tijdlijn",yourTimeline:"Jouw tijdlijn",rescueBtn:"🛟 Red deze kaart voor 3 🪙",
 goodPlace:"🃏 Goed gelegd!",rescued:"🛟 Kaart gered!",missedV:"❌ Ernaast!",tooLate:"⏱ Te laat!",
@@ -942,7 +949,7 @@ quickLbl:"⚡ Rapid-fire round",quickOff:"Off",quickEvery:"every {n} rounds",bin
 yourTeam:"Your team",inGame:"You're in!",waitLeader:"Waiting for the game leader to start…",waitLeaderNext:"Waiting for the game leader…",poolN:"💿 <b>{n}</b> songs in the mix",start:"Start the game",
 pressTvFirst:"📺 Press OK on the TV first, or there will be no sound",
 teamTip:"👥 Talk it over with your team · first tap decides",teamChose:"👥 {n} chose for your team",
-placeTip:"Tap the right spot in your timeline",placeBtn:"Place it",placeHere:"🎵 Place here",here:"Here",before:"⬆ Before {y}",after:"⬇ After {y}",between:"↕ Between {a} and {b}",
+placeTip:"Tap the right spot in your timeline",listenTv:"Listen to the TV",placeBtn:"Place it",placeHere:"🎵 Place here",here:"Here",before:"⬆ Before {y}",after:"⬇ After {y}",between:"↕ Between {a} and {b}",
 placedBonus:"📍 Placed! Now the bonus question:",idk:"No idea",bonusPts:"Right = +1 🪙 · fastest right = +2 🪙",ready:"Done!",readyWait:"Waiting for the others…",replay:"Replay",skipSong:"Other song",
 yourStart:"Your starting card",yourStartSub:"This year is already in your timeline",yourTimeline:"Your timeline",rescueBtn:"🛟 Save this card for 3 🪙",
 goodPlace:"🃏 Nailed it!",rescued:"🛟 Card saved!",missedV:"❌ Missed!",tooLate:"⏱ Too late!",
@@ -3364,11 +3371,16 @@ function hostLobby(){return `<div class="wiz"><div id="wsteps" class="wsteps"></
     <div class="sec" id="secTeam"><h3>${t('yourTeam')}</h3><div id="steam" class="chipset"></div></div>
     <div class="sec"><h3>${t('players')}</h3><div id="pman" class="pman"></div><p class="small">${t('manageTip')}</p></div>
     <details class="sec look"><summary>🎨 ${t('lookSound')}</summary><h4>${t('theme')}</h4><div id="stheme" class="chipset"></div><h4>${t('language')}</h4><div id="slang" class="chipset"></div><h4>${t('sound')}</h4><div id="svoice" class="chipset"></div><h4>🔊 ${t('volLbl')}</h4><div id="svol" class="chipset"></div><h4>📺 ${t('textSize')}</h4><div id="stext" class="chipset"></div></details></div>
-  <div class="wnav"><button class="btn ghost" id="wback" data-act="wback">← ${t('wBack')}</button><span id="poolinfo" class="small"></span><button class="btn" id="wnext" data-act="wnext">${t('wNext')} →</button><button class="btn" id="startBtn" data-act="start" hidden>▶ ${t('start')}</button></div></div>`}
+  <div class="wnav"><button class="btn ghost" id="wback" data-act="wback">← ${t('wBack')}</button><button class="wmode" id="wmode" data-act="wmode" hidden></button><span id="poolinfo" class="small"></span><button class="btn" id="wnext" data-act="wnext">${t('wNext')} →</button><button class="btn" id="startBtn" data-act="start" hidden>▶ ${t('start')}</button></div></div>`}
 function wizShow(v){const st=P.step||1;document.querySelectorAll('.wpane').forEach(e=>{e.hidden=+e.dataset.step!==st});
   const bk=document.getElementById('wback'),nx=document.getElementById('wnext'),sb=document.getElementById('startBtn');
-  if(bk)bk.style.visibility=st>1?'visible':'hidden';if(nx)nx.hidden=st===3;if(sb)sb.hidden=st!==3;
-  const s=v&&v.settings;if(!s)return;const e=document.getElementById('wsteps');if(!e)return;
+  if(bk)bk.hidden=st<=1;if(nx)nx.hidden=st===3;if(sb)sb.hidden=st!==3;
+  const s=v&&v.settings;
+  /* stap 1: de gekozen spelvorm met uitleg staat vast onderaan, je hoeft er niet voor te scrollen; tik = naar de instellingen */
+  const wm=document.getElementById('wmode'),pi=document.getElementById('poolinfo');
+  if(wm){wm.hidden=st!==1||!s;if(s&&st===1)wm.innerHTML=`<span>${modeEm(s.mode)}</span><div><b>${t('m_'+s.mode)} <i>⚙︎</i></b><small>${t('md_'+s.mode)}</small></div>`}
+  if(pi)pi.hidden=st===1;
+  if(!s)return;const e=document.getElementById('wsteps');if(!e)return;
   const sum=[`${modeEm(s.mode)} ${t('m_'+s.mode)}`,`🎵 ${s.src==='live'?(v.live?esc(v.live.name):'—'):v.pool}`,`👥 ${v.players.length}`];
   e.innerHTML=[1,2,3].map(n=>`<button class="wst ${n===st?'on':''} ${n<st?'done':''}" data-act="wstep" data-v="${n}"><i>${n<st?'✓':n}</i><b>${t('wStep'+n)}</b><small>${sum[n-1]}</small></button>`).join('')}
 function setStep(n){P.step=Math.max(1,Math.min(3,n));wizShow(P.v);try{window.scrollTo(0,0)}catch(e){}send({t:'hstep',n:P.step})}
@@ -3388,7 +3400,7 @@ function roundPhone(v){const H=v.me.host,u=v.unit,a=v.ans||{},m=v.mode,me=v.me;
   const bar='<div class="pbarw"><div id="pbar"></div></div>';
   const waiting=(em,h)=>`${bar}${byNote(a.byName)}<div class="hero"><div class="em">${em}</div><h2>${h}</h2><p>${t('readyWait')}</p></div><div class="sec"><div id="ppl" class="plist"></div></div>`;
   if(m==='hitster'){
-    if(a.slot==null)return `<div><h2>${t('askYearH')}</h2><p>${t('placeTip')}</p></div>${teamNote}${bar}<div class="tl">${placeTL(u.timeline)}</div><button class="btn big" id="placeBtn" data-act="place" disabled>${t('placeBtn')}</button>${H?hostCtl():''}`;
+    if(a.slot==null)return `<div><h2>${t('askYearH')}</h2><p>${t('placeTip')}</p></div>${teamNote}${bar}<div class="tl">${placeTL(u.timeline)}</div><button class="btn big" id="placeBtn" data-act="place" disabled>${t('placeBtn')}</button><div class="nowp"><span class="mini-vinyl"></span><span class="eqm"><i></i><i></i><i></i><i></i><i></i></span><b>${t('listenTv')}</b></div>${H?hostCtl():''}`;
     if(a.bonus==null)return `${bar}${byNote(a.byName)}<div><p>${t('placedBonus')}</p><h2>${v.q.type==='title'?t('whatTitle'):t('whoSings')}</h2></div><div class="opts">${optBtns(v.q.options,'bonus',null)}</div><button class="btn ghost" data-act="bonus" data-v="">🤷 ${t('idk')}</button><p class="small center">${t('bonusPts')}</p>${H?hostCtl():''}`;
     return waiting('🎧',t('ready'))+(H?hostCtl():'')}
   if(m==='year'){
@@ -3693,6 +3705,7 @@ function phoneClick(e){keepAwake();const b=e.target.closest&&e.target.closest('[
   case 'lclear':send({t:'lclear'});return;
   case 'wnext':setStep((P.step||1)+1);return;
   case 'wback':setStep((P.step||1)-1);return;
+  case 'wmode':{const e=document.getElementById('sminfo');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'center'});return}
   case 'wstep':setStep(+b.dataset.v);return;
   case 'start':if(v&&!v.tvReady){const w=document.getElementById('tvwarn');if(w)w.innerHTML=`<div class="lost">${t('pressTvFirst')}</div>`}send({t:'start'});b.disabled=true;setTimeout(()=>{b.disabled=false},3000);return;
   case 'pause':send({t:'pause'});return;
