@@ -459,6 +459,19 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .rate div{display:flex;gap:6px}
 .rate button{font-size:2.1rem;background:none;border:0;color:rgba(255,255,255,.25);transition:transform .1s,color .1s;padding:0 2px}
 .rate button.on{color:var(--yel);transform:scale(1.1)}
+.favnote{color:var(--mute);font-size:.78rem;min-height:1.2em}
+#favov{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:max(14px,env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
+.favbox{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.favhead{display:flex;align-items:center;gap:10px}.favhead h2{margin:0;flex:none}.favhead small{flex:1;color:var(--mute)}
+.favlist{display:flex;flex-direction:column}
+.favrow{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);text-align:left}
+.favrow>b{flex:none;width:2.9em;font:800 .95rem var(--hd);color:var(--yel)}
+.favrow>span{flex:1;min-width:0;font-weight:700;font-size:.95rem;line-height:1.2}
+.favrow small{display:block;color:var(--mute);font-weight:400;font-size:.8rem}
+.favrow a{flex:none;font-size:.7rem;font-weight:800;color:#fff;text-decoration:none;padding:7px 8px;border-radius:9px}
+.favrow a.sp{background:#1db954}.favrow a.dzl{background:#a238ff}
+.favrow button{flex:none;border:0;background:none;color:var(--mute);font-size:1rem;padding:6px}
+.favbtn small{font-size:.62rem;margin-left:3px;font-weight:800}
 .rejoin{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--grn);background:rgba(62,224,143,.12);border-radius:16px;padding:12px;color:var(--ink);animation:pop .5s both}
 .rejoin .em{font-size:2rem}.rejoin b{display:block}.rejoin small{color:var(--mute)}.rejoin .go{margin-left:auto;font-size:1.4rem;color:var(--grn)}
 .lostov{position:fixed;inset:0;z-index:60;background:rgba(11,6,24,.9);display:grid;place-items:center;padding:20px}
@@ -869,7 +882,7 @@ quickLbl:"⚡ Snelvuur-ronde",quickOff:"Uit",quickEvery:"elke {n} rondes",bingoS
 yourTeam:"Jouw team",inGame:"Je zit erin!",waitLeader:"Wachten tot de spelleider start…",waitLeaderNext:"Wachten op de spelleider…",poolN:"💿 <b>{n}</b> nummers in de mix",start:"Start het spel",
 pressTvFirst:"📺 Druk eerst op OK op de TV, anders is er geen geluid",
 teamTip:"👥 Overleg met je team · wie eerst tikt, beslist",teamChose:"👥 {n} heeft gekozen voor je team",
-placeTip:"Tik op de juiste plek in je tijdlijn",listenTv:"Luister naar de tv",placeBtn:"Leg neer",placeHere:"🎵 Hier leggen",here:"Hier",before:"⬆ Vóór {y}",after:"⬇ Na {y}",between:"↕ Tussen {a} en {b}",
+placeTip:"Tik op de juiste plek in je tijdlijn",placeBtn:"Leg neer",placeHere:"🎵 Hier leggen",here:"Hier",before:"⬆ Vóór {y}",after:"⬇ Na {y}",between:"↕ Tussen {a} en {b}",
 placedBonus:"📍 Gelegd! Nu de bonusvraag:",idk:"Geen idee",bonusPts:"Goed = +1 🪙 · snelste goed = +2 🪙",ready:"Klaar!",readyWait:"Wachten op de anderen…",replay:"Opnieuw",skipSong:"Ander nummer",
 yourStart:"Je startkaart",yourStartSub:"Dit jaar ligt al in je tijdlijn",yourTimeline:"Jouw tijdlijn",rescueBtn:"🛟 Red deze kaart voor 3 🪙",
 goodPlace:"🃏 Goed gelegd!",rescued:"🛟 Kaart gered!",missedV:"❌ Ernaast!",tooLate:"⏱ Te laat!",
@@ -949,7 +962,7 @@ quickLbl:"⚡ Rapid-fire round",quickOff:"Off",quickEvery:"every {n} rounds",bin
 yourTeam:"Your team",inGame:"You're in!",waitLeader:"Waiting for the game leader to start…",waitLeaderNext:"Waiting for the game leader…",poolN:"💿 <b>{n}</b> songs in the mix",start:"Start the game",
 pressTvFirst:"📺 Press OK on the TV first, or there will be no sound",
 teamTip:"👥 Talk it over with your team · first tap decides",teamChose:"👥 {n} chose for your team",
-placeTip:"Tap the right spot in your timeline",listenTv:"Listen to the TV",placeBtn:"Place it",placeHere:"🎵 Place here",here:"Here",before:"⬆ Before {y}",after:"⬇ After {y}",between:"↕ Between {a} and {b}",
+placeTip:"Tap the right spot in your timeline",placeBtn:"Place it",placeHere:"🎵 Place here",here:"Here",before:"⬆ Before {y}",after:"⬇ After {y}",between:"↕ Between {a} and {b}",
 placedBonus:"📍 Placed! Now the bonus question:",idk:"No idea",bonusPts:"Right = +1 🪙 · fastest right = +2 🪙",ready:"Done!",readyWait:"Waiting for the others…",replay:"Replay",skipSong:"Other song",
 yourStart:"Your starting card",yourStartSub:"This year is already in your timeline",yourTimeline:"Your timeline",rescueBtn:"🛟 Save this card for 3 🪙",
 goodPlace:"🃏 Nailed it!",rescued:"🛟 Card saved!",missedV:"❌ Missed!",tooLate:"⏱ Too late!",
@@ -1081,7 +1094,7 @@ heardN:"🔁 {h} van ~{n} nummers al eens gehoord. Die komen pas terug als de re
 kick:"Verwijderen",kickSure:"Zeker?",makeHost:"Spelleider maken",kickedT:"Je bent uit het spel gehaald",kickedSub:"De spelleider heeft je verwijderd.",rejoinAgain:"Opnieuw meedoen",
 manageTip:"👑 = spelleider maken · ✖ = verwijderen (2× tikken)",you:"jij",
 textSize:"Tekstgrootte op tv",ts_S:"Klein",ts_M:"Normaal",ts_L:"Groot",
-share:"Uitslag delen",shareTitle:"Uitslag Draaitafel",shareSaved:"Afbeelding opgeslagen"
+share:"Uitslag delen",favTip:"4 of 5 sterren = bewaard in je lijst ❤️",favIn:"❤️ Bewaard in je lijst",favTitle:"Mijn lijst",favEmpty:"Nog niets bewaard. Geef een nummer 4 of 5 sterren en het komt hier te staan.",favN:"{n} liedjes",favShare:"Deel of kopieer de lijst",favCopied:"Lijst gekopieerd ✓",favTonight:"Vanavond bewaard",favClose:"Sluiten",shareTitle:"Uitslag Draaitafel",shareSaved:"Afbeelding opgeslagen"
 },
 vl:{
 md_board:"Race over het bord: elke beurt een andere muziekuitdaging. Hoe beter ge scoort, hoe verder uw pion gaat.",
@@ -1109,7 +1122,7 @@ heardN:"🔁 {h} of ~{n} songs already heard. They only come back once the rest 
 kick:"Remove",kickSure:"Sure?",makeHost:"Make game leader",kickedT:"You were removed from the game",kickedSub:"The game leader removed you.",rejoinAgain:"Join again",
 manageTip:"👑 = make game leader · ✖ = remove (tap twice)",you:"you",
 textSize:"Text size on TV",ts_S:"Small",ts_M:"Normal",ts_L:"Large",
-share:"Share results",shareTitle:"Draaitafel results",shareSaved:"Image saved"
+share:"Share results",favTip:"4 or 5 stars = saved to your list ❤️",favIn:"❤️ Saved to your list",favTitle:"My list",favEmpty:"Nothing saved yet. Give a song 4 or 5 stars and it shows up here.",favN:"{n} songs",favShare:"Share or copy the list",favCopied:"List copied ✓",favTonight:"Saved tonight",favClose:"Close",shareTitle:"Draaitafel results",shareSaved:"Image saved"
 }};
 Object.assign(I18N.nl,I18N_ADD5.nl);Object.assign(I18N.vl,I18N_ADD5.nl,I18N_ADD5.vl);Object.assign(I18N.en,I18N_ADD5.en);
 
@@ -3331,7 +3344,7 @@ function joinHTML(){const back=sessOk&&SESS.name&&!P.connecting?`<button class="
   ${P.urlCode?'':`<label for="jcode">${t('codeLbl')}</label><input id="jcode" class="codein" maxlength="4" autocomplete="off" autocapitalize="characters" value="${esc(P.code)}">`}
   <label for="jname">${t('nameLbl')}</label><input id="jname" maxlength="14" autocomplete="nickname" value="${esc(P.name)}" placeholder="${t('namePh')}">
   <label>${t('iconLbl')}</label><div class="emojis">${EMOJIS.map(e=>`<button class="${e===P.emoji?'on':''}" data-act="emoji" data-v="${e}">${e}</button>`).join('')}</div>
-  <button class="btn big" data-act="join" ${P.connecting?'disabled':''}>${P.connecting?t('connectingBtn'):t('join')}</button><p class="status">${esc(P.status)}</p><p class="small center">${t('installTip')}</p></div>`}
+  <button class="btn big" data-act="join" ${P.connecting?'disabled':''}>${P.connecting?t('connectingBtn'):t('join')}</button><p class="status">${esc(P.status)}</p>${FAV.all().length?`<button class="btn ghost" data-act="favs">❤️ ${t('favTitle')} (${FAV.all().length})</button>`:''}<p class="small center">${t('installTip')}</p></div>`}
 function placeTL(tl){let h='';for(let i=0;i<=tl.length;i++){
   const l=tl.length===0?t('here'):i===0?t('before',{y:tl[0].year}):i===tl.length?t('after',{y:tl[i-1].year}):t('between',{a:tl[i-1].year,b:tl[i].year});
   h+=`<button class="slot" data-act="slot" data-i="${i}" data-l="${esc(l)}">${esc(l)}</button>`;
@@ -3350,7 +3363,20 @@ function repCopyOld(tx){try{const a=document.createElement('textarea');a.value=t
 const optBtns=(opts,act,mine,vals)=>opts.map((o,i)=>{const val=vals?vals[i]:o;return `<button class="opt o${i%4} ${mine!=null?(String(mine)===String(val)?'picked':'dim'):''}" data-act="${act}" data-v="${esc(val)}" ${mine!=null?'disabled':''}><span class="ltr">${'ABCDEF'[i]}</span><span>${esc(o)}</span></button>`}).join('');
 const songLinks=s=>`<div class="links"><a class="sp" target="_blank" rel="noopener" href="${spot(s)}">▶ Spotify</a><a class="dzl" target="_blank" rel="noopener" href="${dzr(s)}">▶ Deezer</a></div>`;
 const songCard=s=>`<div class="songcard">${s.cover?`<img src="${esc(s.cover)}" alt="" onerror="this.remove()">`:''}<div><div class="y">${s.year||'♪'}</div><div class="t">${esc(s.title)}</div><div class="a">${esc(s.artist)}</div></div></div>`;
-const starsHTML=mine=>`<div class="rate"><small>${t('rateQ')}</small><div>${[1,2,3,4,5].map(n=>`<button class="${mine&&n<=mine?'on':''}" data-act="rate" data-v="${n}">★</button>`).join('')}</div></div>`;
+const starsHTML=mine=>`<div class="rate"><small>${t('rateQ')}</small><div>${[1,2,3,4,5].map(n=>`<button class="${mine&&n<=mine?'on':''}" data-act="rate" data-v="${n}">★</button>`).join('')}</div><small id="favnote" class="favnote">${mine>=4?t('favIn'):t('favTip')}</small></div>`;
+/* ---------- mijn lijst: liedjes die je 4 of 5 sterren gaf, bewaard op deze telefoon ---------- */
+const FAV={
+  all(){const L=store.get('dt_favs',[]);return Array.isArray(L)?L:[]},
+  put(sg,stars){if(!sg||!sg.title)return;const k=norm(sg.title)+'|'+norm(sg.artist||'');const L=FAV.all().filter(x=>x.k!==k);if(stars>=4)L.unshift({k,t:String(sg.title),a:String(sg.artist||''),y:sg.year||'',s:stars,d:Date.now()});store.set('dt_favs',L.slice(0,300))},
+  del(k){store.set('dt_favs',FAV.all().filter(x=>x.k!==k))},
+  tonight(){return FAV.all().filter(x=>Date.now()-x.d<6*3600e3)},
+  row(x,del){const o={title:x.t,artist:x.a};return `<div class="favrow"><b>${x.y||'♪'}</b><span>${esc(x.t)}<small>${esc(x.a)}</small></span><a class="sp" target="_blank" rel="noopener" href="${spot(o)}">Spotify</a><a class="dzl" target="_blank" rel="noopener" href="${dzr(o)}">Deezer</a>${del?`<button data-act="favdel" data-v="${esc(x.k)}" aria-label="✕">✕</button>`:''}</div>`},
+  text(){return FAV.all().map(x=>`${x.t} — ${x.a}${x.y?' ('+x.y+')':''}`).join('\n')},
+  open(){let o=document.getElementById('favov');if(!o){o=document.createElement('div');o.id='favov';document.body.appendChild(o)}const L=FAV.all();
+    o.innerHTML=`<div class="favbox"><div class="favhead"><h2>❤️ ${t('favTitle')}</h2><small>${t('favN',{n:L.length})}</small><button class="pzbtn" data-act="favclose" aria-label="${t('favClose')}">✕</button></div>${L.length?`<div class="favlist">${L.map(x=>FAV.row(x,true)).join('')}</div><button class="btn big cyan" data-act="favshare">📤 ${t('favShare')}</button>`:`<p class="center">${t('favEmpty')}</p>`}<button class="btn ghost" data-act="favclose">${t('favClose')}</button></div>`;o.hidden=false},
+  close(){const o=document.getElementById('favov');if(o)o.hidden=true},
+  btn(){const n=FAV.all().length;return n?`<button class="pzbtn favbtn" data-act="favs">❤️<small>${n}</small></button>`:''}
+};
 function scalePhone(sc,target,id){return `<div class="pscale"><div class="psbar">${target!=null?`<i class="pband" style="left:${Math.max(0,target-12)}%;width:${Math.min(100,target+12)-Math.max(0,target-12)}%"></i><b class="ptgt" style="left:${target}%"></b>`:''}${id?`<b class="pguess" id="${id}" style="left:${P.vpos}%"></b>`:''}</div><div class="sclbl"><span>⬅ ${esc(sc[0])}</span><span>${esc(sc[1])} ➡</span></div></div>`}
 function hostLobby(){return `<div class="wiz"><div id="wsteps" class="wsteps"></div><div id="tvwarn"></div>
   <div class="wpane" data-step="1"><h2 class="wtitle">${t('wiz1T')}</h2>
@@ -3387,13 +3413,13 @@ function setStep(n){P.step=Math.max(1,Math.min(3,n));wizShow(P.v);try{window.scr
 function guestLobby(v){return `<div class="hero"><div class="em">${v.me.emoji}</div><h2>${t('inGame')}</h2><p>${t('waitLeader')}</p></div><div class="sec"><div id="lobsum"></div></div><div class="sec" id="secTour" hidden><h3>🎸 ${t('tourPickG')}</h3><p class="small">${t('tourPickTip')}</p><div id="stgen" class="chipset"></div><div id="stband" class="small"></div></div>
   <div class="sec" id="secTeam"><h3>${t('yourTeam')}</h3><div id="steam" class="chipset"></div></div><div class="sec"><h3>${t('players')}</h3><div id="ppl" class="plist"></div></div><div class="sec"><h3>🙋 ${t('wishT')}</h3><p class="small">${t('wishTip')}</p><div id="wishg" class="wishg"></div></div>${sndBar()}`}
 const sndBar=()=>`<div class="sec sndsec"><h3>🎺 ${t('sndLbl')}</h3><div class="sndbar">${[['horn','📯'],['drum','🥁'],['clap','👏'],['aww','😮']].map(([k,e])=>`<button data-act="snd" data-v="${k}">${e}</button>`).join('')}</div></div>`;
-function topBar(v){const me=v.me,u=v.unit;if(!u)return `<div class="ptop" style="--c:${me.color}"><span class="me">${me.emoji} ${esc(me.name)}${me.host?' 👑':''}</span></div>`;
+function topBar(v){const me=v.me,u=v.unit;if(!u)return `<div class="ptop" style="--c:${me.color}"><span class="me">${me.emoji} ${esc(me.name)}${me.host?' 👑':''}</span><span style="flex:1"></span>${FAV.btn()}</div>`;
   const right=v.baseMode==='board'?`<span class="cn">📍 <b id="ppos">${(u.pos||0)+1}</b>/${v.boardLen}${u.boost?' ⚡':''}</span>`:v.cardMode?`<span class="cn">🃏 <b id="pcards">${u.timeline.length}</b>/${v.target}</span><span class="cn">🪙 <b id="pcoins">${u.coins}</b></span>`:`<span class="cn">⭐ <b id="pscore">${u.score}</b></span>`;
   const pz=me.host&&['round','reveal','quick','bingo','battle','segintro','board','quickend','escape','howto','potato','tourband','tournews'].includes(v.phase)?`<button class="pzbtn" data-act="pause">⏸</button>`:'';
   const lives=v.lives?`<span class="cn" id="plives">${u.out?'💀':'❤️'.repeat(Math.max(0,u.lives))}</span>`:'';
   const x2=v.mult>1?'<span class="cn x2s">×2</span>':'';
   const who=u.team||v.play==='coop'?`${u.emoji} ${esc(u.name)} <small>· ${me.emoji} ${esc(me.name)}${me.host?' 👑':''}</small>`:`${me.emoji} ${esc(me.name)}${me.host?' 👑':''}`;
-  return `<div class="ptop" style="--c:${u.color}"><span class="me">${who}</span>${x2}${lives}${right}${pz}</div>`}
+  return `<div class="ptop" style="--c:${u.color}"><span class="me">${who}</span>${x2}${lives}${right}${pz}${FAV.btn()}</div>`}
 function roundPhone(v){const H=v.me.host,u=v.unit,a=v.ans||{},m=v.mode,me=v.me;
   const teamNote=v.play!=='solo'?`<div class="note">${t('teamTip')}</div>`:'';
   const byNote=n=>n&&n!==me.name?`<div class="note">${t('teamChose',{n:esc(n)})}</div>`:'';
@@ -3544,7 +3570,7 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
     if(v.play==='coop')title=v.coopWon?t('coopWin'):t('coopLose');else title=w?(v.unit&&w.id===v.unit.id?t('youWin'):t('wins',{n:esc(w.name)})):t('end');
     const rec=v.record?`<p class="center">${t('scoreN',{n:v.record.score})} · ${v.record.isNew?t('newRecord'):t('record',{n:v.record.old})}</p>`:'';
     const hf=v.hitflop;const hfh=hf?`<div class="sec">${hf.hit?`<div class="hrow win"><span>🔥</span><span class="n"><b>${t('hitNight')}</b><br>${esc(hf.hit.title)} — ${esc(hf.hit.artist)}</span><b>${hf.hit.avg.toFixed(1)}⭐</b></div>`:''}${hf.flop?`<div class="hrow"><span>💩</span><span class="n"><b>${t('flopNight')}</b><br>${esc(hf.flop.title)} — ${esc(hf.flop.artist)}</span><b>${hf.flop.avg.toFixed(1)}⭐</b></div>`:''}</div>`:'';
-    return W(`<div class="hero"><div class="em">${v.play==='coop'?(v.coopWon?'🏆':'💔'):w?w.emoji:'🏆'}</div><h2>${title}</h2></div>${rec}${v.tour&&v.tour.breakup?`<div class="tnews-ph lead"><small>📰 ${esc(v.tour.band)}</small><b>${esc(v.tour.breakup)}</b></div>`:''}<div id="rank"></div>${hfh}<h3>${t('awardsT')}</h3><div id="awl" style="display:flex;flex-direction:column;gap:8px"></div>${`<button class="btn big cyan" data-act="share">📤 ${t('share')}</button>`+sndBar()+nextBtn(t('again'))}`)}
+    return W(`<div class="hero"><div class="em">${v.play==='coop'?(v.coopWon?'🏆':'💔'):w?w.emoji:'🏆'}</div><h2>${title}</h2></div>${rec}${v.tour&&v.tour.breakup?`<div class="tnews-ph lead"><small>📰 ${esc(v.tour.band)}</small><b>${esc(v.tour.breakup)}</b></div>`:''}<div id="rank"></div>${hfh}${FAV.all().length?`<div class="sec"><h3>❤️ ${t('favTonight')}</h3>${FAV.tonight().map(x=>FAV.row(x)).join('')||`<p class="small">${t('favTip')}</p>`}<button class="btn ghost" data-act="favs">❤️ ${t('favTitle')} (${FAV.all().length})</button></div>`:''}<h3>${t('awardsT')}</h3><div id="awl" style="display:flex;flex-direction:column;gap:8px"></div>${`<button class="btn big cyan" data-act="share">📤 ${t('share')}</button>`+sndBar()+nextBtn(t('again'))}`)}
   case 'error':return W(`<div class="hero"><div class="em">😵</div><h2>${t('oops')}</h2><p>${esc(v.msg)}</p></div>${H?`<button class="btn big" data-act="next">${t('tryAgain')}</button><button class="btn ghost big" data-act="lobby">${t('backStart')}</button>`:''}`);
   }return W('')}
 function localPool(s){if(s.src==='pack')return SONGS.filter(x=>[...s.pack].some(c=>x.tags.includes(c))).length;if(s.src==='live')return P.v&&P.v.live?P.v.live.n:0;return SONGS.filter(x=>[...x.tags].some(c=>s.genres.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year)))).length}
@@ -3647,7 +3673,13 @@ function phoneClick(e){keepAwake();const b=e.target.closest&&e.target.closest('[
   case 'rejoin':P.code=SESS.code;P.name=SESS.name;P.emoji=SESS.emoji||P.emoji;doJoin();return;
   case 'reconnect':P.fails=0;P.lostAt=now();updLost();phoneConnect(true);return;
   case 'react':send({t:'react',e:b.dataset.v});b.animate&&b.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:300});return;
-  case 'rate':send({t:'rate',stars:+b.dataset.v});(b.parentElement?b.parentElement.querySelectorAll('button'):[]).forEach((x,i)=>x.classList.toggle('on',i<+b.dataset.v));return;
+  case 'favs':FAV.open();return;
+  case 'favclose':FAV.close();if(P.joined){P.key='';renderPhone()}else renderPhone();return;
+  case 'favdel':FAV.del(b.dataset.v);FAV.open();return;
+  case 'favshare':{const txt='❤️ '+t('favTitle')+' · Draaitafel\n'+FAV.text();
+    try{if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}}catch(e){}
+    try{navigator.clipboard.writeText(txt).then(()=>{b.textContent=t('favCopied');setTimeout(()=>{if(b.isConnected)b.textContent='📤 '+t('favShare')},1800)},()=>{})}catch(e){}return}
+  case 'rate':FAV.put(v&&v.song,+b.dataset.v);{const fn=document.getElementById('favnote');if(fn)fn.textContent=+b.dataset.v>=4?t('favIn'):t('favTip')}send({t:'rate',stars:+b.dataset.v});(b.parentElement?b.parentElement.querySelectorAll('button'):[]).forEach((x,i)=>x.classList.toggle('on',i<+b.dataset.v));return;
   case 'slot':P.sel=+b.dataset.i;draft({t:'place',slot:P.sel});document.querySelectorAll('.slot').forEach(sl=>{sl.classList.toggle('sel',sl===b);sl.textContent=sl===b?t('placeHere'):sl.dataset.l});{const pb=document.getElementById('placeBtn');if(pb)pb.disabled=false}return;
   case 'place':if(P.sel!=null){send({t:'place',slot:P.sel});b.disabled=true}return;
   case 'bonus':case 'quick':case 'bans':case 'chip':send({t:a,choice:b.dataset.v});lockOpts(b);return;
