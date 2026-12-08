@@ -3050,13 +3050,27 @@ function updCorner(){updPause();const c=document.getElementById('corner');if(!c)
   const wl=document.getElementById('welcome');if(wl){const W=T.welcome;const on=W&&now()-W.at<3500;if(on&&wl.dataset.at!==String(W.at)){wl.dataset.at=String(W.at);wl.innerHTML=`${W.emoji} ${t('welcomeBack',{n:esc(W.name)})}`}wl.hidden=!on}}
 function renderTV(){if(MODE!=='tv')return;LANG=T.settings.lang;const app=$('#app');if(!app)return;
   if(window.JONB)try{JONB.chip(!T.unlocked||['lobby','boot','error'].includes(T.phase))}catch(e){}
-  if(!T.unlocked){if(tvKey!=='unlock'+LANG){tvKey='unlock'+LANG;app.innerHTML=unlockHTML();const b=$('#unlockBtn');if(b&&b.focus)b.focus()}return}
+  if(!T.unlocked){if(T.probing)return;if(tvKey!=='unlock'+LANG){tvKey='unlock'+LANG;app.innerHTML=unlockHTML();const b=$('#unlockBtn');if(b&&b.focus)b.focus()}return}
   const cm=curMode();
   const key=[T.phase,T.round,T.segRound,T.ev?T.ev.idx:'',T.quick?T.quick.i+T.quick.sub:'',T.bingo?T.bingo.i+T.bingo.sub:'',T.buzz?T.buzz.by:'',T.fake?T.fake.sub:'',T.herd?T.herd.playing:'',T.vibe?T.vibe.sub:'',
     T.battle?T.battle.sub+T.battle.duel+T.battle.side:'',T.board?T.board.sub+T.board.turn+(T.board.msg?T.board.msg.txt:''):'',T.esc&&T.phase==='escape'?T.esc.i+T.esc.sub+T.esc.wrong.length+(T.esc.done?'d':'')+T.esc.playing+(T.esc.hint?JSON.stringify(T.esc.hint):''):'',T.who&&cm==='who'?T.who.votes.size:'',!!T.practice,T.pot?[T.pot.sub,T.pot.holder,T.pot.qi,T.pot.wrong.length,T.pot.bombs,[...T.pot.lives.values()].join('')].join(','):'',T.snd&&cm==='snd'?T.snd.sub+T.snd.subs.size+'v'+T.snd.votes.size+'/'+T.snd.playing+(T.snd.order?T.snd.order.length:''):'',T.scn?T.scn.playing+'/'+T.scn.heard:'',T.ord?T.ord.playing:'',T.tm?T.tm.i:'',T.settings.mode,cm,T.settings.play,LANG,['error','boot'].includes(T.phase)?T.msg:'',T.phase==='deal'&&T.anchor?'a':''].join('|');
   if(key!==tvKey){tvKey=key;let h;try{h=tvScreen()}catch(e){console.warn('tvScreen',e);tvKey='';h=`<div class="tv col"><div class="big-center">${vinylHTML('♪',true,'5s')}</div></div>`}if(T.practice&&['round','reveal','loading','deal'].includes(T.phase))h=`<div class="pracban">🧪 ${t('practiceBan')}</div>`+h;app.innerHTML=h;afterTV()}
   tvUpdate()}
 function floatReact(p,e){const fx=document.getElementById('fx');if(!fx||!fx.appendChild)return;const d=document.createElement('div');d.className='react';d.style.left=(6+Math.random()*86)+'%';d.style.setProperty('--c',p.color);d.innerHTML=`<span>${e}</span><small>${esc(p.name)}</small>`;fx.appendChild(d);setTimeout(()=>d.remove(),3300)}
+/* Geen aparte "druk op OK"-stap als het niet hoeft. Bij het openen speelt de TV een fractie stilte af:
+   lukt dat (je komt uit het menu van jonb.be, of de browser staat geluid toe), dan gaat hij meteen naar de lobby
+   met de QR-code. Lukt het niet, dan vraagt hij één keer om OK, zoals vroeger. */
+function silentWav(){const n=800,b=new Uint8Array(44+n),dv=new DataView(b.buffer),w=(o,x)=>{for(let i=0;i<x.length;i++)b[o+i]=x.charCodeAt(i)};
+  w(0,'RIFF');dv.setUint32(4,36+n,true);w(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,8000,true);dv.setUint16(32,1,true);dv.setUint16(34,8,true);w(36,'data');dv.setUint32(40,n,true);b.fill(128,44);
+  let x='';for(let i=0;i<b.length;i++)x+=String.fromCharCode(b[i]);return 'data:audio/wav;base64,'+btoa(x)}
+function probeSound(){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+  try{const a=new Audio(silentWav());const p=a.play();if(p&&p.then)p.then(()=>{try{a.pause()}catch(e){}fin(true)},()=>fin(false));else fin(false)}catch(e){fin(false)}
+  setTimeout(()=>fin(false),800)})}
+/* zonder OK-stap is er nog geen toets geweest: volledig scherm en de stem kunnen pas bij de eerste toets */
+function onFirstKey(){const go=()=>{window.removeEventListener('keydown',go,true);window.removeEventListener('pointerdown',go,true);
+  try{if(actx)actx.resume()}catch(e){}
+  try{const el=document.documentElement,fn=el.requestFullscreen||el.webkitRequestFullscreen;if(fn&&!document.fullscreenElement){const r=fn.call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}};
+  window.addEventListener('keydown',go,true);window.addEventListener('pointerdown',go,true)}
 function unlock(){if(T.unlocked)return;T.unlocked=true;keepAwake();
   try{dz('/genre').then(d=>{const g=((d&&d.data)||[]).filter(x=>x&&x.id>0&&x.name).slice(0,18).map(x=>[x.id,String(x.name).slice(0,24)]);if(g.length>=5){T.dzGenres=g;sync()}}).catch(()=>{})}catch(e){}setTimeout(()=>DJ('dj_hello'),900);
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
@@ -3081,6 +3095,9 @@ function startPeer(code){
 }
 function tvInit(){
   document.body.classList.add('is-tv');
+  /* op een liggend scherm (TV, laptop): meteen door naar de lobby als geluid mag; een telefoon die hier belandt krijgt de oude vraag */
+  if(!(window.matchMedia&&matchMedia('(max-aspect-ratio:1/1)').matches)){T.probing=true;
+    probeSound().then(ok=>{T.probing=false;if(ok&&!T.unlocked){unlock();onFirstKey()}else{tvKey='';renderTV()}})}
   const saved=store.get('dt_settings',null);if(saved){applySettings(saved);if(T.settings.src==='live')T.settings.src='mix'}
   applyTheme(T.settings.theme);applyZoom();
   ['corner','cwarn','welcome'].forEach(id=>{if(!document.getElementById(id)||!document.getElementById(id).parentNode){}});
