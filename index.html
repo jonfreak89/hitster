@@ -389,6 +389,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .chipbig{display:flex;flex-direction:column;align-items:center;gap:1vh;font-size:16vh;line-height:1;animation:bob .5s ease-in-out infinite alternate}
 .chipbig b{font:900 8vh var(--hd);color:var(--yel)}
 .chipbig small{font-size:2.6vh;color:var(--mute)}
+.snipdots{display:flex;gap:1.2vh;margin-top:1.5vh;animation:none}.snipdots i{font:800 2.6vh var(--bd);font-style:normal;padding:1vh 1.8vh;border-radius:1.6vh;background:rgba(255,255,255,.08);border:.3vh solid rgba(255,255,255,.14);color:var(--mute);display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.snipdots i em{font-style:normal;font-size:1.9vh;font-weight:700}.snipdots i.on{border-color:var(--yel);color:#fff;background:rgba(255,210,63,.18);transform:scale(1.12)}.snipdots i.done{opacity:.4;text-decoration:line-through}
 .fopts{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2vh;max-width:150vh}
 .fopt{background:var(--glass);border:.3vh solid var(--line);border-radius:2vh;padding:2.4vh;font:800 3vh var(--hd);display:flex;gap:2vh;align-items:center;animation:pop .5s both}
 :root[data-theme=arcade] .fopt{font-size:1.8vh;line-height:1.5}
@@ -460,6 +462,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .rate button{font-size:2.1rem;background:none;border:0;color:rgba(255,255,255,.25);transition:transform .1s,color .1s;padding:0 2px}
 .rate button.on{color:var(--yel);transform:scale(1.1)}
 .favnote{color:var(--mute);font-size:.78rem;min-height:1.2em}
+.norep{margin-top:auto}.norep [data-act="replay"]{display:none}
+.snipnow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,210,63,.12);border:2px solid var(--yel);font-weight:700}.snipnow b{color:var(--yel);font-family:var(--hd)}
+.need3{position:absolute;left:4px;top:4px;font-style:normal;font-size:.62rem;background:rgba(255,255,255,.18);color:var(--ink);border-radius:99px;padding:1px 6px;font-weight:800}
+.wmode small.w3{color:#ffb0b4}
 #favov{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:max(14px,env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
 .favbox{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .favhead{display:flex;align-items:center;gap:10px}.favhead h2{margin:0;flex:none}.favhead small{flex:1;color:var(--mute)}
@@ -978,7 +984,7 @@ bingoTip:"Hear a song that's on your card? Tap it! Wrong = locked for 5 sec.",bi
 
 /* ---------- v3 vertalingen ---------- */
 const I18N_ADD={nl:{
-m_chip:"Chipmunk & slow-mo",m_fake:"Nep-titels",m_herd:"Kuddegeest",m_vibe:"Sfeermeter",m_battle:"Hitbattle",m_evening:"Spelavond",
+m_chip:"Chipmunk & slow-mo",m_snip:"Kortste fragment",md_snip:"Je hoort eerst maar 1 seconde, daarna 2, 4, 8 en 15. Hoe vroeger je de titel kiest, hoe meer punten. Maar je mag maar één keer kiezen.",rules_snip:"✂️ Het fragment speelt eerst <b>1 seconde</b>, daarna 2, 4, 8 en 15 seconden<br>Kies de titel op je telefoon · bij het eerste fragment goed = <b>5</b> punten, daarna 4, 3, 2 en 1 · je mag maar <b>één keer</b> kiezen",snipTip:"Hoe vroeger je kiest, hoe meer punten. Je mag maar één keer kiezen!",snipSub:"Hoe korter het fragment, hoe meer punten",snipStage:"Fragment {i} van {n}",snipSoon:"Daar komt het eerste fragment…",snipNow:"Nu goed = {n} ⭐",snipHush:"Stil… weet je het al?",best3:"{m} is pas echt leuk vanaf 3 spelers.",m_fake:"Nep-titels",m_herd:"Kuddegeest",m_vibe:"Sfeermeter",m_battle:"Hitbattle",m_evening:"Spelavond",
 md_chip:"Het nummer speelt veel te snel of te traag en wordt langzaam normaal. Hoe sneller je het weet, hoe meer punten.",
 md_fake:"Verzin een nep-titel bij het nummer. Vind daarna de echte titel en lok anderen in de val.",
 md_herd:"4 nummers en een vraag. Kies wat de meesten kiezen. Alleen? Dan ben je het zwarte schaap 🐑",
@@ -991,8 +997,8 @@ rules_herd:"🐑 Een vraag en <b>4 nummers</b> · kies wat <b>de meesten</b> kie
 rules_vibe:"🎧 Elke ronde is iemand de <b>DJ</b> · die ziet een geheime plek op een schaal en kiest het nummer dat daar past<br>🎚️ De rest raadt de plek · dichtbij = tot <b>4</b> punten · de DJ krijgt het gemiddelde",
 rules_battle:"🥊 8 nummers, knock-out · elke battle speelt <b>A</b> en <b>B</b> · stem op je favoriet<br>Met de meerderheid mee = <b>+1</b> · winnaar juist voorspeld = <b>+5</b>",
 rules_evening:"🎪 Meerdere spelvormen na elkaar, <b>één totaalscore</b><br>Tussen de delen zie je de stand · in het laatste deel kan het <b>×2</b> tellen",
-herdQs:"Welk nummer zou je als eerste skippen?|Welk nummer moet op een bruiloft?|Welk nummer past het best bij een roadtrip?|Welk nummer zou oma het leukst vinden?|Bij welk nummer ga je meteen dansen?|Welk nummer is het beste om onder de douche mee te zingen?|Welk nummer krijg je nooit meer uit je hoofd?|Welk nummer is het meest cringe?|Welk nummer zou je wekker moeten zijn?|Welk nummer past bij een regenachtige zondag?|Welk nummer is perfect voor de afterparty?|Welk nummer zou je kiezen voor karaoke?|Welk nummer vinden de buren het ergst?|Op welk nummer zou je opkomen als bokser?|Welk nummer is het beste ooit?",
-vibeScales:"Chill/Feest|Zondagochtend/Zaterdagnacht|Om bij te huilen/Om bij te springen|Liftmuziek/Festival|Oma/Tiener|Zachtjes/Keihard|Romantisch/Boos|Kampvuur/Disco|Ouderwets/Modern|Ontspannen/Sporten|Slaapliedje/Wekker|Supermarkt/Stadion",
+herdQs:"Welk nummer zou je als eerste skippen?|Welk nummer moet op een bruiloft?|Welk nummer past het best bij een roadtrip?|Welk nummer zou oma het leukst vinden?|Bij welk nummer ga je meteen dansen?|Welk nummer is het beste om onder de douche mee te zingen?|Welk nummer krijg je nooit meer uit je hoofd?|Welk nummer is het meest cringe?|Welk nummer zou je wekker moeten zijn?|Welk nummer past bij een regenachtige zondag?|Welk nummer is perfect voor de afterparty?|Welk nummer zou je kiezen voor karaoke?|Welk nummer vinden de buren het ergst?|Op welk nummer zou je opkomen als bokser?|Welk nummer is het beste ooit?|Welk nummer zet je op tijdens het poetsen?|Welk nummer is het beste om op te slowen?|Welk nummer zou je meebrullen in de auto?|Welk nummer past bij een barbecue in de zomer?|Welk nummer zou je baas het leukst vinden?|Welk nummer is het beste om bij te sporten?|Welk nummer zou je nooit op je eigen feest draaien?|Welk nummer maakt je het vrolijkst?|Welk nummer past het best op een kinderfeestje?|Welk nummer zou een heel voetbalstadion meezingen?|Welk nummer past bij een eerste date?|Welk nummer is het beste om bij te koken?|Welk nummer wil je horen als je wint?|Welk nummer past het best bij maandagochtend?|Welk nummer zou in een film over jouw leven zitten?|Welk nummer is het lekkerst op een terras in de zon?|Welk nummer krijgt opa aan het dansen?|Welk nummer is het beste na een lange werkdag?|Welk nummer is het meest overschat?|Welk nummer verdient meer liefde?|Welk nummer draai je op de laatste schooldag?|Welk nummer past bij een autorit in de nacht?|Welk nummer zou een goede reclame voor frieten zijn?|Welk nummer hoort in de polonaise?|Welk nummer klinkt het best op een festivalweide?|Welk nummer zou je huisdier het leukst vinden?|Welk nummer past bij kerstavond?|Bij welk nummer droom je het lekkerst weg?|Welk nummer zou je kiezen als beltoon?|Welk nummer past bij vakantie aan zee?|Welk nummer maakt van een saaie dag een goede dag?|Welk nummer zou een robot het leukst vinden?|Welk nummer is het moeilijkst om mee te zingen?|Welk nummer heeft het beste begin?|Welk nummer zou je laten horen aan een alien?|Welk nummer hoort op een verjaardagsfeest?|Welk nummer is het beste om bij te fietsen?|Welk nummer zingt de juf of meester stiekem mee?|Welk nummer kies je als laatste nummer van de avond?|Welk nummer is over twintig jaar nog altijd goed?",
+vibeScales:"Chill/Feest|Zondagochtend/Zaterdagnacht|Om bij te huilen/Om bij te springen|Liftmuziek/Festival|Oma/Tiener|Zachtjes/Keihard|Romantisch/Boos|Kampvuur/Disco|Ouderwets/Modern|Ontspannen/Sporten|Slaapliedje/Wekker|Supermarkt/Stadion|Ochtend/Nacht|Winter/Zomer|Alleen thuis/Met vrienden|Braaf/Stout|Traag/Snel|Droevig/Vrolijk|Onbekend/Wereldhit|Kinderfeestje/Nachtclub|Bibliotheek/Kermis|Luisterliedje/Meezinger|Regen/Zon|Koffie/Cocktail|Zetel/Dansvloer|Wandelen/Sprinten|Lief/Stoer|Simpel/Ingewikkeld|Akoestisch/Elektronisch|Verliefd/Hartzeer|Maandag/Vrijdag|Bad/Achtbaan|Fluisteren/Schreeuwen|Platteland/Grootstad|Kerstavond/Oudejaarsnacht|Ontbijt/Afterparty|Snel vergeten/Onvergetelijk|Papamuziek/TikTok|Museum/Café|Thee/Energiedrank|Yoga/Boksen|Schattig/Gevaarlijk|Saai/Spannend|Achtergrond/Volle aandacht|Strand/Skipiste|Stoomtrein/Raket|Eerste kus/Laatste dans|Huiswerk/Vakantie|Klein/Groots|Guilty pleasure/Trots op|Jaren 60/Vandaag|Kalme zee/Storm",
 fakeIdeas:"Liefde op de parking|Dans met de frietkot|Baby I'm a Spreadsheet|Nooit meer maandag|Disco Pannenkoek|Zomer in de Kempen",
 partN:"Deel {i} van {n}",perPart:"per deel",battleN:"{n} nummers",lastStanding:"Last one standing",dblLast:"laatste ronde",dblLast3:"laatste 3 rondes",doublePts:"Dubbele punten",
 foundReal:"echte gevonden",fooledN:"{n}× erin geluisd",withHerd:"met de kudde",scanBack:"scan de code om terug te komen",cornerHint:"Verbinding kwijt of nieuw? Scan om mee te doen",welcomeBack:"{n} is terug!",
@@ -1030,7 +1036,7 @@ lostLong:"Staat de tv nog aan en zit ge op dezelfde wifi? Tik hieronder om opnie
 withMajority:"✅ Goe gezien, met de meerderheid mee! +1",predOk:"🔮 Goe voorspeld! +5"
 },
 en:{
-m_chip:"Chipmunk & slow-mo",m_fake:"Fake titles",m_herd:"Herd mind",m_vibe:"Vibe meter",m_battle:"Hit battle",m_evening:"Game night",
+m_chip:"Chipmunk & slow-mo",m_snip:"Shortest clip",md_snip:"First you hear just 1 second, then 2, 4, 8 and 15. The earlier you pick the title, the more points. But you only get one pick.",rules_snip:"✂️ The clip first plays for <b>1 second</b>, then 2, 4, 8 and 15 seconds<br>Pick the title on your phone · right on the first clip = <b>5</b> points, then 4, 3, 2 and 1 · you only get <b>one</b> pick",snipTip:"The earlier you pick, the more points. You only get one pick!",snipSub:"The shorter the clip, the more points",snipStage:"Clip {i} of {n}",snipSoon:"Here comes the first clip…",snipNow:"Right now = {n} ⭐",snipHush:"Quiet… do you know it yet?",best3:"{m} is only really fun with 3 or more players.",m_fake:"Fake titles",m_herd:"Herd mind",m_vibe:"Vibe meter",m_battle:"Hit battle",m_evening:"Game night",
 md_chip:"The song plays way too fast or too slow and slowly returns to normal. The sooner you know it, the more points.",
 md_fake:"Make up a fake title for the song. Then find the real one and lure others into your trap.",
 md_herd:"4 songs and a question. Pick what most people pick. Alone? You're the black sheep 🐑",
@@ -1043,8 +1049,8 @@ rules_herd:"🐑 A question and <b>4 songs</b> · pick what <b>most people</b> p
 rules_vibe:"🎧 Each round someone is the <b>DJ</b> · they see a secret spot on a scale and pick the song that fits it<br>🎚️ Everyone else guesses the spot · close = up to <b>4</b> points · the DJ gets the average",
 rules_battle:"🥊 8 songs, knockout · each battle plays <b>A</b> and <b>B</b> · vote for your favourite<br>With the majority = <b>+1</b> · predicted the winner = <b>+5</b>",
 rules_evening:"🎪 Several game modes back to back, <b>one total score</b><br>You see the standings between parts · the last part can count <b>×2</b>",
-herdQs:"Which song would you skip first?|Which song belongs at a wedding?|Which song fits a road trip best?|Which song would grandma like most?|Which song makes you dance right away?|Which song is best for singing in the shower?|Which song will you never get out of your head?|Which song is the most cringe?|Which song should be your alarm?|Which song fits a rainy Sunday?|Which song is perfect for the afterparty?|Which song would you pick for karaoke?|Which song do the neighbours hate most?|Which song would you walk out to as a boxer?|Which song is the best ever?",
-vibeScales:"Chill/Party|Sunday morning/Saturday night|Makes you cry/Makes you jump|Elevator music/Festival|Grandma/Teenager|Quiet/Loud|Romantic/Angry|Campfire/Disco|Old-fashioned/Modern|Relaxing/Workout|Lullaby/Alarm clock|Supermarket/Stadium",
+herdQs:"Which song would you skip first?|Which song belongs at a wedding?|Which song fits a road trip best?|Which song would grandma like most?|Which song makes you dance right away?|Which song is best for singing in the shower?|Which song will you never get out of your head?|Which song is the most cringe?|Which song should be your alarm?|Which song fits a rainy Sunday?|Which song is perfect for the afterparty?|Which song would you pick for karaoke?|Which song do the neighbours hate most?|Which song would you walk out to as a boxer?|Which song is the best ever?|Which song do you put on while cleaning?|Which song is best for a slow dance?|Which song would you belt out in the car?|Which song fits a summer barbecue?|Which song would your boss like most?|Which song is best for a workout?|Which song would you never play at your own party?|Which song makes you happiest?|Which song fits a kids' party best?|Which song would a whole football stadium sing along to?|Which song fits a first date?|Which song is best to cook to?|Which song do you want to hear when you win?|Which song fits Monday morning best?|Which song would be in a film about your life?|Which song is best on a sunny terrace?|Which song gets grandpa dancing?|Which song is best after a long day at work?|Which song is the most overrated?|Which song deserves more love?|Which song do you play on the last day of school?|Which song fits a late-night drive?|Which song would make a good advert for fries?|Which song belongs in a conga line?|Which song sounds best on a festival field?|Which song would your pet like most?|Which song fits Christmas Eve?|Which song is best for daydreaming?|Which song would you pick as a ringtone?|Which song fits a holiday by the sea?|Which song turns a dull day into a good one?|Which song would a robot like most?|Which song is the hardest to sing along to?|Which song has the best opening?|Which song would you play to an alien?|Which song belongs at a birthday party?|Which song is best for a bike ride?|Which song does the teacher secretly sing along to?|Which song do you pick as the last song of the night?|Which song will still be good in twenty years?",
+vibeScales:"Chill/Party|Sunday morning/Saturday night|Makes you cry/Makes you jump|Elevator music/Festival|Grandma/Teenager|Quiet/Loud|Romantic/Angry|Campfire/Disco|Old-fashioned/Modern|Relaxing/Workout|Lullaby/Alarm clock|Supermarket/Stadium|Morning/Night|Winter/Summer|Home alone/With friends|Nice/Naughty|Slow/Fast|Sad/Happy|Unknown/World hit|Kids' party/Nightclub|Library/Funfair|Just listen/Sing-along|Rain/Sun|Coffee/Cocktail|Couch/Dance floor|Walking/Sprinting|Sweet/Tough|Simple/Complicated|Acoustic/Electronic|In love/Heartbroken|Monday/Friday|Bath/Roller coaster|Whisper/Scream|Countryside/Big city|Christmas Eve/New Year's Eve|Breakfast/Afterparty|Forgettable/Unforgettable|Dad music/TikTok|Museum/Pub|Tea/Energy drink|Yoga/Boxing|Cute/Dangerous|Boring/Exciting|Background/Full attention|Beach/Ski slope|Steam train/Rocket|First kiss/Last dance|Homework/Holiday|Small/Epic|Guilty pleasure/Proud of it|The sixties/Today|Calm sea/Storm",
 fakeIdeas:"Love in the Parking Lot|Dance with the Chip Shop|Baby I'm a Spreadsheet|Never Monday Again|Disco Pancake|Summer in Antwerp",
 partN:"Part {i} of {n}",perPart:"per part",battleN:"{n} songs",lastStanding:"Last one standing",dblLast:"last round",dblLast3:"last 3 rounds",doublePts:"Double points",
 foundReal:"found the real one",fooledN:"fooled {n}×",withHerd:"with the herd",scanBack:"scan the code to come back",cornerHint:"Lost connection or new? Scan to join",welcomeBack:"{n} is back!",
@@ -1527,11 +1533,15 @@ Object.assign(I18N.nl,I18N_ADD16.nl);Object.assign(I18N.vl,I18N_ADD16.nl,I18N_AD
    ========================================================= */
 const PREFIX='draaitafel-v2-';
 const CURY=new Date().getFullYear();
-const MODES=[['evening','🎪'],['hitster','🃏'],['year','📅'],['hl','↕️'],['buzz','🔔'],['chip','🐿️'],['fake','🎭'],['herd','🐑'],['vibe','🎚️'],['cover','🖼️'],['order','🔢'],['type','⌨️'],['tm','⏳'],['film','🎞️'],['esc','🎤'],['scene','🍿'],['snd','🎭'],['who','🙋'],['potato','💣'],['tour','🚌'],['escape','🔐'],['battle','🥊'],['bingo','🎱'],['board','🎲']];
+const MODES=[['evening','🎪'],['hitster','🃏'],['year','📅'],['hl','↕️'],['buzz','🔔'],['chip','🐿️'],['snip','✂️'],['fake','🎭'],['herd','🐑'],['vibe','🎚️'],['cover','🖼️'],['order','🔢'],['type','⌨️'],['tm','⏳'],['film','🎞️'],['esc','🎤'],['scene','🍿'],['snd','🎭'],['who','🙋'],['potato','💣'],['tour','🚌'],['escape','🔐'],['battle','🥊'],['bingo','🎱'],['board','🎲']];
 const BOARD_MODES=['year','hl','chip','buzz','herd','fake','cover','order','type','tm','film','scene','esc'];
-const EV_MODES=['hitster','year','hl','buzz','chip','cover','type','order','tm','film','scene','esc','fake','herd','vibe','battle'];
-const COOP_OK=['hitster','year','hl','chip','vibe','cover','order','type','tm','film','scene','esc','escape'];
-const LIVES_OK=['hitster','year','hl','buzz','chip','fake','herd','vibe','cover','order','type','tm','film','scene','esc'];
+const EV_MODES=['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','film','scene','esc','fake','herd','vibe','battle'];
+const COOP_OK=['hitster','year','hl','chip','snip','vibe','cover','order','type','tm','film','scene','esc','escape'];
+const LIVES_OK=['hitster','year','hl','buzz','chip','snip','fake','herd','vibe','cover','order','type','tm','film','scene','esc'];
+/* spelvormen die pas leuk zijn (of pas kunnen) vanaf 3 spelers */
+const NEED3=['snd','who','herd','fake','battle'];
+/* Kortste fragment: zo lang duurt elk fragment (seconden), de stilte ertussen en de tijd na het laatste */
+const SNIP=[1,2,4,8,15],SNIP_GAP=3200,SNIP_END=6000,SNIP_TOTAL=Math.ceil(2+SNIP.reduce((a,b)=>a+b,0)+SNIP.length*.5+(SNIP.length-1)*SNIP_GAP/1000+SNIP_END/1000+2);
 const GENRES=['p','r','P','d','x','h','s','i','n','b','q','l','c','m','f','v'];
 const PACKS=[['W','🏰'],['f','🎬'],['v','📺'],['t','⭐'],['w','🎸'],['u','💿'],['y','💖'],['a','🌹'],['s','🕺'],['j','🍻'],['g','🧸'],['n','🧡'],['b','🍟'],['q','🥖'],['l','🌴'],['e','🏆'],['z','☀️'],['o','🦄'],['R','🎙️'],['T','📱'],['G','🎮'],['k','🎄']];
 const DZ_GENRES=[[132,'Pop'],[152,'Rock'],[113,'Dance'],[116,'Hiphop'],[165,'R&B'],[106,'Electro'],[85,'Alternative'],[464,'Metal'],[169,'Soul & Funk'],[144,'Reggae'],[197,'Latin'],[84,'Country'],[173,'Film'],[95,'Kids']];
@@ -1681,7 +1691,7 @@ const T={code:null,peer:null,players:new Map(),units:new Map(),phase:'boot',msg:
   settings:{mode:'hitster',play:'solo',teams:2,src:'mix',genres:GENRES.filter(g=>!'mvqc'.includes(g)),decades:DECADES.slice(),pack:'t',target:10,rounds:10,time:30,quick:4,bingo:4,
     theme:'neon',lang:defLang(),voice:true,crowd:true,lives:0,double:0,evModes:['year','herd','fake','chip','battle'],evRounds:3,battleSize:8,fame:'mix',boardLen:30,boardModes:['year','hl','chip','buzz','herd','fake','cover','order','type','tm'],textSize:'M',mascot:true,vol:5,spice:'family',sndVar:'jury',sndMe:false,escMin:6},
   live:null,liveStatus:'',liveResults:null,used:new Set(),round:0,segRound:0,sinceQuick:0,cur:null,roundStart:0,deadline:0,bonusQ:null,quick:null,qTimer:null,
-  anchor:null,buzz:null,buzzWin:null,board:null,pre:null,paused:null,qFn:null,qAt:0,locked:new Set(),bingo:null,fake:null,herd:null,vibe:null,chip:null,ord:null,tm:null,battle:null,ev:null,
+  anchor:null,buzz:null,buzzWin:null,board:null,pre:null,paused:null,qFn:null,qAt:0,locked:new Set(),bingo:null,fake:null,herd:null,vibe:null,chip:null,snip:null,ord:null,tm:null,battle:null,ev:null,
   awards:null,coopWon:null,record:null,ratings:new Map(),hitflop:null,vol:1,lastSec:-1,explained:new Set(),wishes:new Map()};
 const audio=new Audio();audio.preload='auto';audio.loop=true;
 let actx=null,tvKey='',fadeTok=0,speaking=false,voices=[];
@@ -1709,7 +1719,7 @@ function segRounds(){if(isBoard())return 9999;const cm=curMode();if(cm==='battle
 const livesOn=()=>!isBoard()&&T.settings.play==='coop'||!isBoard()&&(T.settings.lives>0&&LIVES_OK.includes(curMode()));
 function mult(){const s=T.settings;if(isTour()&&T.ev&&T.ev.idx===T.ev.list.length-1&&T.phase!=='tournews')return 2;if(!s.double||isBoard())return 1;const cm=curMode();if(cm==='bingo'||cardMode())return 1;if(isEvening()&&T.ev&&T.ev.idx<T.ev.list.length-1)return 1;return (segRounds()-T.segRound)<s.double?2:1}
 function needYear(){return ['hitster','year','hl'].includes(curMode())}
-function roundTime(){const s=T.settings,cm=curMode();if(cm==='fake')return s.time+20;if(cm==='herd')return Math.max(45,s.time+28);if(cm==='chip')return Math.max(20,s.time);if(cm==='type')return Math.max(30,s.time);if(cm==='order')return Math.max(45,s.time+20);return s.time}
+function roundTime(){const s=T.settings,cm=curMode();if(cm==='fake')return s.time+20;if(cm==='herd')return Math.max(45,s.time+28);if(cm==='chip')return Math.max(20,s.time);if(cm==='snip')return SNIP_TOTAL;if(cm==='type')return Math.max(30,s.time);if(cm==='order')return Math.max(45,s.time+20);return s.time}
 
 /* ---------- geluid ---------- */
 function sfx(kind){if(!actx)return;const seq={join:[[660,.08],[880,.12]],start:[[523,.08],[659,.08],[784,.14]],win:[[523,.1],[659,.1],[784,.1],[1047,.28]],lose:[[300,.18],[220,.32]],quick:[[880,.06],[880,.06],[1320,.22]],coin:[[988,.07],[1319,.16]],end:[[523,.12],[659,.12],[784,.12],[1047,.12],[1319,.45]],tick:[[1400,.03]],whoosh:[[420,.04],[700,.04],[1050,.07]],buzz:[[180,.35]],horn:[[466,.14],[466,.14],[466,.14],[466,.7]],wrong:[[200,.12],[150,.25]],stamp:[[700,.05],[1050,.09]],bingo:[[784,.1],[988,.1],[1175,.1],[1568,.4]],double:[[392,.1],[523,.1],[659,.1],[784,.1],[1047,.35]]}[kind];if(!seq)return;
@@ -1858,7 +1868,7 @@ async function startSegment(){clearTimeout(T.qTimer);if(T.settings.mode==='escap
   if(T.settings.practice&&!T.practiceDone&&!isEvening()&&!isBoard()&&PRACTICE_OK.includes(cm))practiceStart();
   nextRound();
 }
-const PRACTICE_OK=['hitster','year','hl','buzz','chip','fake','herd','cover','order','type','tm','film','scene','esc'];
+const PRACTICE_OK=['hitster','year','hl','buzz','chip','snip','fake','herd','cover','order','type','tm','film','scene','esc'];
 function practiceStart(){T.practiceDone=true;const snapU=new Map();T.units.forEach(u=>snapU.set(u.id,JSON.parse(JSON.stringify({score:u.score,lives:u.lives,out:u.out,streak:u.streak,coins:u.coins,timeline:u.timeline,sheep:u.sheep}))));
   const snapP=new Map();T.players.forEach(p=>snapP.set(p.id,JSON.parse(JSON.stringify(p.st))));T.practice={snapU,snapP}}
 function practiceEnd(){const R=T.practice;T.practice=null;if(!R)return;T.units.forEach(u=>{const o=R.snapU.get(u.id);if(o)Object.assign(u,o);else{u.score=0}});
@@ -1870,7 +1880,7 @@ async function nextRound(){
   if(cm==='hl'&&T.cur&&T.cur.year)T.anchor=T.cur;
   if(cardMode()&&s.quick&&T.sinceQuick>=s.quick){T.sinceQuick=0;return startQuick()}
   T.sinceQuick++;T.round++;T.segRound++;T.phase='loading';audio.pause();resetRate();
-  T.buzz=null;T.buzzWin=null;T.locked=new Set();T.fake=null;T.herd=null;T.vibe=null;T.chip=null;T.ord=null;T.tm=null;T.scn=null;T.units.forEach(u=>{u.ans=null;u.res=null;u.draft=null;u.fakeErr=false;u._s0=u.score});
+  T.buzz=null;T.buzzWin=null;T.locked=new Set();T.fake=null;T.herd=null;T.vibe=null;T.chip=null;T.snip=null;T.ord=null;T.tm=null;T.scn=null;T.units.forEach(u=>{u.ans=null;u.res=null;u.draft=null;u.fakeErr=false;u._s0=u.score});
   const pre=takePre(cm);if(!(pre&&pre.done))sync();
   try{
     if(cm==='herd')return await startHerdRound(pre);
@@ -1890,7 +1900,7 @@ async function nextRound(){
   const song=T.cur;
   if(cm==='hitster'){const type=/[fv]/.test(song.tags||'')?'title':(Math.random()<.5?'title':'artist');T.bonusQ=makeQ(song,type)}
   else if(cm==='buzz')T.bonusQ=makeQ(song,'both');
-  else if(cm==='chip')T.bonusQ=makeQ(song,'title');
+  else if(cm==='chip'||cm==='snip')T.bonusQ=makeQ(song,'title');
   else if(cm==='cover')T.bonusQ=makeQ(song,'both');
   else if(cm==='film')T.bonusQ=makeSrcQ(song);
   else if(cm==='esc')T.bonusQ=makeEscQ(song);
@@ -1898,17 +1908,21 @@ async function nextRound(){
   else T.bonusQ=null;
   if(cm==='fake')T.fake={sub:'write',opts:null,votes:new Map()};
   T.phase='round';T.roundStart=now();T.deadline=T.roundStart+roundTime()*1000;T.lastSec=-1;
-  if(cm==='cover'){playTok++;songNorm=normOf(song.key);audio._play=false;audio._off=0;fadeTok++;audio.pause();resetRate();try{audio.src=song.preview}catch(e){}setVol(1)}else playAudio(song.preview,0);markPlayed(song);
+  if(cm==='cover'||cm==='snip'){playTok++;songNorm=normOf(song.key);audio._play=false;audio._off=0;fadeTok++;audio.pause();resetRate();try{audio.src=song.preview}catch(e){}setVol(1)}else playAudio(song.preview,0);markPlayed(song);
   if(cm==='chip'){T.chip={start:Math.random()<.5?2:.55};setRate(T.chip.start)}
+  if(cm==='snip')T.snip={i:-1,playing:false,done:false,nextAt:now()+1800,tok:0};
   sync();announceRound();
 }
+/* vragen en schalen niet herhalen tot ze allemaal geweest zijn (onthouden op de tv, ook voor een volgende avond) */
+function pickFresh(kind,n){const k='dt_used_'+kind;let used=store.get(k,[]);if(!Array.isArray(used))used=[];used=used.filter(i=>i<n);if(used.length>=n)used=[];
+  const free=[];for(let i=0;i<n;i++)if(!used.includes(i))free.push(i);const i=free[Math.floor(Math.random()*free.length)];used.push(i);store.set(k,used);return i}
 function announceRound(){const lastR=!cardMode()&&!isBoard()&&T.segRound===segRounds()&&(!isEvening()||T.ev.idx===T.ev.list.length-1)&&segRounds()>1;if(lastR){DJ('dj_last');crowd('drum')}else DJ('dj_round',null,.3);const m=mult()>1;if(m){sfx('double');crowd('clap')}speak(t('sayRound',{n:T.segRound})+(m?' '+t('sayDouble'):''))}
 function unitDone(u){const cm=curMode(),a=u.ans;
   if(cm==='fake'){if(!T.fake)return false;return T.fake.sub==='write'?!!(a&&a.fake):T.fake.votes.has(u.id)}
   if(cm==='herd')return !!(T.herd&&T.herd.votes.has(u.id));
   if(cm==='vibe'){if(!T.vibe||T.vibe.sub!=='guess')return false;if(!vibeEligible(u))return true;return !!(a&&a.pos!=null)}
   if(!a)return false;
-  if(cm==='hitster')return a.slot!=null&&a.bonus!=null;if(cm==='year')return a.year!=null;if(cm==='hl')return !!a.dir;if(cm==='chip'||cm==='cover'||cm==='film'||cm==='scene'||cm==='esc')return a.choice!=null;if(cm==='snd')return false;if(cm==='who')return !!(T.who&&T.who.votes.has(u.id));if(cm==='type')return !!(a.gotT&&a.gotA);if(cm==='order')return !!a.order;if(cm==='tm')return a.year!=null;return false}
+  if(cm==='hitster')return a.slot!=null&&a.bonus!=null;if(cm==='year')return a.year!=null;if(cm==='hl')return !!a.dir;if(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film'||cm==='scene'||cm==='esc')return a.choice!=null;if(cm==='snd')return false;if(cm==='who')return !!(T.who&&T.who.votes.has(u.id));if(cm==='type')return !!(a.gotT&&a.gotA);if(cm==='order')return !!a.order;if(cm==='tm')return a.year!=null;return false}
 function reveal(){
   if(T.applying)return;
   /* gekozen maar niet bevestigd? Dan telt de keuze toch. */
@@ -1946,12 +1960,12 @@ function reveal(){
     T.units.forEach(u=>{if(u.out){u.res=null;return}const a=u.ans||{};const base=(a.gotT?3:0)+(a.gotA?2:0)+(u===fastU?1:0);
       if(!base){u.res={none:!a.tries,pts:0,gotT:false,gotA:false,tries:a.tries||0};loseLife(u);if(a.by)credit(a.by,false);return}
       const pts=addPts(u,base);anyOk=true;u.res={gotT:!!a.gotT,gotA:!!a.gotA,pts,tries:a.tries||0,fastest:u===fastU};credit(a.byT||a.byA,true,{ms:a.tT||a.tA,year:song.year})});
-  }else if(cm==='chip'||cm==='cover'||cm==='film'||cm==='esc'){const tot=roundTime()*1000;
+  }else if(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film'||cm==='esc'){const tot=roundTime()*1000;
     const escOrder=cm==='esc'?[...T.units.values()].filter(u=>!u.out&&u.ans&&u.ans.choice===T.bonusQ.answer).sort((x,y)=>x.ans.t-y.ans.t):[];
     T.units.forEach(u=>{if(u.out){u.res=null;return}const a=u.ans;if(!a||a.choice==null){u.res={none:true,pts:0};loseLife(u);return}
       const ok=a.choice===T.bonusQ.answer;let pts=0,douze=null;
       if(ok&&cm==='esc'){douze=ESC_PTS[escOrder.indexOf(u)]||1;pts=addPts(u,isEvening()||isBoard()?Math.max(1,Math.round(douze/2.4)):douze);anyOk=true}
-      else if(ok){pts=addPts(u,Math.max(1,Math.ceil(5*(1-a.t/tot))));anyOk=true}else loseLife(u);
+      else if(ok){pts=addPts(u,cm==='snip'?Math.max(1,SNIP.length-(a.st||0)):Math.max(1,Math.ceil(5*(1-a.t/tot))));anyOk=true}else loseLife(u);
       u.res={ok,pts,choice:a.choice,douze};credit(a.by,ok,{ms:a.t,year:song.year})});
   }else if(cm==='buzz'){anyOk=!!T.buzzWin}
   T.units.forEach(u=>{if(u.lives<0)u.lives=0});
@@ -1981,7 +1995,7 @@ function revealFake(){const F=T.fake,song=T.cur;if(!F)return;if(F.sub==='write')
 /* ---------- kuddegeest ---------- */
 async function startHerdRound(pre){let songs=pre?await pre.p:null;if(!songs||songs.length<2)songs=(await Promise.all([0,1,2,3].map(()=>getPlayableSong(false)))).filter(Boolean);songs.forEach(markPlayed);
   if(T.phase!=='loading')return;if(songs.length<2)return fail(t('errNone'));
-  const qs=tList('herdQs');T.herd={q:Math.floor(Math.random()*qs.length),songs,playing:0,nextAt:now()+HERD_CLIP,votes:new Map()};T.cur=songs[0];
+  const qs=tList('herdQs');T.herd={q:pickFresh('herd',qs.length),songs,playing:0,nextAt:now()+HERD_CLIP,votes:new Map()};T.cur=songs[0];
   T.phase='round';T.roundStart=now();T.deadline=T.roundStart+roundTime()*1000;T.lastSec=-1;playAudio(songs[0].preview,8);sync();announceRound()}
 function herdTick(){const H=T.herd;if(!H||now()<H.nextAt)return;H.playing=(H.playing+1)%H.songs.length;H.nextAt=now()+HERD_CLIP;playAudio(H.songs[H.playing].preview,8);tvKey='';renderTV()}
 function revealHerd(){const H=T.herd;if(!H)return;T.phase='reveal';const counts=H.songs.map(()=>0);H.votes.forEach(v=>counts[v.i]++);
@@ -1997,7 +2011,7 @@ function vibeEligible(u){const V=T.vibe;if(!V||u.out)return false;return members
 async function startVibeRound(pre){const online=[...T.players.values()].filter(p=>p.online&&!(unitOf(p)||{}).out);if(online.length<2)return fail(t('needTwo'));
   let songs=pre?await pre.p:null;if(!songs||songs.length<2)songs=(await Promise.all([0,1,2,3].map(()=>getPlayableSong(false)))).filter(Boolean);if(T.phase!=='loading')return;if(songs.length<2)return fail(t('errNone'));
   const dj=online[(T.round-1)%online.length];const scales=tList('vibeScales');
-  T.vibe={dj:dj.id,djUnit:dj.unit,scale:Math.floor(Math.random()*scales.length),target:Math.round(10+Math.random()*80),opts:songs,sub:'pick',pick:null};
+  T.vibe={dj:dj.id,djUnit:dj.unit,scale:pickFresh('vibe',scales.length),target:Math.round(10+Math.random()*80),opts:songs,sub:'pick',pick:null};
   T.phase='round';T.roundStart=now();T.deadline=now()+25000;T.lastSec=-1;audio.pause();sync();speak(t('sayVibe',{n:dj.name}))}
 function vibePick(i){const V=T.vibe;if(!V||V.sub!=='pick')return;if(!(i>=0&&i<V.opts.length))i=Math.floor(Math.random()*V.opts.length);
   V.pick=i;V.sub='guess';T.cur=V.opts[i];markPlayed(T.cur);T.roundStart=now();T.deadline=now()+Math.max(25,T.settings.time)*1000;T.lastSec=-1;playAudio(T.cur.preview,0);sync();announceRound()}
@@ -2291,7 +2305,7 @@ function onMsg(conn,m,fp){
     case 'tgen':if(T.phase==='lobby'&&Array.isArray(m.g)){p.tg=m.g.filter(x=>GENRES.includes(x)).slice(0,2);sync()}return;
     case 'sredraw':if(T.phase==='round'&&cm==='snd'&&T.snd&&T.snd.sub==='pick'&&!T.snd.subs.has(p.id)&&!T.snd.redrawn.has(p.id)){T.snd.redrawn.add(p.id);T.snd.hands.set(p.id,sndDeal(SND_HAND));sync()}return;
     case 'sjudge':if(T.phase==='round'&&cm==='snd'&&T.snd){const i=+m.i;if(Number.isInteger(i))sndVote(p,i)}return;
-    case 'chip':if(R&&(cm==='chip'||cm==='cover'||cm==='film'||cm==='esc')){const a=A();if(a.choice==null&&T.bonusQ.options.includes(m.choice)){a.choice=m.choice;a.by=p.id;a.t=tnow-T.roundStart;sync()}}return;
+    case 'chip':if(R&&(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film'||cm==='esc')){const a=A();if(a.choice==null&&T.bonusQ.options.includes(m.choice)){a.choice=m.choice;a.by=p.id;a.t=tnow-T.roundStart;if(cm==='snip')a.st=T.snip?Math.max(0,T.snip.i):0;sync()}}return;
     case 'fake':if(R&&cm==='fake'&&T.fake&&T.fake.sub==='write'){const a=A();const tx=String(m.text||'').replace(/\s+/g,' ').trim().slice(0,40);if(a.fake||!tx)return;
       if(norm(tx)===norm(T.cur.title)||overlap(T.cur.title,tx)>=.8){u.fakeErr=true;sync();return}a.fake=tx;a.by=p.id;u.fakeErr=false;sync()}return;
     case 'fvote':if(R&&cm==='fake'&&T.fake&&T.fake.sub==='vote'&&!T.fake.votes.has(u.id)){const o=T.fake.opts[m.i];if(o&&!o.authors.includes(u.id)){T.fake.votes.set(u.id,{i:m.i,by:p.id,t:tnow-T.roundStart});sync()}}return;
@@ -2328,7 +2342,7 @@ function onMsg(conn,m,fp){
     case 'resetHeard':playedM={};store.set('dt_played',{});sync();break;
     case 'next':hostNext();break;
     case 'lobby':toLobby();break;
-    case 'replay':if(['round','reveal','bingo'].includes(T.phase)&&audio.src){audio.currentTime=0;audio.play().catch(()=>{})}break;
+    case 'replay':if(['round','reveal','bingo'].includes(T.phase)&&audio.src&&!(T.phase==='round'&&curMode()==='snip')){audio.currentTime=0;audio.play().catch(()=>{})}break;
     case 'skip':if(canSkip())skipRound();break;
     case 'report':{const s=songOfUrl(audio.src)||T.cur;if(s&&s.key&&['noplay','wrong','year','other'].includes(m.why)){addReport(s,m.why,false);try{toast('🚩 '+t('repDone',{s:s.title}))}catch(e){}try{p.conn&&p.conn.send({t:'repok',ti:s.title,ar:s.artist})}catch(e){}sync()}break}
     case 'reps':try{p.conn&&p.conn.send({t:'reps',list:repList()})}catch(e){}break;
@@ -2381,7 +2395,8 @@ function view(p){const s=T.settings,u=unitOf(p),cm=curMode();
     if(cm==='order'&&T.ord)v.ord={songs:T.ord.songs.map(x=>({title:x.title,artist:x.artist})),playing:T.ord.playing};
     if(cm==='tm'&&T.tm){v.tm={i:T.tm.i,n:T.tm.songs.length,max:TM_PTS[0][T.tm.i]||3};v.decades=s.src==='mix'?s.decades:DECADES}
     if(cm==='hitster')v.q={type:T.bonusQ.type,options:T.bonusQ.options};
-    if(cm==='chip')v.q={options:T.bonusQ.options};
+    if(cm==='chip'||cm==='snip')v.q={options:T.bonusQ.options};
+    if(cm==='snip'&&T.snip)v.snip={i:T.snip.i,n:SNIP.length,pts:Math.max(1,SNIP.length-Math.max(0,T.snip.i))};
     if(cm==='year')v.decades=s.src==='mix'?s.decades:DECADES;
     if(cm==='hl'&&T.anchor)v.anchor=pubSong(T.anchor);
     if(cm==='buzz'){v.locked=T.locked.has(u.id);v.buzz=T.buzz?{who:pName(T.buzz.by),emoji:(T.players.get(T.buzz.by)||{}).emoji,me:T.buzz.by===p.id,team:T.buzz.unit===u.id,rem:Math.max(0,T.buzz.until-now()),options:T.buzz.by===p.id?T.bonusQ.options:null}:null}
@@ -2393,7 +2408,7 @@ function view(p){const s=T.settings,u=unitOf(p),cm=curMode();
     if(cm==='hitster'){v.q={type:T.bonusQ.type,answer:T.bonusQ.answer};v.ans={bonus:u.ans&&u.ans.bonus};v.canRescue=!!(u.res&&!u.res.ok&&!u.res.rescued&&u.coins>=3)}
     if(cm==='hl'&&T.anchor)v.anchor={year:T.anchor.year,title:T.anchor.title};
     if(cm==='buzz'){const w=T.units.get(T.buzzWin);v.buzzWin=w?{name:uName(w),emoji:w.emoji,me:w.id===u.id}:null}
-    if(cm==='chip'||cm==='fake'||cm==='cover')v.answer=c.title;
+    if(cm==='chip'||cm==='snip'||cm==='fake'||cm==='cover')v.answer=c.title;
     if(cm==='film')v.answer=srcName(c);
     if(cm==='esc'&&c){v.answer=T.bonusQ.answer;v.escInfo={country:escCountry(c.cc),year:c.year,win:c.win}}
     if(cm==='scene'&&T.scn)v.scn={src:T.scn.name,songs:T.scn.songs.map(pubSong),target:T.scn.target};
@@ -2421,7 +2436,7 @@ function tick(){
     if(cm==='buzz'){if(T.buzz){if(tn>=T.buzz.until)resolveBuzz(null)}else{const on=activeUnits();if(tn>=T.deadline||(on.length&&on.every(x=>T.locked.has(x.id))))reveal()}}
     else if(cm==='vibe'&&T.vibe&&T.vibe.sub==='pick'){if(tn>=T.deadline)vibePick(-1)}
     else if(cm==='snd')sndTick();
-    else{if(cm==='herd')herdTick();if(cm==='order')ordTick();if(cm==='tm')tmTick();if(cm==='scene')sceneTick();
+    else{if(cm==='herd')herdTick();if(cm==='snip')snipTick();if(cm==='order')ordTick();if(cm==='tm')tmTick();if(cm==='scene')sceneTick();
       if(cm==='chip'&&T.chip){const f=Math.min(1,(tn-T.roundStart)/(roundTime()*850));const r=T.chip.start+(1-T.chip.start)*f;setRate(r);T.chip.rate=r}
       const on=activeUnits();const all=on.length>0&&on.every(unitDone);if(tn>=T.deadline||all)reveal()}
   }else if(T.phase==='quick'&&T.quick&&T.quick.sub==='play'){const on=activeUnits();const all=on.length>0&&on.every(x=>T.quick.ans.has(x.id));if(tn>=T.deadline||all)quickShow()}
@@ -2442,9 +2457,10 @@ function togglePause(){
   if(T.paused){const P=T.paused,d=now()-P.at;T.paused=null;
     T.deadline+=d;T.roundStart+=d;if(T.buzz){T.buzz.at+=d;T.buzz.until+=d}if(T.herd)T.herd.nextAt+=d;if(T.ord)T.ord.nextAt+=d;if(T.tm)T.tm.nextAt+=d;if(T.scn)T.scn.nextAt+=d;if(T.esc){T.esc.endAt+=d;T.esc.nextAt+=d;if(T.esc.solvedAt)T.esc.solvedAt+=d;if(T.esc.endShowAt)T.esc.endShowAt+=d}if(T.snd&&T.snd.nextAt)T.snd.nextAt+=d;if(T.pot){const Q=T.pot;Q.boomAt+=d;Q.lockUntil+=d;Q.pickUntil+=d;if(Q.showUntil)Q.showUntil+=d}if(T.tour&&T.tour.until)T.tour.until+=d;
     if(T.battle){T.battle.startedAt+=d;T.battle.nextSwap=(T.battle.nextSwap||0)+d}if(T.bingo)T.bingo.endAt+=d;if(T.board)T.board.nextStep=(T.board.nextStep||0)+d;
+    if(T.snip&&!T.snip.done){T.snip.playing=false;T.snip.i=Math.max(-1,T.snip.i-1);T.snip.nextAt=now()+1200;P.playing=false}   /* het onderbroken fragment speelt opnieuw */
     if(P.q)sched(P.q.fn,P.q.left);if(P.playing&&audio.src)audio.play().catch(()=>{});sfx('start');sync();return}
   if(!pausable())return;
-  T.paused={at:now(),playing:!audio.paused};audio.pause();
+  T.paused={at:now(),playing:!audio.paused};audio.pause();if(T.snip)T.snip.tok++;
   if(T.qFn&&T.qAt>now()){clearTimeout(T.qTimer);T.paused.q={fn:T.qFn,left:T.qAt-now()};T.qFn=null}
   sfx('lose');sync();speak(t('sayPause'));DJ('dj_pause')}
 function takePre(cm){const P=T.pre;T.pre=null;return P&&P.mode===cm?P:null}
@@ -2522,6 +2538,18 @@ async function startOrderRound(pre){let c=pre?await pre.p:null;if(!c||c.length<3
   if(songs.length<3)return fail(t('errNone'));songs.forEach(markPlayed);
   T.ord={songs,playing:0,nextAt:now()+HERD_CLIP,correct:songs.map((_,i)=>i).sort((a,b)=>songs[a].year-songs[b].year)};T.cur=songs[0];
   T.phase='round';T.roundStart=now();T.deadline=T.roundStart+roundTime()*1000;T.lastSec=-1;playAudio(songs[0].preview,8);sync();announceRound()}
+/* Kortste fragment: speelt het begin van het nummer telkens iets langer (1, 2, 4, 8, 15 s) met stilte ertussen */
+function snipTick(){const S=T.snip;if(!S||S.done)return;const tn=now();
+  if(T.deadline-tn<SNIP_END)T.deadline=tn+SNIP_END;   /* nooit aflopen voor het laatste fragment gespeeld is */
+  if(S.playing||tn<S.nextAt)return;
+  S.i++;S.playing=true;const tok=++S.tok,sec=SNIP[S.i];let armed=false;
+  const stop=()=>{if(T.snip!==S||S.tok!==tok||T.phase!=='round')return;S.tok++;try{audio.pause()}catch(e){}S.playing=false;
+    if(S.i>=SNIP.length-1){S.done=true;T.deadline=now()+SNIP_END;T.lastSec=-1}else S.nextAt=now()+SNIP_GAP;tvKey='';renderTV();sync()};
+  const arm=()=>{if(armed)return;armed=true;setTimeout(stop,sec*1000)};   /* de tijd loopt pas als je echt iets hoort */
+  try{audio.currentTime=0}catch(e){}
+  audio.addEventListener('playing',arm,{once:true});setTimeout(arm,2500);
+  setVol(1);try{const pr=audio.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}
+  tvKey='';renderTV();sync()}
 function ordTick(){const O=T.ord;if(!O||now()<O.nextAt)return;O.playing=(O.playing+1)%O.songs.length;O.nextAt=now()+HERD_CLIP;playAudio(O.songs[O.playing].preview,8);tvKey='';renderTV();sync()}
 function revealOrder(){const O=T.ord;if(!O)return;T.phase='reveal';let anyOk=false;const n=O.songs.length;
   T.units.forEach(u=>{if(u.out){u.res=null;return}const a=u.ans;if(!a||!a.order){u.res={none:true,pts:0};loseLife(u);return}
@@ -2913,7 +2941,7 @@ function resultsHTML(){const cm=curMode();
     else if(cm==='who')mid=r.none?`<span class="bad">${t('late')}</span>`:`${esc(r.voteEmoji)} ${esc(r.vote)} <span class="${r.maj?'ok':'bad'}">${r.maj?'✔':'✖'}</span>`;
     else if(cm==='snd')mid=r.judge?`${T.snd&&T.snd.v==='jury'?'⚖️ '+t('sndJudgeWord'):'🗳️ '+t('sndVoterWord')}`:r.card?`${r.win?'🏆 ':''}<span class="${r.win?'ok':''}">${esc(r.card.title)}</span>${T.snd&&T.snd.v!=='jury'?' · 🗳️'+r.votes:''}`:`<span class="bad">${t('late')}</span>`;
     else if(cm==='esc')mid=r.none?`<span class="bad">${t('late')}</span>`:r.ok?`<span class="ok douze">${r.douze} ${t('escPts')}</span>`:`<span class="bad">✖ ${esc(r.choice)}</span>`;
-    else if(cm==='chip'||cm==='cover'||cm==='film')mid=r.none?`<span class="bad">${t('late')}</span>`:r.ok?`<span class="ok">✔ ${t('correct')}</span>`:`<span class="bad">✖ ${esc(r.choice)}</span>`;
+    else if(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film')mid=r.none?`<span class="bad">${t('late')}</span>`:r.ok?`<span class="ok">✔ ${t('correct')}</span>`:`<span class="bad">✖ ${esc(r.choice)}</span>`;
     else if(cm==='fake')mid=`${r.ok?`<span class="ok">✔ ${t('foundReal')}</span>`:`<span class="bad">✖</span>`}${r.fooled?` <span class="gold">🎭 ${t('fooledN',{n:r.fooled})}</span>`:''}`;
     else if(cm==='herd')mid=r.none?`<span class="bad">${t('late')}</span>`:`${'ABCD'[r.pick]} ${r.ok?'<span class="ok">🐄 '+t('withHerd')+'</span>':'<span class="bad">✖</span>'}${r.alone?' 🐑':''}`;
     else if(cm==='vibe')mid=r.dj&&r.pos==null?`<span class="gold">🎧 DJ</span>`:r.none?`<span class="bad">${t('late')}</span>`:`🎯 ${r.pos} <span class="${r.base>=3?'ok':r.base?'gold':'bad'}">±${r.d}</span>${r.dj?' 🎧':''}`;
@@ -2939,6 +2967,7 @@ function roundScreen(){const s=T.settings,cm=curMode();let stage,ask;
   if(cm==='hl'&&T.anchor){const a=T.anchor;stage=`<div class="anchor-tv" style="--c:${decCol(a.year)}"><div class="lb">${t('prevSong')}</div><div class="y">${a.year}</div><div class="t">${esc(a.title)}</div><div class="a">${esc(a.artist)}</div></div><div class="hlarrows"><span>⏪ ${t('older')}</span><span>${t('newer')} ⏩</span></div>${vinylHTML('?')}`;ask=`<b>${t('askHL',{y:a.year})}</b>${t('askHLSub')}`}
   else if(cm==='buzz'){stage=`<div class="eq">${bars(10)}</div><div class="buzzring">BUZZ!</div><div class="eq">${bars(10)}</div>`;ask=`<b>${t('askBuzz')}</b>${t('askBuzzSub')}`}
   else if(cm==='year'){stage=`<div class="eq">${bars(12)}</div>${vinylHTML('?')}<div class="eq">${bars(12)}</div>`;ask=`<b>${t('askGuess')}</b>${t('askGuessSub')}`}
+  else if(cm==='snip'){const S=T.snip||{i:-1};stage=`<div class="chipbig">✂️<b>${S.i<0?'…':SNIP[S.i]+' s'}</b><small>${S.i<0?t('snipSoon'):S.playing?t('snipStage',{i:S.i+1,n:SNIP.length}):t('snipHush')}</small><div class="snipdots">${SNIP.map((x,k)=>`<i class="${k<S.i||(k===S.i&&!S.playing)?'done':k===S.i?'on':''}">${x} s<em>${SNIP.length-k} ⭐</em></i>`).join('')}</div></div>${vinylHTML('?')}`;ask=`<b>${t('whatTitle')}</b>${t('snipSub')}`}
   else if(cm==='chip'){const up=T.chip&&T.chip.start>1;stage=`<div class="chipbig">${up?'🐿️':'🐌'}<b id="chiprate">×${T.chip?T.chip.start.toFixed(2):'1.00'}</b><small>${up?t('chipFast'):t('chipSlow')}</small></div>${vinylHTML('?')}`;ask=`<b>${t('whatTitle')}</b>${t('chipSub')}`}
   else if(cm==='who'&&T.who){const c=T.cur;const on=[...T.players.values()].filter(p=>p.online);stage=`<div class="whowrap">${songTile(c,'playing')}<div class="whoq">🙋 ${esc(T.who.q)}</div></div>`;ask=`<b>${t('whoTv')}</b>${t('whoVotes',{a:T.who.votes.size,b:on.length})}`}
   else if(cm==='film'){const q=T.bonusQ;stage=`<div class="covq"><div class="filmreel">${vinylHTML('🎞️')}</div><div class="fopts">${q.options.map((o,i)=>`<div class="fopt"><span class="ltr L${i%4}">${'ABCD'[i]}</span><span>${esc(o)}</span></div>`).join('')}</div></div>`;ask=`<b>${t('askFilm')}</b>${t('askFilmSub')}`}
@@ -2971,7 +3000,7 @@ function revealScreen(){const s=T.settings,cm=curMode(),c=T.cur;let extra='';
   if(cm==='year')extra=nlineHTML();
   if(cm==='hl'&&T.anchor)extra=`<div class="bonusline">${t('hlCompare',{a:'<b>'+T.anchor.year+'</b>',b:'<b class="gold">'+c.year+'</b>'})} ${c.year>T.anchor.year?'⏩ '+t('newer'):c.year<T.anchor.year?'⏪ '+t('older'):'= '+t('sameYear')}</div>`;
   if(cm==='buzz'){const w=T.units.get(T.buzzWin);extra=`<div class="bonusline">${w?t('buzzWin',{n:w.emoji+' <b>'+esc(uName(w))+'</b>'}):t('buzzNobody')}</div>`}
-  if(cm==='chip')extra=`<div class="bonusline">${t('chipNormal')}</div>`;
+  if(cm==='chip'||cm==='snip')extra=`<div class="bonusline">${t('chipNormal')}</div>`;
   if(cm==='who'&&T.who){const W0=T.who;const cs=[...(W0.counts||new Map()).entries()].sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...cs.map(x=>x[1]));
     extra=`<div class="bonusline">🙋 ${esc(W0.q)}</div><div class="hbars">${cs.map(([id,n])=>{const q=T.players.get(id);const vs=[...W0.votes.values()].filter(x=>x.target===id).map(x=>{const b=T.players.get(x.by);return b?b.emoji:''}).join('');return `<div class="hbar ${(W0.tops||[]).includes(id)?'win':''}"><span class="ht">${(W0.tops||[]).includes(id)?'👑 ':''}${q?q.emoji+' '+esc(q.name):'?'}</span><span class="hb"><i style="width:${n/mx*100}%"></i></span><b>${vs}</b></div>`}).join('')||`<p>${t('whoNobody')}</p>`}</div>`}
   if(cm==='esc'&&c&&c.cc){const ord=[...T.units.values()].filter(u=>u.res&&u.res.douze).sort((a,b)=>b.res.douze-a.res.douze);
@@ -3321,7 +3350,7 @@ function phKey(v){const a=v.ans||{};let k=[v.phase,v.round,v.me.host,v.lang,v.mo
     if(m==='hitster')k+='|'+(a.slot==null?'place':a.bonus==null?'bonus':'done');
     else if(m==='year')k+='|'+(a.year==null?'pick':'done');
     else if(m==='hl')k+='|'+(a.dir?'done':'pick');
-    else if(m==='chip'||m==='cover'||m==='film'||m==='esc')k+='|'+(a.choice!=null);
+    else if(m==='chip'||m==='snip'||m==='cover'||m==='film'||m==='esc')k+='|'+(a.choice!=null)+(m==='snip'&&v.snip?'|'+v.snip.i:'');
     else if(m==='scene'&&v.scn)k+='|'+(a.choice!=null)+v.scn.heard+v.scn.playing;
     else if(m==='snd'&&v.snd)k+='|'+v.snd.sub+'|'+v.snd.mine+'|'+v.snd.isJudge+v.snd.voted+(v.snd.order?v.snd.order.length:'')+'|'+v.snd.nSubs+'|'+v.snd.nVotes+'|'+v.snd.hand.map(c=>c.title).join(',');
     else if(m==='type'&&v.typ)k+='|'+v.typ.gotT+v.typ.gotA+v.typ.tries;
@@ -3404,7 +3433,7 @@ function wizShow(v){const st=P.step||1;document.querySelectorAll('.wpane').forEa
   const s=v&&v.settings;
   /* stap 1: de gekozen spelvorm met uitleg staat vast onderaan, je hoeft er niet voor te scrollen; tik = naar de instellingen */
   const wm=document.getElementById('wmode'),pi=document.getElementById('poolinfo');
-  if(wm){wm.hidden=st!==1||!s;if(s&&st===1)wm.innerHTML=`<span>${modeEm(s.mode)}</span><div><b>${t('m_'+s.mode)} <i>⚙︎</i></b><small>${t('md_'+s.mode)}</small></div>`}
+  if(wm){wm.hidden=st!==1||!s;if(s&&st===1){const few=NEED3.includes(s.mode)&&v.players&&v.players.filter(p=>p.online).length<3;wm.innerHTML=`<span>${modeEm(s.mode)}</span><div><b>${t('m_'+s.mode)} <i>⚙︎</i></b>${few?`<small class="w3">⚠️ ${t('best3',{m:t('m_'+s.mode)})}</small>`:`<small>${t('md_'+s.mode)}</small>`}</div>`}}
   if(pi)pi.hidden=st===1;
   if(!s)return;const e=document.getElementById('wsteps');if(!e)return;
   const sum=[`${modeEm(s.mode)} ${t('m_'+s.mode)}`,`🎵 ${s.src==='live'?(v.live?esc(v.live.name):'—'):v.pool}`,`👥 ${v.players.length}`];
@@ -3473,6 +3502,8 @@ function roundPhone(v){const H=v.me.host,u=v.unit,a=v.ans||{},m=v.mode,me=v.me;
       <div class="chipset">${DECADES.map(d=>`<button class="tg" data-act="ydec" data-v="${d}">${decLabel(d)}</button>`).join('')}</div>
       <button class="btn big" data-act="ysend">✔ ${t('confirm')}</button>`}
     return waiting('⏳',t('yourGuess',{g:a.year}))}
+  if(m==='snip'){const Sn=v.snip||{i:-1,n:5,pts:5};if(a.choice==null)return `<div><h2>${t('whatTitle')}</h2><p>${t('snipTip')}</p></div>${teamNote}<div class="snipnow">✂️ ${Sn.i<0?t('snipSoon'):t('snipStage',{i:Sn.i+1,n:Sn.n})}<b>${t('snipNow',{n:Sn.pts})}</b></div><div class="opts">${optBtns(v.q.options,'chip',null)}</div>${H?`<div class="norep">${hostCtl()}</div>`:''}`;
+    return waiting('✂️',t('answerIn'))}
   if(m==='chip'){if(a.choice==null)return `<div><h2>${t('whatTitle')}</h2><p>${t('chipTip')}</p></div>${teamNote}${bar}<div class="opts">${optBtns(v.q.options,'chip',null)}</div>${H?hostCtl():''}`;
     return waiting('🐿️',t('answerIn'))}
   if(m==='buzz'){
@@ -3549,7 +3580,7 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
     else if(m==='snd'){const Sv=v.snd||{};verdict=r.judge?`<div class="verdict gold">${Sv.v==='jury'?'⚖️ '+t('sndWasJudge'):'🗳️ '+t('sndWasVoter')}</div>`:r.win?`<div class="verdict ok">🏆 ${t('sndYouWin')} +${r.pts}</div>`:r.card?(r.pts?`<div class="verdict gold">🗳️ ${t('sndGotVotes',{n:r.votes})} +${r.pts}</div>`:`<div class="verdict bad">${t('sndNotChosen')}</div>`):`<div class="verdict bad">${t('tooLate')}</div>`;
       extra=Sv.prompt?`<div class="sndprompt">🎭 ${esc(Sv.prompt)}</div><p class="center">${Sv.winName?t('sndWinner',{n:'<b>'+esc(Sv.winName)+'</b>'}):t('sndNoWin')}</p><div class="sec">${(Sv.order||[]).map((c,i)=>`<div class="hrow ${(c.votes&&Sv.winName&&c.votes===Math.max(...Sv.order.map(o=>o.votes||0)))?'win':''}"><span>${Sv.v==='jury'?'':'🗳️'+(c.votes||0)}</span><span class="n">${esc(c.title)}</span><b>${esc(c.who||'')}</b></div>`).join('')}</div>`:''}
     else if(m==='esc')verdict=(v.escInfo?`<p class="center">🎤 ${esc(v.escInfo.country)} · ${v.escInfo.year}${v.escInfo.win?' · 🏆 '+t('escWon'):''}</p>`:'')+(r.none?`<div class="verdict bad">${t('tooLate')}</div>`:r.ok?`<div class="verdict ok">🎤 ${r.douze} ${t('escPts')}${r.douze!==r.pts?' (+'+r.pts+')':''}</div>`:`<div class="verdict bad">${t('wrongV')}</div>`);
-    else if(m==='chip'||m==='cover'||m==='film')verdict=r.none?`<div class="verdict bad">${t('tooLate')}</div>`:r.ok?`<div class="verdict ok">${t('ptsV',{n:r.pts})}</div>`:`<div class="verdict bad">${t('wrongV')}</div>`;
+    else if(m==='chip'||m==='snip'||m==='cover'||m==='film')verdict=r.none?`<div class="verdict bad">${t('tooLate')}</div>`:r.ok?`<div class="verdict ok">${t('ptsV',{n:r.pts})}</div>`:`<div class="verdict bad">${t('wrongV')}</div>`;
     else if(m==='fake'){verdict=`<div class="verdict ${r.ok?'ok':'bad'}">${r.ok?t('foundRealV'):t('fooledV')}</div>`;extra=`<p class="center">${t('realWas',{t:'<b>'+esc(v.answer)+'</b>'})}</p>${r.fooled?`<p class="gold center">🎭 ${t('fooledN',{n:r.fooled})}</p>`:''}${r.pts?`<p class="gold center">+${r.pts} ⭐</p>`:''}`}
     else if(m==='herd'&&v.herd){const Hd=v.herd;verdict=r.none?`<div class="verdict bad">${t('tooLate')}</div>`:`<div class="verdict ${r.ok?'ok':'bad'}">${r.ok?t('withHerdV'):Hd.win<0?t('herdTieV'):t('notHerdV')}</div>`;
       extra=`<div class="sec">${Hd.songs.map((sg,i)=>`<div class="hrow ${i===Hd.win?'win':''}"><span>${'ABCD'[i]}</span><span class="n">${esc(sg.title)}</span><b>${Hd.counts[i]}</b></div>`).join('')}</div>${r.alone?`<p class="center">🐑 ${t('aloneSheep')}</p>`:''}`}
@@ -3574,7 +3605,7 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
   case 'error':return W(`<div class="hero"><div class="em">😵</div><h2>${t('oops')}</h2><p>${esc(v.msg)}</p></div>${H?`<button class="btn big" data-act="next">${t('tryAgain')}</button><button class="btn ghost big" data-act="lobby">${t('backStart')}</button>`:''}`);
   }return W('')}
 function localPool(s){if(s.src==='pack')return SONGS.filter(x=>[...s.pack].some(c=>x.tags.includes(c))).length;if(s.src==='live')return P.v&&P.v.live?P.v.live.n:0;return SONGS.filter(x=>[...x.tags].some(c=>s.genres.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year)))).length}
-const MODE_GROUPS=[['guess','🎯',['hitster','year','hl','buzz','chip','cover','type','order','tm','esc']],['film','🎬',['film','scene']],['party','🎉',['fake','herd','vibe','snd','who','potato']],['coop','🤝',['escape']],['long','🏆',['evening','tour','board','bingo','battle']]];
+const MODE_GROUPS=[['guess','🎯',['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','esc']],['film','🎬',['film','scene']],['party','🎉',['fake','herd','vibe','snd','who','potato']],['coop','🤝',['escape']],['long','🏆',['evening','tour','board','bingo','battle']]];
 function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const k=JSON.stringify(v.wishes||{})+v.myWish+LANG;if(wg.dataset.k!==k){wg.dataset.k=k;wg.innerHTML=MODES.map(([id,em])=>`<button class="tg ${v.myWish===id?'on':''}" data-act="wish" data-v="${id}">${em} ${t('m_'+id)}${v.wishes&&v.wishes[id]?' · '+v.wishes[id]:''}</button>`).join('')}}}const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};const s=v.settings;
   const teamsOn=(s?s.play:v.play)==='teams';const nT=s?s.teams:v.teams||2;
   const st=document.getElementById('secTeam');if(st)st.hidden=!teamsOn;
@@ -3584,7 +3615,7 @@ function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const 
   if(teamsOn)set('steam',TEAMS.slice(0,nT).map(([id,c,em])=>`<button class="tg team ${v.me.team===id?'on':''}" style="--c:${c}" data-act="team" data-v="${id}">${em} ${t('team_'+id)}</button>`).join(''));
   if(!v.me.host){set('lobsum',`<b>${modeEm(v.baseMode)} ${t('m_'+v.baseMode)}</b><br><span class="small">${t('md_'+v.baseMode)}</span><br>👥 ${v.play==='teams'?t('nTeams',{n:v.teams}):t(v.play)}`);return}
   if(!s)return;
-  {const card=([id,em])=>`<button class="modecard ${s.mode===id?'on':''}" data-act="set" data-k="mode" data-v="${id}"><span class="me">${em}</span><b>${t('m_'+id)}</b>${id==='evening'?`<small>${t('eveningShort')}</small>`:''}${v.wishes&&v.wishes[id]?`<i class="wishn">👍${v.wishes[id]}</i>`:''}</button>`;
+  {const card=([id,em])=>`<button class="modecard ${s.mode===id?'on':''}" data-act="set" data-k="mode" data-v="${id}"><span class="me">${em}</span><b>${t('m_'+id)}</b>${id==='evening'?`<small>${t('eveningShort')}</small>`:''}${NEED3.includes(id)?'<i class="need3">3+</i>':''}${v.wishes&&v.wishes[id]?`<i class="wishn">👍${v.wishes[id]}</i>`:''}</button>`;
    const seen=new Set();const grp=MODE_GROUPS.map(([g,ge,ids])=>{const ms=ids.map(id=>MODES.find(m=>m[0]===id)).filter(Boolean);ms.forEach(m=>seen.add(m[0]));return [g,ge,ms]});
    const rest=MODES.filter(m=>!seen.has(m[0]));if(rest.length)grp[0][2]=grp[0][2].concat(rest);
    set('smode',`<button class="modecard surprise" data-act="preset" data-v="random"><span class="me">🎲</span><b>${t('surprise')}</b><small>${t('surpriseSub')}</small></button>`+grp.map(([g,ge,ms])=>`<div class="mgrp">${ge} ${t('mg_'+g)}</div>`+ms.map(card).join('')).join(''))}
@@ -3633,7 +3664,7 @@ function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const 
   set('pman',v.players.map(p=>{const tm=TEAMS.find(x=>x[0]===p.team);const me=p.id===v.me.id;return `<div class="prow ${p.online?'':'off'}" style="--c:${p.color}"><span class="e">${p.emoji}</span><span class="n">${esc(p.name)}${p.host?' 👑':''}${me?' <small>('+t('you')+')</small>':''}${p.online?'':' 📵'}</span>${s.play==='teams'?`<button class="tg team ${tm?'on':''}" style="--c:${tm?tm[1]:'#888'}" data-act="pteam" data-v="${p.id}">${tm?tm[2]:'❔'}</button>`:''}${me?'':`<button class="tg" data-act="mkhost" data-v="${p.id}" ${p.online?'':'disabled'}>👑</button><button class="tg kick ${P.kickArm===p.id?'armed':''}" data-act="pkick" data-v="${p.id}">${P.kickArm===p.id?t('kickSure'):'✖'}</button>`}</div>`}).join(''));
   set('svoice',`<button class="tg ${s.voice?'on':''}" data-act="tog" data-v="voice">${s.voice?'🔊':'🔇'} ${t('announcer')}</button><button class="tg ${s.crowd?'on':''}" data-act="tog" data-v="crowd">${s.crowd?'👏':'🔇'} ${t('crowdSounds')}</button><button class="tg ${s.mascot?'on':''}" data-act="tog" data-v="mascot">💿 ${t('mascotLbl')}</button>`);
   set('svol',[1,2,3,4,5].map(n=>`<button class="tg ${(s.vol||5)===n?'on':''}" data-act="set" data-k="vol" data-v="${n}">${'▮'.repeat(n)}</button>`).join(''));
-  const n=v.pool;const need=m==='bingo'?(s.bingo===4?28:16):m==='battle'?s.battleSize+2:m==='evening'?12:8;const few3=(m==='snd'||m==='who')&&v.players.filter(p=>p.online).length<3;set('poolinfo',s.src==='mix'&&!s.genres.length?'⚠️ '+t('pickGenre'):s.src==='mix'&&!s.decades.length?'⚠️ '+t('pickDecade'):s.src==='live'&&!v.live?'⚠️ '+t('liveNone'):n<need?'⚠️ '+t('poolN',{n}):few3?'⚠️ '+t('sndNeed3'):'');
+  const n=v.pool;const need=m==='bingo'?(s.bingo===4?28:16):m==='battle'?s.battleSize+2:m==='evening'?12:8;const few3=(m==='snd'||m==='who')&&v.players.filter(p=>p.online).length<3;set('poolinfo',s.src==='mix'&&!s.genres.length?'⚠️ '+t('pickGenre'):s.src==='mix'&&!s.decades.length?'⚠️ '+t('pickDecade'):s.src==='live'&&!v.live?'⚠️ '+t('liveNone'):n<need?'⚠️ '+t('poolN',{n}):few3?'⚠️ '+t('sndNeed3'):(NEED3.includes(m)&&v.players.filter(p=>p.online).length<3)?'⚠️ '+t('best3',{m:t('m_'+m)}):'');
  const sb=document.getElementById('startBtn');if(sb)sb.disabled=n<need||few3;
   wizShow(v);
   set('tvwarn',(v.tvReady?'':`<div class="lost">${t('pressTvFirst')}</div>`)+(v.liveStatus&&s.src!=='live'?`<div class="lost">${esc(v.liveStatus)}</div>`:''))}
