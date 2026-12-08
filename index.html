@@ -3203,6 +3203,8 @@ const P={code:(params.get('r')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice
 if(!P.code&&sessOk)P.code=SESS.code;
 /* jonb.be: één profiel voor alle spellen, en de telefoon volgt de TV van spel naar spel */
 const JAUTO=!!(window.JONB&&MODE!=='tv'&&JONB.auto());let JF=null;
+/* de telefoon voelt levend: knoppen veren, tikjes, trillen, confetti (JONB.feel in jonb.js) */
+const FEEL=(window.JONB&&MODE!=='tv'&&JONB.feel)?JONB.feel.on():null;
 if(window.JONB&&MODE!=='tv')try{const jp=JONB.profile();if(jp){P.name=jp.name.slice(0,14);if(EMOJIS.includes(jp.avatar))P.emoji=jp.avatar}else if(P.name)JONB.profile({name:P.name,avatar:P.emoji})}catch(e){}
 const jSave=()=>{if(window.JONB)try{JONB.profile({name:P.name,avatar:P.emoji})}catch(e){}};
 let wl=null;async function wake(){try{if('wakeLock' in navigator&&(!wl||wl.released))wl=await navigator.wakeLock.request('screen')}catch(e){}}
@@ -3758,7 +3760,15 @@ function updOrd(v){const box=document.getElementById('ordopts');if(!box)return;b
   const sb=document.getElementById('ordsend');if(sb)sb.disabled=!(v&&v.ord&&(P.ord||[]).length===v.ord.songs.length)}
 
 /* trillen bij belangrijke momenten */
-function haptic(v){try{if(!navigator.vibrate)return;const r=v.res;
+function haptic(v){try{const r=v.res;
+  if(FEEL){FEEL.lang(LANG==='en'?'en':'nl');const fk=v.phase+'|'+v.round;if(fk!==P.fkey){P.fkey=fk;FEEL.enter(document.getElementById('app'))}
+    if(v.phase==='reveal'&&r){(r.ok||r.pts>0||r.buzzOk)?FEEL.ok(''):FEEL.bad('')}
+    else if(v.phase==='round'&&v.buzz&&v.buzz.me)FEEL.turn('');
+    else if(v.phase==='round'&&v.vibe&&v.vibe.isDj&&v.vibe.sub==='pick')FEEL.turn('');
+    else if(v.phase==='end')FEEL.win('');
+    else if(v.phase==='round')FEEL.pick('');
+    return}
+  if(!navigator.vibrate)return;
   if(v.phase==='reveal'&&r){const good=r.ok||r.pts>0||r.buzzOk;navigator.vibrate(good?[40,60,40]:[160])}
   else if(v.phase==='round'&&v.buzz&&v.buzz.me)navigator.vibrate([80,40,80]);
   else if(v.phase==='round'&&v.vibe&&v.vibe.isDj&&v.vibe.sub==='pick')navigator.vibrate(120);
