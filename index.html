@@ -10,9 +10,20 @@
 <meta name="apple-mobile-web-app-title" content="Draaitafel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Unbounded:wght@600;800;900&family=Righteous&family=Press+Start+2P&family=Bungee&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- Niets van een andere server mag de pagina tegenhouden: letters, PeerJS en de QR-bibliotheek laden op de achtergrond.
+     Is een server traag of onbereikbaar, dan proberen we een tweede adres; lukt PeerJS helemaal niet, dan speelt alles via de omweg (relay). -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Unbounded:wght@600;800;900&family=Righteous&family=Press+Start+2P&family=Bungee&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>
+(function(){var L=window.__libs={};
+  function fire(k){try{window.dispatchEvent(new Event('dt-lib-'+k))}catch(e){}}
+  function load(k,urls,i){var s=document.createElement('script');s.async=true;s.src=urls[i];
+    s.onload=function(){L[k]=1;fire(k)};
+    s.onerror=function(){if(i+1<urls.length)load(k,urls,i+1);else{L[k]=-1;fire(k)}};
+    document.head.appendChild(s)}
+  load('peer',['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'],0);
+  load('qr',['https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js','https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js'],0);
+})();
+</script>
 <script src="songs.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -2601,7 +2612,7 @@ function relayStopTV(){const R=T.relay;if(!R)return;R.stop=true;clearInterval(R.
 function relayStartTV(code){relayStopTV();if(!relayOK())return;const R=T.relay={code,links:[],stop:false,ok:false};const base=RTOPIC(code);
   RELAYS.forEach(url=>{const L={mq:null,vcs:new Map()};R.links.push(L);
     const open=()=>{if(R.stop)return;const mq=L.mq=Mq(url,{
-      open(){mq.sub(base+'/up/+');R.ok=true;setTimeout(()=>{if(!R.stop&&T.phase==='boot'){T.phase='lobby';T.msg='';tvKey='';sync()}},3500)},
+      open(){mq.sub(base+'/up/+');R.ok=true;setTimeout(()=>{if(!R.stop&&T.phase==='boot'){T.phase='lobby';T.msg='';tvKey='';sync()}},window.Peer?2000:700)},   /* lobby zodra de omweg er is; PeerJS krijgt kort voorrang als het geladen is */
       msg(topic,txt){const cid=topic.slice(topic.lastIndexOf('/')+1);let m;try{m=JSON.parse(txt)}catch(e){return}if(!m||typeof m!=='object'||!cid)return;let vc=L.vcs.get(cid);
         if(m.t==='bye'){if(vc){vc.silent=true;vc.close()}return}
         if(!vc){if(m.t!=='join'){mq.pub(base+'/dn/'+cid,'{"t":"who"}');return}if(L.vcs.size>40)return;
@@ -3132,6 +3143,9 @@ function startPeer(code){
   /* jonb.be: de kamer zit in de QR-code, en telefoons die de TV volgen horen dat de TV nu hier is */
   if(window.JONB)try{const jr=JONB.tv('music',code);if(jr)T.joinUrl+='&j='+jr}catch(e){}
   relayStartTV(code);
+  if(window.Peer)peerUp(code);   /* anders start PeerJS vanzelf zodra de bibliotheek er is (zie tvInit) */
+}
+function peerUp(code){if(T.code!==code||!window.Peer||(T.peer&&!T.peer.destroyed))return;
   const peer=new Peer(PREFIX+code);T.peer=peer;
   peer.on('open',()=>{ss.set('dt_tv',code);store.set('dt_tvcode',{code,ts:Date.now()});if(T.phase==='boot')T.phase='lobby';T.msg='';tvKey='';sync()});
   peer.on('connection',onConn);
@@ -3146,7 +3160,7 @@ function tvInit(){
   document.body.classList.add('is-tv');
   /* op een liggend scherm (TV, laptop): meteen door naar de lobby als geluid mag; een telefoon die hier belandt krijgt de oude vraag */
   if(!(window.matchMedia&&matchMedia('(max-aspect-ratio:1/1)').matches)){T.probing=true;
-    probeSound().then(ok=>{T.probing=false;if(ok&&!T.unlocked){unlock();onFirstKey()}else{tvKey='';renderTV()}})}
+    probeSound().then(ok=>{T.probing=false;if(ok&&!T.unlocked){try{unlock();onFirstKey()}catch(e){}}tvKey='';renderTV()})}
   const saved=store.get('dt_settings',null);if(saved){applySettings(saved);if(T.settings.src==='live')T.settings.src='mix'}
   applyTheme(T.settings.theme);applyZoom();
   ['corner','cwarn','welcome'].forEach(id=>{if(!document.getElementById(id)||!document.getElementById(id).parentNode){}});
@@ -3165,7 +3179,9 @@ function tvInit(){
       if((k==='Enter'||k==='Select')&&window.JONB){e.preventDefault();JONB.confirmHome()}return}
     if(ok&&['reveal','quickend','end','segintro','howto','board','tourband','tournews'].includes(T.phase)){e.preventDefault();hostNext()}});
   setInterval(tick,250);
-  if(!window.Peer){T.phase='error';T.msg=t('errPeerLib');renderTV();return}
+  /* PeerJS laadt op de achtergrond; tot het er is (of als het nooit komt) loopt alles via de omweg */
+  window.addEventListener('dt-lib-peer',()=>{if(window.Peer&&T.code)peerUp(T.code)});
+  window.addEventListener('dt-lib-qr',()=>{cornerCode='';tvKey='';renderTV()});
   const keep=store.get('dt_tvcode',null);const code=ss.get('dt_tv')||(keep&&Date.now()-keep.ts<12*3600e3?keep.code:null)||genCode();
   startPeer(code);renderTV();
 }
@@ -3280,7 +3296,13 @@ function phoneConnect(fresh){
   if(P.relay&&relayOK())return relayConnect();
   if(fresh&&P.peer){try{P.peer.destroy()}catch(e){}P.peer=null}
   if(P.peer&&!P.peer.destroyed){if(P.peer.open)openConn();else if(P.peer.disconnected){try{P.peer.reconnect()}catch(e){}}return}
+  /* PeerJS nog niet geladen (trage server)? Heel even wachten, daarna via de omweg */
+  if(!window.Peer){if(!P.peerWait&&window.__libs&&window.__libs.peer===undefined){P.peerWait=true;let go=false;const again=()=>{if(go)return;go=true;phoneConnect(fresh)};window.addEventListener('dt-lib-peer',again,{once:true});setTimeout(again,1500);return}
+    if(relayOK()){P.p2pErr='';return useRelay()}
+    P.connecting=false;P.status=t('errPeerLib');renderPhone();return}
   const peer=new Peer();P.peer=peer;
+  /* geen antwoord van de koppelserver binnen 4 s: niet blijven wachten, via de omweg */
+  setTimeout(()=>{if(P.peer===peer&&!peer.open&&!peer.destroyed&&!P.relay&&relayOK()){P.p2pErr='';useRelay()}},4000);
   peer.on('open',()=>openConn());
   peer.on('disconnected',()=>{setTimeout(()=>{if(!peer.destroyed&&peer.disconnected){try{peer.reconnect()}catch(e){}}},1500)});
   peer.on('error',e=>{
@@ -3297,7 +3319,7 @@ function openConn(){
   c.on('data',m=>{if(P.conn===c)onPhoneMsg(m)});
   c.on('close',()=>{if(P.conn===c&&P.joined){setLost(true);retry(1500)}});
   c.on('error',()=>{});
-  setTimeout(()=>{if(P.conn===c&&!c.open){if(relayOK()){P.p2pErr='';return useRelay()}if(P.joined){setLost(true);P.fails++;retry(2000)}else if(P.connecting){P.connecting=false;P.status=t('noAnswerTv');renderPhone()}}},5000);
+  setTimeout(()=>{if(P.conn===c&&!c.open){if(relayOK()){P.p2pErr='';return useRelay()}if(P.joined){setLost(true);P.fails++;retry(2000)}else if(P.connecting){P.connecting=false;P.status=t('noAnswerTv');renderPhone()}}},3500);
 }
 function setLost(on){if(on&&!P.lost)P.lostAt=now();P.lost=on;if(!on)P.fails=0;const l=document.getElementById('lostov');if(l){l.hidden=!on;if(!on)l.dataset.k=''}updLost()}
 function updLost(){const l=document.getElementById('lostov');if(!l||!P.lost)return;const long=now()-P.lostAt>6000;const k=long+LANG;if(l.dataset.k===k)return;l.dataset.k=k;l.innerHTML=`<div class="lostbox"><div class="em">📡</div><b>${t('connLost')}</b><p>${long?t('lostLong'):t('lostShort')}</p><button class="btn big" data-act="reconnect">🔄 ${t('reconnect')}</button></div>`}
@@ -3335,7 +3357,7 @@ function doJoin(){
   const n=(P.name||'').trim();
   if(!n){P.status=t('needName');renderPhone();return}
   if(!/^[A-Z0-9]{4}$/.test(P.code)){P.status=t('needCode');renderPhone();return}
-  if(!window.Peer){P.status=t('errPeerLib');renderPhone();return}
+  if(!window.Peer&&!relayOK()){P.status=t('errPeerLib');renderPhone();return}   /* zonder PeerJS kan het nog via de omweg */
   P.name=n.slice(0,14);store.set('dt_name',P.name);jSave();if(JF)JF.setCode(P.code);
   try{history.replaceState(null,'','?r='+P.code)}catch(e){}
   P.connecting=true;P.status='';renderPhone();wake();phoneConnect(true);
