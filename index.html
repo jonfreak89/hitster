@@ -840,6 +840,9 @@ if(typeof RAW==='undefined'||typeof ESC_RAW==='undefined'){
   throw new Error('songs.js niet geladen');
 }
 try{sessionStorage.removeItem('dt_songretry')}catch(e){}
+/* Kenmerk van deze versie van de pagina. De tv en de telefoons vergelijken het: draait een telefoon nog een oude versie
+   (uit het geheugen van de browser), dan ververst hij zichzelf één keer, zodat nieuwe spelvormen op elke telefoon werken. */
+const SIG=(()=>{try{const x=document.currentScript.text;let h=x.length|0;for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return String(h)}catch(e){return ''}})();
 
 /* =========================================================
    VERTALINGEN — nl (Nederlands), vl (Vlaams), en (English)
@@ -1111,7 +1114,7 @@ heardN:"🔁 {h} van ~{n} nummers al eens gehoord. Die komen pas terug als de re
 kick:"Verwijderen",kickSure:"Zeker?",makeHost:"Spelleider maken",kickedT:"Je bent uit het spel gehaald",kickedSub:"De spelleider heeft je verwijderd.",rejoinAgain:"Opnieuw meedoen",
 manageTip:"👑 = spelleider maken · ✖ = verwijderen (2× tikken)",you:"jij",
 textSize:"Tekstgrootte op tv",ts_S:"Klein",ts_M:"Normaal",ts_L:"Groot",
-share:"Uitslag delen",favTip:"4 of 5 sterren = bewaard in je lijst ❤️",favIn:"❤️ Bewaard in je lijst",favTitle:"Mijn lijst",favEmpty:"Nog niets bewaard. Geef een nummer 4 of 5 sterren en het komt hier te staan.",favN:"{n} liedjes",favShare:"Deel of kopieer de lijst",favCopied:"Lijst gekopieerd ✓",favTonight:"Vanavond bewaard",favClose:"Sluiten",shareTitle:"Uitslag Draaitafel",shareSaved:"Afbeelding opgeslagen"
+share:"Uitslag delen",updating:"Nieuwe versie, even verversen…",oldPhone:"{n} heeft een oude versie: ververs de pagina op die telefoon",oldTv:"De tv heeft een oude versie: ververs de pagina op de tv",favTip:"4 of 5 sterren = bewaard in je lijst ❤️",favIn:"❤️ Bewaard in je lijst",favTitle:"Mijn lijst",favEmpty:"Nog niets bewaard. Geef een nummer 4 of 5 sterren en het komt hier te staan.",favN:"{n} liedjes",favShare:"Deel of kopieer de lijst",favCopied:"Lijst gekopieerd ✓",favTonight:"Vanavond bewaard",favClose:"Sluiten",shareTitle:"Uitslag Draaitafel",shareSaved:"Afbeelding opgeslagen"
 },
 vl:{
 md_board:"Race over het bord: elke beurt een andere muziekuitdaging. Hoe beter ge scoort, hoe verder uw pion gaat.",
@@ -1139,7 +1142,7 @@ heardN:"🔁 {h} of ~{n} songs already heard. They only come back once the rest 
 kick:"Remove",kickSure:"Sure?",makeHost:"Make game leader",kickedT:"You were removed from the game",kickedSub:"The game leader removed you.",rejoinAgain:"Join again",
 manageTip:"👑 = make game leader · ✖ = remove (tap twice)",you:"you",
 textSize:"Text size on TV",ts_S:"Small",ts_M:"Normal",ts_L:"Large",
-share:"Share results",favTip:"4 or 5 stars = saved to your list ❤️",favIn:"❤️ Saved to your list",favTitle:"My list",favEmpty:"Nothing saved yet. Give a song 4 or 5 stars and it shows up here.",favN:"{n} songs",favShare:"Share or copy the list",favCopied:"List copied ✓",favTonight:"Saved tonight",favClose:"Close",shareTitle:"Draaitafel results",shareSaved:"Image saved"
+share:"Share results",updating:"New version, refreshing…",oldPhone:"{n} has an old version: refresh the page on that phone",oldTv:"The TV has an old version: refresh the page on the TV",favTip:"4 or 5 stars = saved to your list ❤️",favIn:"❤️ Saved to your list",favTitle:"My list",favEmpty:"Nothing saved yet. Give a song 4 or 5 stars and it shows up here.",favN:"{n} songs",favShare:"Share or copy the list",favCopied:"List copied ✓",favTonight:"Saved tonight",favClose:"Close",shareTitle:"Draaitafel results",shareSaved:"Image saved"
 }};
 Object.assign(I18N.nl,I18N_ADD5.nl);Object.assign(I18N.vl,I18N_ADD5.nl,I18N_ADD5.vl);Object.assign(I18N.en,I18N_ADD5.en);
 
@@ -2263,8 +2266,10 @@ const inGame=()=>!['lobby','end','boot'].includes(T.phase);
 function onMsg(conn,m,fp){
   if(!m||typeof m!=='object')return;
   if(m.t==='ping'){for(const q of T.players.values())if(q.conn===conn){q.seen=now();q.pings=true}try{conn.send({t:'pong'})}catch(e){}return}
+  if(m.t==='stale'){if(T.phase==='lobby'&&!ss.get('dt_tvsig')){ss.set('dt_tvsig','1');setTimeout(()=>{try{location.reload()}catch(e){}},600)}else if(!T.sigWarn){T.sigWarn=true;toast('🔄 '+t('oldTv'))}return}
   if(m.t==='join'){
-    const name=String(m.name||'Speler').trim().slice(0,14)||'Speler';const emoji=EMOJIS.includes(m.emoji)?m.emoji:'🎵';
+    const name=String(m.name||'Speler').trim().slice(0,14)||'Speler';
+    if(!m.sig){T.oldSeen=T.oldSeen||new Set();if(!T.oldSeen.has(String(m.id))){T.oldSeen.add(String(m.id));setTimeout(()=>toast('📱 '+t('oldPhone',{n:name})),800)}}   /* telefoon van voor deze controle: kan zichzelf niet verversen */const emoji=EMOJIS.includes(m.emoji)?m.emoji:'🎵';
     let p=T.players.get(String(m.id));
     if(!p){const same=[...T.players.values()].find(x=>!x.online&&norm(x.name)===norm(name));
       if(same){T.players.delete(same.id);same.id=String(m.id);T.players.set(same.id,same);p=same}}
@@ -2370,7 +2375,7 @@ function pub(p){return {id:p.id,name:p.name,emoji:p.emoji,color:p.color,online:!
 function pubUnit(u,full){const o={pos:u.pos||0,boost:!!u.boost,id:u.id,name:uName(u),emoji:u.emoji,color:u.color,score:unitScore(u),coins:u.coins,lives:u.lives,out:!!u.out,streak:u.streak,done:doneState(u),online:unitOnline(u),team:!!u.tkey};
   if(full)o.timeline=u.timeline.map(c=>({title:c.title,artist:c.artist,year:c.year,key:c.key}));return o}
 function view(p){const s=T.settings,u=unitOf(p),cm=curMode();
-  const v={t:'state',phase:T.phase,code:T.code,msg:T.msg,round:T.segRound,lang:s.lang,theme:s.theme,mode:cm,baseMode:s.mode,play:s.play,target:s.target,rounds:segRounds(),time:s.time,teams:s.teams,tvReady:T.unlocked,
+  const v={t:'state',sig:SIG,phase:T.phase,code:T.code,msg:T.msg,round:T.segRound,lang:s.lang,theme:s.theme,mode:cm,baseMode:s.mode,play:s.play,target:s.target,rounds:segRounds(),time:s.time,teams:s.teams,tvReady:T.unlocked,
     lives:livesOn(),cardMode:cardMode(),mult:inGame()?mult():1,
     me:{id:p.id,name:p.name,emoji:p.emoji,color:p.color,host:p.host,team:p.team},unit:u?pubUnit(u,true):null,
     players:[...T.players.values()].map(pub),units:[...T.units.values()].map(x=>pubUnit(x,false))};
@@ -3286,7 +3291,7 @@ if(!P.code&&sessOk)P.code=SESS.code;
 /* jonb.be: één profiel voor alle spellen, en de telefoon volgt de TV van spel naar spel */
 const JAUTO=!!(window.JONB&&MODE!=='tv'&&JONB.auto());let JF=null;
 /* de telefoon voelt levend: knoppen veren, tikjes, trillen, confetti (JONB.feel in jonb.js) */
-const FEEL=(window.JONB&&MODE!=='tv'&&JONB.feel)?JONB.feel.on():null;
+const FEEL=(window.JONB&&MODE!=='tv'&&JONB.feel)?JONB.feel.on({sound:false}):null;   /* in een muziekspel maakt de telefoon geen geluid: alleen trillen en beeld */
 if(window.JONB&&MODE!=='tv')try{const jp=JONB.profile();if(jp){P.name=jp.name.slice(0,14);if(EMOJIS.includes(jp.avatar))P.emoji=jp.avatar}else if(P.name)JONB.profile({name:P.name,avatar:P.emoji})}catch(e){}
 const jSave=()=>{if(window.JONB)try{JONB.profile({name:P.name,avatar:P.emoji})}catch(e){}};
 let wl=null;async function wake(){try{if('wakeLock' in navigator&&(!wl||wl.released))wl=await navigator.wakeLock.request('screen')}catch(e){}}
@@ -3315,7 +3320,7 @@ function phoneConnect(fresh){
 function openConn(){
   const old=P.conn;P.conn=null;if(old){try{old.close()}catch(e){}}
   const c=P.peer.connect(PREFIX+P.code,{reliable:true});P.conn=c;
-  c.on('open',()=>{if(P.conn!==c)return;try{document.body.classList.remove('viarelay')}catch(e){}c.send({t:'join',id:P.id,name:P.name,emoji:P.emoji})});
+  c.on('open',()=>{if(P.conn!==c)return;try{document.body.classList.remove('viarelay')}catch(e){}c.send({t:'join',id:P.id,name:P.name,emoji:P.emoji,sig:SIG})});
   c.on('data',m=>{if(P.conn===c)onPhoneMsg(m)});
   c.on('close',()=>{if(P.conn===c&&P.joined){setLost(true);retry(1500)}});
   c.on('error',()=>{});
@@ -3331,6 +3336,9 @@ function onPhoneMsg(m){
   if(m.t==='reps'){P.reps=Array.isArray(m.list)?m.list:[];repListOv();return}
   if(m.t==='repok'){toast('🚩 '+t('repThanks',{s:m.ti||''}));return}
   if(m.t!=='state')return;
+  if(m.sig&&SIG&&m.sig!==SIG&&!P.sigSeen){P.sigSeen=true;
+    if(!ss.get('dt_sig_'+m.sig)){ss.set('dt_sig_'+m.sig,'1');toast('🔄 '+t('updating'));setTimeout(()=>{try{location.reload()}catch(e){}},1200)}   /* één keer verversen */
+    else{try{send({t:'stale'})}catch(e){}}}                                                                                                         /* al ververst en nog anders: dan loopt de tv achter */
   const first=!P.joined;
   P.joined=true;P.connecting=false;if(P.lost)setLost(false);ss.set('dt_joined',P.code);store.set('dt_sess',{code:P.code,name:P.name,emoji:P.emoji,ts:Date.now()});
   if(m.remaining!=null)P.deadline=now()+m.remaining;
@@ -3892,7 +3900,7 @@ function haptic(v){try{const r=v.res;
 /* ---------- reserveweg op de telefoon ---------- */
 function useRelay(){if(P.relay)return;P.relay=true;if(!P.joined&&P.connecting){P.status=t('tryRelay');renderPhone()}relayConnect()}
 function relayConnect(){const old=P.conn;P.conn=null;if(old){try{old.close()}catch(e){}}
-  const cid=Math.random().toString(36).slice(2,12),base=RTOPIC(P.code),up=base+'/up/'+cid;const join=()=>JSON.stringify({t:'join',id:P.id,name:P.name,emoji:P.emoji});
+  const cid=Math.random().toString(36).slice(2,12),base=RTOPIC(P.code),up=base+'/up/'+cid;const join=()=>JSON.stringify({t:'join',id:P.id,name:P.name,emoji:P.emoji,sig:SIG});
   const mqs=[],order=[];let got=false,tryT=null,giveT=null,pingT=null;
   const c={open:false,relay:true,closed:false,mq:null,last:now(),send(m){if(this.mq&&this.open&&!this.closed)this.mq.pub(up,JSON.stringify(m))},close(){if(this.mq&&this.open&&!this.closed){try{this.mq.pub(up,'{"t":"bye"}')}catch(e){}}fin()}};
   const fin=()=>{if(c.closed)return;c.closed=true;c.open=false;clearInterval(pingT);clearTimeout(tryT);clearTimeout(giveT);setTimeout(()=>mqs.forEach(m=>{try{m.close()}catch(e){}}),50)};

@@ -1,6 +1,6 @@
 /* Draaitafel service worker: snel opstarten en blijven werken bij slechte wifi.
-   De pagina en de liedjes (songs.js) komen meteen uit de cache; op de achtergrond wordt de nieuwste versie opgehaald.
-   Is er een nieuwe versie, dan krijgt de pagina een seintje om te herladen. */
+   De pagina komt eerst van het net (altijd de nieuwste versie) en alleen bij slechte wifi uit de cache.
+   De liedjes (songs.js) komen meteen uit de cache; op de achtergrond wordt de nieuwste versie opgehaald. */
 const CACHE='draaitafel-v1';
 const STATIC=/^https:\/\/(unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 const LOCAL=['songs.js','jonb.js'];
@@ -13,10 +13,15 @@ async function fresh(req,c,old){try{const r=await fetch(req,{cache:'no-store'});
   if(old&&old!==txt)await tell()}return r}catch(e){return null}}
 async function freshLocal(url,c,old){try{const r=await fetch(url.href,{cache:'no-store'});if(r&&r.ok){const txt=await r.clone().text();await c.put(url.href,new Response(txt,{headers:{'content-type':'text/javascript; charset=utf-8'}}));
   if(old&&old!==txt)await tell()}return r}catch(e){return null}}
+/* De pagina en jonb.js: eerst het net (altijd de nieuwste versie, zodat tv en telefoons dezelfde draaien); antwoordt het net niet binnen 3 s, dan de bewaarde versie. */
+async function netFirst(e,key,req,type){const c=await caches.open(CACHE);const hit=await c.match(key);
+  const net=(async()=>{try{const r=await fetch(req,{cache:'no-store'});if(r&&r.ok){const txt=await r.clone().text();await c.put(key,new Response(txt,{headers:{'content-type':type}}));return r}}catch(err){}return null})();
+  e.waitUntil(net);
+  if(!hit)return (await net)||new Response('Offline',{status:503});
+  return (await Promise.race([net,new Promise(res=>setTimeout(()=>res(null),3000))]))||hit}
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);
-  if(req.mode==='navigate'&&url.origin===self.location.origin){e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match('page');
-    if(hit){const old=await hit.clone().text();e.waitUntil(fresh(req,c,old));return hit}
-    const r=await fresh(req,c,null);return r||new Response('Offline',{status:503})})());return}
+  if(req.mode==='navigate'&&url.origin===self.location.origin){e.respondWith(netFirst(e,'page',req,'text/html; charset=utf-8'));return}
+  if(url.origin===self.location.origin&&url.pathname.endsWith('/jonb.js')){e.respondWith(netFirst(e,url.href,url.href,'text/javascript; charset=utf-8'));return}
   if(isLocal(url)){e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match(url.href);
     if(hit){const old=await hit.clone().text();e.waitUntil(freshLocal(url,c,old));return hit}
     const r=await freshLocal(url,c,null);return r||Response.error()})());return}
