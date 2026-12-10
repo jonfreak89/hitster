@@ -705,6 +705,7 @@ details.look summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style
 .wishg{display:flex;flex-wrap:wrap;gap:6px}.wishg .tg{font-size:.8rem;padding:6px 10px}
 .packgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pack{min-width:0}.pack div{min-width:0;overflow-wrap:anywhere;hyphens:auto}.pack>span{flex:none}
 body.viarelay .ptop .me::after{content:' 📡';font-size:.7em;opacity:.7}
+#lvl{position:fixed;left:1vh;bottom:.6vh;z-index:5;font-size:1.5vh;opacity:.35;pointer-events:none;color:#fff}
 #toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:90;background:#ffd23f;color:#201000;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .35s;max-width:90vw;text-align:center}#toast.on{transform:translate(-50%,0)}
 /* ---------- v8: film & soundtrack ---------- */
 .filmreel{flex:none}.scov{display:flex;align-items:center;justify-content:center;font-size:8vh;background:rgba(255,255,255,.06)}
@@ -1752,7 +1753,28 @@ function crowd(kind){if(!actx||!T.settings.crowd||!actx.createBufferSource)retur
 const master=()=>Math.max(.15,Math.min(1,(T.settings.vol||5)/5));
 /* gelijk volume: Deezer geeft per nummer een 'gain' (replay gain in dB); luide nummers gaan iets zachter */
 const GAIN=new Map();let songNorm=1;
-const normOf=k=>{const g=GAIN.get(k);if(g==null||!isFinite(g))return 1;return Math.max(.32,Math.min(1,Math.pow(10,(g+7)/20)))};
+/* ---------- even luid ----------
+   De fragmenten van Deezer zijn niet even luid. De tv haalt elk fragment vooraf even op, meet hoe luid het echt klinkt
+   en zet luide nummers zachter, zodat alles ongeveer even hard uit de tv komt (zachte nummers blijven op vol volume).
+   Laat de server meten niet toe, dan valt de tv terug op de waarde die Deezer zelf meegeeft, zoals vroeger. */
+const LOUD=new Map(),LOUD_TARGET=-18;let loudQ=Promise.resolve(),loudOk=0,loudBad=0;
+function measureLoud(sg){if(MODE!=='tv'||!sg||!sg.preview||LOUD.has(sg.key)||(loudBad>=3&&!loudOk))return;LOUD.set(sg.key,null);
+  loudQ=loudQ.then(async()=>{try{
+    const r=await fetch(sg.preview,{mode:'cors',credentials:'omit'});if(!r.ok)throw 0;const buf=await r.arrayBuffer();
+    const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(1,1,44100);
+    const ab=await new Promise((res,rej)=>{try{const pr=oc.decodeAudioData(buf,res,rej);if(pr&&pr.then)pr.then(res,rej)}catch(e){rej(e)}});
+    const a=ab.getChannelData(0),b=ab.numberOfChannels>1?ab.getChannelData(1):null,B=Math.floor(ab.sampleRate*.4),en=[];
+    for(let i=0;i+B<=a.length;i+=B){let q=0,n=0;for(let j=i;j<i+B;j+=3){const x=b?(a[j]+b[j])*.5:a[j];q+=x*x;n++}en.push(q/n)}
+    if(!en.length)throw 0;
+    en.sort((x,y)=>y-x);const top=en.slice(0,Math.max(1,Math.ceil(en.length*.6)));   /* stille stukken tellen niet mee */
+    const db=10*Math.log10(top.reduce((x,y)=>x+y,0)/top.length||1e-9);
+    LOUD.set(sg.key,db);loudOk++;
+    const cs=songOfUrl(audio.src);if(cs&&cs.key===sg.key)easeNorm(normOf(sg.key));
+  }catch(e){loudBad++}lvlBadge()})}
+function easeNorm(to){const from=songNorm,tok=playTok;let i=0;const iv=setInterval(()=>{i++;if(tok!==playTok){clearInterval(iv);return}songNorm=from+(to-from)*i/10;setVol(T.vol==null?1:T.vol);if(i>=10)clearInterval(iv)},50)}
+function lvlBadge(){try{let e=document.getElementById('lvl');if(!e){e=document.createElement('div');e.id='lvl';document.body.appendChild(e)}e.textContent=loudOk?'🔊=':(loudBad>=3?'🔊~':'')}catch(x){}}
+const normOf=k=>{const db=LOUD.get(k);if(db!=null&&isFinite(db))return Math.max(.14,Math.min(1,Math.pow(10,(LOUD_TARGET-db)/20)));
+  const g=GAIN.get(k);if(g==null||!isFinite(g))return loudOk?.5:1;return Math.max(.32,Math.min(1,Math.pow(10,(g+7)/20)))};
 function setVol(v){T.vol=v;try{audio.volume=Math.min(1,(speaking?Math.min(v,.25):v)*master()*songNorm)}catch(e){}}
 const DJ=(k,o,f)=>{try{if(typeof djSay==='function'&&(f==null||Math.random()<f))djSay(k,o)}catch(e){}};
 let wakeL=null;function keepAwake(){try{if(navigator.wakeLock&&(!wakeL||wakeL.released)&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(l=>{wakeL=l}).catch(()=>{})}catch(e){}}
@@ -1790,7 +1812,7 @@ function drawSong(L){const p=L||pool();const held=new Set();T.units.forEach(u=>u
   let c=p.filter(s=>!T.used.has(s.key)&&!held.has(s.key));if(!c.length){T.used.clear();c=p.filter(s=>!held.has(s.key))}
   if(!c.length)return null;
   const pm=playedMap();const fresh=c.filter(s=>!pm[s.key]);if(fresh.length>=Math.min(6,c.length))c=fresh;else c=c.slice().sort((a,b)=>(pm[a.key]||0)-(pm[b.key]||0)).slice(0,Math.max(6,Math.ceil(c.length*.3)));const s=rnd(c);T.used.add(s.key);return s}
-function mergeSong(s,d){if(!s.year&&d.year)s.year=d.year;const o=Object.assign({},s,{preview:d.preview,cover:d.cover||s.cover,link:d.link,year:s.year||d.year||null});if(o.preview)urlSong.set(baseUrl(o.preview),o);return o}
+function mergeSong(s,d){if(!s.year&&d.year)s.year=d.year;const o=Object.assign({},s,{preview:d.preview,cover:d.cover||s.cover,link:d.link,year:s.year||d.year||null});if(o.preview){urlSong.set(baseUrl(o.preview),o);measureLoud(o)}return o}
 /* bekendheid: Deezer-populariteit (0–1.000.000) */
 const FAME_THR={hits:500000,mix:150000,all:0};
 const fameThr=()=>FAME_THR[T.settings.fame]||0;
