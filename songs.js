@@ -48,6 +48,7 @@ That's Amore|Dean Martin|1953|l
 The Second Star to the Right|The Jud Conlon Chorus|1953|Wfg|Peter Pan
 You Can Fly! You Can Fly! You Can Fly!|The Jud Conlon Chorus|1953|Wfg|Peter Pan
 Your Cheatin' Heart|Hank Williams|1953|c
+Matilda|Harry Belafonte|1953|pl
 Earth Angel|The Penguins|1954|sR
 I Got a Woman|Ray Charles|1954|s
 Mambo Italiano|Rosemary Clooney|1954|l
@@ -57,6 +58,8 @@ Sh-Boom|The Chords|1954|sR
 Shake, Rattle and Roll|Bill Haley & His Comets|1954|rR
 Smile|Nat King Cole|1954|pR
 Sway|Dean Martin|1954|l
+Hernando's Hideaway|Archie Bleyer|1954|p
+Papa Loves Mambo|Perry Como|1954|pl
 Ain't That a Shame|Fats Domino|1955|rR
 Bella Notte|George Givot|1955|Wfg|Lady en de Vagebond~Lady and the Tramp
 Bij ons in de Jordaan|Johnny Jordaan|1955|n
@@ -71,6 +74,9 @@ Sixteen Tons|Tennessee Ernie Ford|1955|cR
 The Great Pretender|The Platters|1955|sR
 The Siamese Cat Song|Peggy Lee|1955|Wfg|Lady en de Vagebond~Lady and the Tramp
 Tutti Frutti|Little Richard|1955|rR
+Cherry Pink (and Apple Blossom White)|Pérez Prado|1955|l
+The Yellow Rose of Texas|Mitch Miller|1955|p
+Unchained Melody|Les Baxter|1955|pa
 Bambino|Dalida|1956|q
 Be-Bop-a-Lula|Gene Vincent|1956|rR
 Blue Suede Shoes|Elvis Presley|1956|rR
@@ -95,6 +101,12 @@ Roll Over Beethoven|Chuck Berry|1956|rR
 See You Later, Alligator|Bill Haley & His Comets|1956|rR
 Tutti Frutti|Pat Boone|1956|pR
 Why Do Fools Fall in Love|Frankie Lymon & the Teenagers|1956|sR
+In the Still of the Night|The Five Satins|1956|sa
+Honky Tonk|Bill Doggett|1956|s
+I Put a Spell on You|Screamin' Jay Hawkins|1956|rs
+Fever|Little Willie John|1956|s
+Banana Boat (Day-O)|Harry Belafonte|1956|pxz
+Heimweh|Freddy Quinn|1956|j
 All Shook Up|Elvis Presley|1957|rR
 At the Hop|Danny & the Juniors|1957|rR
 Blue Christmas|Elvis Presley|1957|pk
@@ -119,6 +131,18 @@ Twee motten|Dorus|1957|n
 Wake Up Little Susie|The Everly Brothers|1957|rR
 Walkin' After Midnight|Patsy Cline|1957|c
 Whole Lotta Shakin' Goin' On|Jerry Lee Lewis|1957|rR
+Teddy Bear|Elvis Presley|1957|rp
+You Send Me|Sam Cooke|1957|sa
+School Day|Chuck Berry|1957|r
+Island in the Sun|Harry Belafonte|1957|pz
+Tammy|Debbie Reynolds|1957|pa
+Young Love|Tab Hunter|1957|p
+Butterfly|Andy Williams|1957|p
+Searchin'|The Coasters|1957|rs
+Silhouettes|The Rays|1957|p
+Oh, Boy!|The Crickets|1957|r
+Maybe|The Chantels|1957|s
+Ik zou wel eens willen weten|Jules de Corte|1957|n
 All I Have to Do Is Dream|The Everly Brothers|1958|pR
 Bird Dog|The Everly Brothers|1958|rR
 C'mon Everybody|Eddie Cochran|1958|rR
@@ -154,6 +178,21 @@ Volare|Domenico Modugno|1958|pel
 Volare|Dean Martin|1958|pR
 Yakety Yak|The Coasters|1958|rR
 Zuiderzeeballade|Sylvain Poons & Oetze Verschoor|1958|n
+Tom Dooley|The Kingston Trio|1958|c
+Patricia|Pérez Prado|1958|l
+To Know Him Is to Love Him|The Teddy Bears|1958|pa
+Who's Sorry Now?|Connie Francis|1958|p
+Stupid Cupid|Connie Francis|1958|p
+Carolina Moon|Connie Francis|1958|p
+Hard Headed Woman|Elvis Presley|1958|r
+King Creole|Elvis Presley|1958|r
+Witch Doctor|David Seville|1958|pxg
+The Purple People Eater|Sheb Wooley|1958|px
+Move It|Cliff Richard|1958|r
+Since I Don't Have You|The Skyliners|1958|pa
+Breathless|Jerry Lee Lewis|1958|r
+High School Confidential|Jerry Lee Lewis|1958|r
+Lonesome Town|Ricky Nelson|1958|pa
 Beyond the Sea|Bobby Darin|1959|pR
 Café zonder bier|Bobbejaan Schoepen|1959|nbx
 Charlie Brown|The Coasters|1959|rR
@@ -176,6 +215,24 @@ Shout|The Isley Brothers|1959|sx
 Tulpen aus Amsterdam|Mieke Telkamp|1959|xj
 Venus|Frankie Avalon|1959|pR
 What'd I Say|Ray Charles|1959|s
+Lipstick on Your Collar|Connie Francis|1959|p
+A Big Hunk o' Love|Elvis Presley|1959|r
+Living Doll|Cliff Richard|1959|p
+There Goes My Baby|The Drifters|1959|sa
+Dance with Me|The Drifters|1959|s
+Teen Angel|Mark Dinning|1959|p
+A Teenager in Love|Dion and the Belmonts|1959|pa
+Sleep Walk|Santo & Johnny|1959|r
+The Battle of New Orleans|Johnny Horton|1959|c
+Oh! Carol|Neil Sedaka|1959|p
+Kansas City|Wilbert Harrison|1959|r
+Take Five|The Dave Brubeck Quartet|1959|pt
+So What|Miles Davis|1959|p
+Petite fleur|Chris Barber's Jazz Band|1959|p
+Running Bear|Johnny Preston|1959|r
+Handy Man|Jimmy Jones|1959|s
+Sweet Nothin's|Brenda Lee|1959|p
+Money (That's What I Want)|Barrett Strong|1959|s
 Ain't That a Kick in the Head?|Dean Martin|1960|pR
 At Last|Etta James|1960|has
 Daar bij die molen|Willy Alberti|1960|n
@@ -190,6 +247,25 @@ Tom Pillibi|Jacqueline Boyer|1960|qe
 Where Have All the Flowers Gone?|Pete Seeger|1960|c
 Wonderful World|Sam Cooke|1960|hs
 Zie ginds komt de stoomboot|Kinderkoor|1960|gn
+Calendar Girl|Neil Sedaka|1960|p
+Are You Lonesome Tonight?|Elvis Presley|1960|pa
+Stuck on You|Elvis Presley|1960|r
+Wooden Heart|Elvis Presley|1960|p
+Cathy's Clown|The Everly Brothers|1960|p
+When Will I Be Loved|The Everly Brothers|1960|p
+Apache|The Shadows|1960|r
+Itsy Bitsy Teenie Weenie Yellow Polka Dot Bikini|Brian Hyland|1960|pxz
+Walk, Don't Run|The Ventures|1960|r
+Will You Love Me Tomorrow|The Shirelles|1960|sa
+Chain Gang|Sam Cooke|1960|s
+Shop Around|The Miracles|1960|s
+Poetry in Motion|Johnny Tillotson|1960|p
+Tell Laura I Love Her|Ray Peterson|1960|pa
+I'm Sorry|Brenda Lee|1960|pa
+Everybody's Somebody's Fool|Connie Francis|1960|p
+Spanish Harlem|Ben E. King|1960|sa
+Rubber Ball|Bobby Vee|1960|p
+A Sunday Kind of Love|Etta James|1960|sa
 Blue Moon|The Marcels|1961|sR
 Can't Help Falling in Love|Elvis Presley|1961|pfaR|Blue Hawaii
 Crazy|Patsy Cline|1961|c
@@ -213,6 +289,23 @@ The Christmas Song|Nat King Cole|1961|pk
 The Lion Sleeps Tonight|The Tokens|1961|pf
 The Wanderer|Dion|1961|rR
 Unchain My Heart|Ray Charles|1961|hs
+La Paloma|Freddy Quinn|1961|j
+Happy Birthday Sweet Sixteen|Neil Sedaka|1961|p
+My Favorite Things|John Coltrane|1961|p
+Little Sister|Elvis Presley|1961|r
+Kon-Tiki|The Shadows|1961|r
+Runaway|Del Shannon|1961|rt
+Take Good Care of My Baby|Bobby Vee|1961|p
+Running Scared|Roy Orbison|1961|ra
+Quarter to Three|Gary U.S. Bonds|1961|r
+Michael (Row the Boat Ashore)|The Highwaymen|1961|c
+Mother-in-Law|Ernie K-Doe|1961|s
+Big Bad John|Jimmy Dean|1961|c
+Moliendo café|Hugo Blanco|1961|l
+Midnight in Moscow|Kenny Ball|1961|p
+Stranger on the Shore|Acker Bilk|1961|p
+The Young Ones|Cliff Richard|1961|p
+Sukiyaki|Kyu Sakamoto|1961|po
 Aan de Amsterdamse grachten|Wim Sonneveld|1962|n
 Belles! Belles! Belles!|Claude François|1962|q
 Big Girls Don't Cry|The Four Seasons|1962|p
@@ -237,6 +330,25 @@ Tous les garçons et les filles|Françoise Hardy|1962|pq
 Twist and Shout|The Isley Brothers|1962|sR
 Twistin' the Night Away|Sam Cooke|1962|s
 Un premier amour|Isabelle Aubret|1962|qe
+Breaking Up Is Hard to Do|Neil Sedaka|1962|p
+Good Luck Charm|Elvis Presley|1962|p
+Sealed with a Kiss|Brian Hyland|1962|pa
+Dream Baby|Roy Orbison|1962|r
+Wonderful Land|The Shadows|1962|r
+Bachelor Boy|Cliff Richard|1962|p
+You've Really Got a Hold on Me|The Miracles|1962|s
+Bring It On Home to Me|Sam Cooke|1962|s
+Having a Party|Sam Cooke|1962|s
+I Can't Stop Loving You|Ray Charles|1962|sa
+Telstar|The Tornados|1962|r
+Johnny Angel|Shelley Fabares|1962|p
+He's a Rebel|The Crystals|1962|p
+Monster Mash|Bobby Pickett|1962|px
+Surfin' Safari|The Beach Boys|1962|rz
+Palisades Park|Freddy Cannon|1962|r
+Mashed Potato Time|Dee Dee Sharp|1962|s
+Up on the Roof|The Drifters|1962|s
+Something's Got a Hold on Me|Etta James|1962|s
 Be My Baby|The Ronettes|1963|pf|Dirty Dancing
 Blowin' in the Wind|Bob Dylan|1963|c
 Blue Velvet|Bobby Vinton|1963|p
@@ -270,6 +382,37 @@ The Pink Panther Theme|Henry Mancini|1963|fG|The Pink Panther
 Then He Kissed Me|The Crystals|1963|p
 Tombe la neige|Adamo|1963|pbq
 Twist and Shout|The Beatles|1963|prxf|Ferris Bueller's Day Off
+(You're the) Devil in Disguise|Elvis Presley|1963|r
+In Dreams|Roy Orbison|1963|ra
+Another Saturday Night|Sam Cooke|1963|s
+Wipe Out|The Surfaris|1963|rz
+Louie Louie|The Kingsmen|1963|rw
+Baby I Love You|The Ronettes|1963|p
+Walk Like a Man|The Four Seasons|1963|p
+It's My Party|Lesley Gore|1963|p
+You Don't Own Me|Lesley Gore|1963|p
+One Fine Day|The Chiffons|1963|p
+He's So Fine|The Chiffons|1963|p
+My Boyfriend's Back|The Angels|1963|p
+Puff, the Magic Dragon|Peter, Paul and Mary|1963|cg
+On Broadway|The Drifters|1963|s
+Cry Baby|Garnet Mimms|1963|s
+Pride and Joy|Marvin Gaye|1963|s
+Can I Get a Witness|Marvin Gaye|1963|s
+Fingertips|Stevie Wonder|1963|s
+I Only Want to Be with You|Dusty Springfield|1963|p
+Surfer Girl|The Beach Boys|1963|ra
+From Me to You|The Beatles|1963|p
+I Saw Her Standing There|The Beatles|1963|r
+All My Loving|The Beatles|1963|p
+Sweets for My Sweet|The Searchers|1963|p
+Glad All Over|The Dave Clark Five|1963|p
+You'll Never Walk Alone|Gerry & The Pacemakers|1963|px
+How Do You Do It?|Gerry & The Pacemakers|1963|p
+Just One Look|Doris Troy|1963|s
+Mijn dagboek|Willeke Alberti|1963|n
+Ik heb eerbied voor jouw grijze haren|Gert Timmerman|1963|n
+For Me Formidable|Charles Aznavour|1963|q
 A Change Is Gonna Come|Sam Cooke|1964|hs
 A Hard Day's Night|The Beatles|1964|prw
 A Spoonful of Sugar|Julie Andrews|1964|fgW|Mary Poppins
@@ -315,6 +458,34 @@ Walk On By|Dionne Warwick|1964|s
 Where Did Our Love Go|The Supremes|1964|hs
 You Never Can Tell|Chuck Berry|1964|frRw|Pulp Fiction
 You Really Got Me|The Kinks|1964|rw
+Viva Las Vegas|Elvis Presley|1964|r
+Rag Doll|The Four Seasons|1964|p
+Fun, Fun, Fun|The Beach Boys|1964|rz
+I Feel Fine|The Beatles|1964|p
+And I Love Her|The Beatles|1964|pa
+Eight Days a Week|The Beatles|1964|p
+Not Fade Away|The Rolling Stones|1964|r
+It's All Over Now|The Rolling Stones|1964|r
+Time Is on My Side|The Rolling Stones|1964|r
+Do Wah Diddy Diddy|Manfred Mann|1964|p
+Needles and Pins|The Searchers|1964|p
+Bits and Pieces|The Dave Clark Five|1964|p
+Ferry Cross the Mersey|Gerry & The Pacemakers|1964|p
+Anyone Who Had a Heart|Cilla Black|1964|pa
+You're My World|Cilla Black|1964|pa
+Have I the Right?|The Honeycombs|1964|p
+I'm into Something Good|Herman's Hermits|1964|p
+She's Not There|The Zombies|1964|r
+Baby Please Don't Go|Them|1964|r
+Don't Throw Your Love Away|The Searchers|1964|p
+Remember (Walkin' in the Sand)|The Shangri-Las|1964|p
+Come See About Me|The Supremes|1964|s
+The Way You Do the Things You Do|The Temptations|1964|s
+How Sweet It Is (To Be Loved by You)|Marvin Gaye|1964|s
+You've Lost That Lovin' Feelin'|The Righteous Brothers|1964|sa
+Yeh Yeh|Georgie Fame|1964|p
+De winter was lang|Willeke Alberti|1964|n
+Laisse tomber les filles|France Gall|1964|q
 (I Can't Get No) Satisfaction|The Rolling Stones|1965|rtw
 Aline|Christophe|1965|pq
 Barbara Ann|The Beach Boys|1965|px
@@ -364,6 +535,41 @@ Unchained Melody|The Righteous Brothers|1965|pfa|Ghost
 Uptight (Everything's Alright)|Stevie Wonder|1965|hs
 We Gotta Get Out of This Place|The Animals|1965|rw
 Yesterday|The Beatles|1965|ptarw
+Help Me, Rhonda|The Beach Boys|1965|r
+Norwegian Wood|The Beatles|1965|p
+In My Life|The Beatles|1965|pa
+Michelle|The Beatles|1965|pa
+Drive My Car|The Beatles|1965|r
+We Can Work It Out|The Beatles|1965|p
+Nowhere Man|The Beatles|1965|p
+Girl|The Beatles|1965|p
+The Last Time|The Rolling Stones|1965|r
+As Tears Go By|The Rolling Stones|1965|ra
+Tell Her No|The Zombies|1965|r
+Here Comes the Night|Them|1965|r
+Tired of Waiting for You|The Kinks|1965|r
+Back in My Arms Again|The Supremes|1965|s
+It's the Same Old Song|Four Tops|1965|s
+Ain't That Peculiar|Marvin Gaye|1965|s
+Mr. Pitiful|Otis Redding|1965|s
+I've Been Loving You Too Long|Otis Redding|1965|sa
+Keep on Running|The Spencer Davis Group|1965|r
+What the World Needs Now Is Love|Jackie DeShannon|1965|pa
+You Were on My Mind|We Five|1965|p
+Catch the Wind|Donovan|1965|c
+All I Really Want to Do|Cher|1965|p
+Eve of Destruction|Barry McGuire|1965|c
+I Fought the Law|The Bobby Fuller Four|1965|r
+Wooly Bully|Sam the Sham & the Pharaohs|1965|rx
+Hang On Sloopy|The McCoys|1965|r
+Do You Believe in Magic|The Lovin' Spoonful|1965|p
+For Your Love|The Yardbirds|1965|r
+Heart Full of Soul|The Yardbirds|1965|r
+Make It Easy on Yourself|The Walker Brothers|1965|pa
+Ballad of a Thin Man|Bob Dylan|1965|r
+Subterranean Homesick Blues|Bob Dylan|1965|r
+It's My Life|The Animals|1965|r
+Wasted Words|The Motions|1965|r
 Ain't Too Proud to Beg|The Temptations|1966|hs
 Bang Bang (My Baby Shot Me Down)|Nancy Sinatra|1966|f|Kill Bill
 Batman Theme|Neal Hefti|1966|vG|Batman (tv-serie)~Batman (TV series)
@@ -417,6 +623,46 @@ Wouldn't It Be Nice|The Beach Boys|1966|prw
 Yellow Submarine|The Beatles|1966|prw
 You Can't Hurry Love|The Supremes|1966|hs
 You Keep Me Hangin' On|The Supremes|1966|hs
+Paperback Writer|The Beatles|1966|r
+Here, There and Everywhere|The Beatles|1966|pa
+19th Nervous Breakdown|The Rolling Stones|1966|r
+Mother's Little Helper|The Rolling Stones|1966|r
+Under My Thumb|The Rolling Stones|1966|r
+Lady Jane|The Rolling Stones|1966|ra
+Pretty Flamingo|Manfred Mann|1966|p
+No Milk Today|Herman's Hermits|1966|p
+Dedicated Follower of Fashion|The Kinks|1966|r
+Dead End Street|The Kinks|1966|r
+Last Train to Clarksville|The Monkees|1966|p
+Standing in the Shadows of Love|Four Tops|1966|s
+634-5789|Wilson Pickett|1966|s
+You Don't Know Like I Know|Sam & Dave|1966|s
+Tell It Like It Is|Aaron Neville|1966|sa
+Cool Jerk|The Capitols|1966|s
+Barefootin'|Robert Parker|1966|s
+Soul and Inspiration|The Righteous Brothers|1966|sa
+What Becomes of the Brokenhearted|Jimmy Ruffin|1966|sa
+You Don't Have to Say You Love Me|Dusty Springfield|1966|pa
+Green, Green Grass of Home|Tom Jones|1966|c
+Season of the Witch|Donovan|1966|r
+Bang Bang (My Baby Shot Me Down)|Cher|1966|p
+Daydream|The Lovin' Spoonful|1966|p
+The Sun Ain't Gonna Shine Anymore|The Walker Brothers|1966|pa
+Substitute|The Who|1966|r
+I'm a Boy|The Who|1966|r
+Bus Stop|The Hollies|1966|p
+Friday on My Mind|The Easybeats|1966|r
+Hanky Panky|Tommy James & the Shondells|1966|r
+Just Like a Woman|Bob Dylan|1966|ca
+Rainy Day Women #12 & 35|Bob Dylan|1966|r
+Homeward Bound|Simon & Garfunkel|1966|c
+I Am a Rock|Simon & Garfunkel|1966|c
+I Feel Free|Cream|1966|r
+Baby, Come Back|The Equals|1966|p
+Black Is Black|Los Bravos|1966|p
+Tearoom Tango|Wim Sonneveld|1966|n
+The Life I Live|Q65|1966|r
+Russian Spy and I|The Hunters|1966|r
 (You Make Me Feel Like) A Natural Woman|Aretha Franklin|1967|hs
 (Your Love Keeps Lifting Me) Higher and Higher|Jackie Wilson|1967|h
 A Day in the Life|The Beatles|1967|rtw
@@ -473,6 +719,58 @@ What a Wonderful World|Louis Armstrong|1967|ptfR|Good Morning, Vietnam
 What Christmas Means to Me|Stevie Wonder|1967|sk
 Whiskey in the Jar|The Dubliners|1967|c
 White Rabbit|Jefferson Airplane|1967|rw
+Lucy in the Sky with Diamonds|The Beatles|1967|p
+With a Little Help from My Friends|The Beatles|1967|p
+When I'm Sixty-Four|The Beatles|1967|p
+Magical Mystery Tour|The Beatles|1967|p
+I Am the Walrus|The Beatles|1967|p
+Let's Spend the Night Together|The Rolling Stones|1967|r
+She's a Rainbow|The Rolling Stones|1967|r
+Daydream Believer|The Monkees|1967|p
+Pleasant Valley Sunday|The Monkees|1967|p
+The Happening|The Supremes|1967|s
+Reflections|The Supremes|1967|s
+Bernadette|Four Tops|1967|s
+Walk Away Renée|Four Tops|1967|s
+I Wish It Would Rain|The Temptations|1967|s
+I Was Made to Love Her|Stevie Wonder|1967|s
+Funky Broadway|Wilson Pickett|1967|s
+Baby I Love You|Aretha Franklin|1967|s
+I Never Loved a Man (The Way I Love You)|Aretha Franklin|1967|sa
+Do Right Woman, Do Right Man|Aretha Franklin|1967|s
+Cold Sweat|James Brown|1967|s
+Tell Mama|Etta James|1967|s
+Expressway to Your Heart|Soul Survivors|1967|s
+The Letter|The Box Tops|1967|r
+I'm a Man|The Spencer Davis Group|1967|r
+The Look of Love|Dusty Springfield|1967|pa
+To Sir, with Love|Lulu|1967|p
+Big Spender|Shirley Bassey|1967|p
+The Last Waltz|Engelbert Humperdinck|1967|pa
+The Beat Goes On|Sonny & Cher|1967|p
+I Can See for Miles|The Who|1967|r
+Pictures of Lily|The Who|1967|r
+Carrie Anne|The Hollies|1967|p
+Bend Me, Shape Me|The American Breed|1967|p
+I Think We're Alone Now|Tommy James & the Shondells|1967|p
+Massachusetts|Bee Gees|1967|p
+To Love Somebody|Bee Gees|1967|pa
+New York Mining Disaster 1941|Bee Gees|1967|p
+Strange Brew|Cream|1967|r
+The Wind Cries Mary|The Jimi Hendrix Experience|1967|r
+Fire|The Jimi Hendrix Experience|1967|r
+Love Me Two Times|The Doors|1967|r
+Alabama Song (Whisky Bar)|The Doors|1967|r
+Everlasting Love|Robert Knight|1967|s
+Judy in Disguise (With Glasses)|John Fred & His Playboy Band|1967|p
+San Franciscan Nights|Eric Burdon & The Animals|1967|r
+See Emily Play|Pink Floyd|1967|r
+Beestjes|Ronnie & de Ronnies|1967|nx
+Zo mooi, zo blond|Jimmy Frey|1967|nb
+The Ballad of Bonnie and Clyde|Georgie Fame|1967|p
+You Only Live Twice|Nancy Sinatra|1967|f|You Only Live Twice
+Sunday Morning|The Velvet Underground|1967|r
+Venus in Furs|The Velvet Underground|1967|r
 (Sittin' On) The Dock of the Bay|Otis Redding|1968|hts
 54-46 That's My Number|Toots and the Maytals|1968|l
 54-46 Was My Number|Toots and the Maytals|1968|l
@@ -521,6 +819,57 @@ Voodoo Child (Slight Return)|Jimi Hendrix|1968|rw
 Voodoo Child (Slight Return)|The Jimi Hendrix Experience|1968|rw
 White Room|Cream|1968|rw
 Wichita Lineman|Glen Campbell|1968|c
+Blackbird|The Beatles|1968|pa
+While My Guitar Gently Weeps|The Beatles|1968|r
+Revolution|The Beatles|1968|r
+Back in the U.S.S.R.|The Beatles|1968|r
+Mighty Quinn|Manfred Mann|1968|p
+Time of the Season|The Zombies|1968|r
+Days|The Kinks|1968|r
+Love Child|The Supremes|1968|s
+Cloud Nine|The Temptations|1968|s
+Ain't Nothing Like the Real Thing|Marvin Gaye & Tammi Terrell|1968|sa
+For Once in My Life|Stevie Wonder|1968|sa
+Hard to Handle|Otis Redding|1968|s
+I Thank You|Sam & Dave|1968|s
+See Saw|Aretha Franklin|1968|s
+Tighten Up|Archie Bell & The Drells|1968|s
+Say It Loud – I'm Black and I'm Proud|James Brown|1968|s
+Cry Like a Baby|The Box Tops|1968|p
+Do You Know the Way to San José|Dionne Warwick|1968|p
+Help Yourself|Tom Jones|1968|p
+Quando quando quando|Engelbert Humperdinck|1968|p
+Hurdy Gurdy Man|Donovan|1968|r
+Atlantis|Donovan|1968|p
+Mony Mony|Tommy James & the Shondells|1968|rx
+Crimson and Clover|Tommy James & the Shondells|1968|r
+America|Simon & Garfunkel|1968|c
+Words|Bee Gees|1968|pa
+I Started a Joke|Bee Gees|1968|p
+I've Gotta Get a Message to You|Bee Gees|1968|p
+Magic Carpet Ride|Steppenwolf|1968|r
+In-A-Gadda-Da-Vida|Iron Butterfly|1968|r
+Fire|The Crazy World of Arthur Brown|1968|r
+Piece of My Heart|Big Brother & The Holding Company|1968|r
+Crosstown Traffic|The Jimi Hendrix Experience|1968|r
+The Weight|The Band|1968|r
+With a Little Help from My Friends|Joe Cocker|1968|r
+Touch Me|The Doors|1968|r
+Yummy Yummy Yummy|Ohio Express|1968|p
+Simon Says|1910 Fruitgum Company|1968|pg
+Those Were the Days|Mary Hopkin|1968|p
+Everlasting Love|Love Affair|1968|p
+Jesamine|The Casuals|1968|p
+Lily the Pink|The Scaffold|1968|px
+Hooked on a Feeling|B.J. Thomas|1968|p
+Little Arrows|Leapy Lee|1968|p
+Prikkebeen|Boudewijn de Groot|1968|n
+Just a Little Bit of Peace in My Heart|Golden Earring|1968|r
+Dong-Dong-Diki-Digi-Dong|Golden Earring|1968|r
+Send Me a Postcard|Shocking Blue|1968|r
+Lea|The Cats|1968|pa
+Why|The Cats|1968|p
+D-I-V-O-R-C-E|Tammy Wynette|1968|c
 A Boy Named Sue|Johnny Cash|1969|c
 Aquarius/Let the Sunshine In|The 5th Dimension|1969|p
 Bad Moon Rising|Creedence Clearwater Revival|1969|rcw
@@ -575,6 +924,42 @@ Un jour, un enfant|Frida Boccara|1969|qe
 Venus|Shocking Blue|1969|prw
 Vivo cantando|Salomé|1969|pe
 Whole Lotta Love|Led Zeppelin|1969|rtw
+The Ballad of John and Yoko|The Beatles|1969|r
+Octopus's Garden|The Beatles|1969|pg
+You Can't Always Get What You Want|The Rolling Stones|1969|rw
+Someday We'll Be Together|The Supremes|1969|sa
+I Can't Get Next to You|The Temptations|1969|s
+Too Busy Thinking About My Baby|Marvin Gaye|1969|s
+Yester-Me, Yester-You, Yesterday|Stevie Wonder|1969|s
+I'll Never Fall in Love Again|Dionne Warwick|1969|p
+He Ain't Heavy, He's My Brother|The Hollies|1969|pa
+Lay Lady Lay|Bob Dylan|1969|ca
+Oh Well|Fleetwood Mac|1969|r
+Man of the World|Fleetwood Mac|1969|r
+Badge|Cream|1969|r
+Can't Find My Way Home|Blind Faith|1969|r
+Up on Cripple Creek|The Band|1969|r
+Stand!|Sly & The Family Stone|1969|s
+Thank You (Falettinme Be Mice Elf Agin)|Sly & The Family Stone|1969|s
+Hot Fun in the Summertime|Sly & The Family Stone|1969|sz
+Dizzy|Tommy Roe|1969|p
+One|Three Dog Night|1969|r
+Suite: Judy Blue Eyes|Crosby, Stills & Nash|1969|c
+Walk On By|Isaac Hayes|1969|s
+Feelin' Alright|Joe Cocker|1969|r
+Living in the Past|Jethro Tull|1969|r
+In the Court of the Crimson King|King Crimson|1969|r
+21st Century Schizoid Man|King Crimson|1969|r
+Babe I'm Gonna Leave You|Led Zeppelin|1969|r
+Communication Breakdown|Led Zeppelin|1969|r
+Whipping Post|The Allman Brothers Band|1969|r
+Spinning Wheel|Blood, Sweat & Tears|1969|r
+Another 45 Miles|Golden Earring|1969|r
+Mighty Joe|Shocking Blue|1969|r
+Love Buzz|Shocking Blue|1969|r
+Marian|The Cats|1969|p
+Seasons|Earth & Fire|1969|r
+Pale Blue Eyes|The Velvet Underground|1969|ra
 (They Long to Be) Close to You|Carpenters|1970|p
 ABC|The Jackson 5|1970|hs
 All Kinds of Everything|Dana|1970|pe
@@ -631,6 +1016,60 @@ War Pigs|Black Sabbath|1970|mw
 Wild World|Cat Stevens|1970|pc
 You Can Get It If You Really Want|Jimmy Cliff|1970|l
 Your Song|Elton John|1970|pa
+The Long and Winding Road|The Beatles|1970|pa
+Across the Universe|The Beatles|1970|p
+Apeman|The Kinks|1970|r
+Super Bad|James Brown|1970|s
+Something|Shirley Bassey|1970|pa
+El Cóndor Pasa (If I Could)|Simon & Garfunkel|1970|c
+Montego Bay|Bobby Bloom|1970|pz
+Mama Told Me Not to Come|Three Dog Night|1970|r
+Paint It Black|Eric Burdon & War|1970|r
+Spill the Wine|Eric Burdon & War|1970|r
+Instant Karma!|John Lennon|1970|r
+Working Class Hero|John Lennon|1970|c
+My Sweet Lord|George Harrison|1970|rt
+What Is Life|George Harrison|1970|r
+Maybe I'm Amazed|Paul McCartney|1970|ra
+Ride a White Swan|T. Rex|1970|r
+Fire and Rain|James Taylor|1970|c
+Woodstock|Crosby, Stills, Nash & Young|1970|r
+Our House|Crosby, Stills, Nash & Young|1970|c
+Southern Man|Neil Young|1970|r
+Make It with You|Bread|1970|pa
+We've Only Just Begun|Carpenters|1970|pa
+Cracklin' Rosie|Neil Diamond|1970|p
+Lady D'Arbanville|Cat Stevens|1970|c
+Hard Headed Woman|Cat Stevens|1970|c
+Where Do the Children Play?|Cat Stevens|1970|c
+Lonely Days|Bee Gees|1970|p
+I Hear You Knocking|Dave Edmunds|1970|r
+Knock Three Times|Tony Orlando & Dawn|1970|px
+Candida|Tony Orlando & Dawn|1970|p
+Rose Garden|Lynn Anderson|1970|c
+Band of Gold|Freda Payne|1970|s
+Give Me Just a Little More Time|Chairmen of the Board|1970|s
+Ball of Confusion|The Temptations|1970|s
+The Love You Save|The Jackson 5|1970|s
+Express Yourself|Charles Wright & The Watts 103rd Street Rhythm Band|1970|s
+Moondance|Van Morrison|1970|r
+Into the Mystic|Van Morrison|1970|ra
+Domino|Van Morrison|1970|r
+The Letter|Joe Cocker|1970|r
+Lucky Man|Emerson, Lake & Palmer|1970|r
+Gypsy|Uriah Heep|1970|r
+Since I've Been Loving You|Led Zeppelin|1970|r
+25 or 6 to 4|Chicago|1970|r
+Back Home|Golden Earring|1970|r
+Never Marry a Railroad Man|Shocking Blue|1970|r
+She Likes Weeds|Tee Set|1970|r
+Where Have I Been Wrong|The Cats|1970|pa
+House of the King|Focus|1970|r
+Waterman|Hearts of Soul|1970|e
+Ruby Is the One|Earth & Fire|1970|r
+Ik ben verliefd op jou|Paul Severs|1970|nb
+Sweet Jane|The Velvet Underground|1970|r
+Sunday Mornin' Comin' Down|Johnny Cash|1970|c
 Ain't No Sunshine|Bill Withers|1971|hs
 American Pie|Don McLean|1971|ptc
 Baba O'Riley|The Who|1971|rw
@@ -685,6 +1124,51 @@ Without You|Harry Nilsson|1971|pa
 Won't Get Fooled Again|The Who|1971|rw
 Zeven anjers, zeven rozen|Willy Sommers|1971|nb
 Zing, vecht, huil, bid, lach, werk en bewonder|Ramses Shaffy|1971|n
+Mercy Mercy Me (The Ecology)|Marvin Gaye|1971|s
+Inner City Blues|Marvin Gaye|1971|s
+Spanish Harlem|Aretha Franklin|1971|s
+She's a Lady|Tom Jones|1971|p
+Gypsys, Tramps & Thieves|Cher|1971|p
+How Can You Mend a Broken Heart|Bee Gees|1971|pa
+Mercedes Benz|Janis Joplin|1971|r
+Cry Baby|Janis Joplin|1971|r
+Love Her Madly|The Doors|1971|r
+Power to the People|John Lennon|1971|r
+It Don't Come Easy|Ringo Starr|1971|r
+Another Day|Paul McCartney|1971|p
+(I Know) I'm Losing You|Rod Stewart|1971|r
+Stay with Me|Faces|1971|r
+Hot Love|T. Rex|1971|r
+Coz I Luv You|Slade|1971|r
+Co-Co|Sweet|1971|px
+You've Got a Friend|James Taylor|1971|ca
+It's Too Late|Carole King|1971|pa
+I Feel the Earth Move|Carole King|1971|p
+So Far Away|Carole King|1971|pa
+A Case of You|Joni Mitchell|1971|ca
+If|Bread|1971|pa
+Baby I'm-a Want You|Bread|1971|pa
+Rainy Days and Mondays|Carpenters|1971|pa
+Superstar|Carpenters|1971|pa
+I Am... I Said|Neil Diamond|1971|p
+Peace Train|Cat Stevens|1971|c
+Signs|Five Man Electrical Band|1971|r
+Never Can Say Goodbye|The Jackson 5|1971|s
+Got to Be There|Michael Jackson|1971|sa
+Grandma's Hands|Bill Withers|1971|s
+Have You Seen Her|The Chi-Lites|1971|sa
+How Do You Do|Mouth & MacNeal|1971|p
+Wild Night|Van Morrison|1971|r
+Aqualung|Jethro Tull|1971|r
+Locomotive Breath|Jethro Tull|1971|r
+July Morning|Uriah Heep|1971|r
+Strange Kind of Woman|Deep Purple|1971|r
+Fireball|Deep Purple|1971|r
+Going to California|Led Zeppelin|1971|r
+When the Levee Breaks|Led Zeppelin|1971|r
+One Way Wind|The Cats|1971|pa
+True Love That's a Wonder|Sandy Coast|1971|p
+Coat of Many Colors|Dolly Parton|1971|c
 Ach Margrietje|Louis Neefs|1972|nb
 After Midnight|J.J. Cale|1972|rw
 All the Young Dudes|Mott the Hoople|1972|rw
@@ -741,6 +1225,56 @@ Ventura Highway|America|1972|c
 Walk on the Wild Side|Lou Reed|1972|rw
 Whiskey in the Jar|Thin Lizzy|1972|rw
 Ziggy Stardust|David Bowie|1972|rw
+Tumbling Dice|The Rolling Stones|1972|r
+Long Cool Woman (In a Black Dress)|The Hollies|1972|rw
+Mother and Child Reunion|Paul Simon|1972|pl
+You Wear It Well|Rod Stewart|1972|r
+Telegram Sam|T. Rex|1972|r
+Metal Guru|T. Rex|1972|r
+Mama Weer All Crazee Now|Slade|1972|r
+Wig Wam Bam|Sweet|1972|r
+Virginia Plain|Roxy Music|1972|r
+The Jean Genie|David Bowie|1972|r
+Doctor My Eyes|Jackson Browne|1972|r
+You're So Vain|Carly Simon|1972|pt
+Old Man|Neil Young|1972|c
+The Needle and the Damage Done|Neil Young|1972|c
+Everything I Own|Bread|1972|pa
+Guitar Man|Bread|1972|p
+Goodbye to Love|Carpenters|1972|pa
+Song Sung Blue|Neil Diamond|1972|p
+Ben|Michael Jackson|1972|f|Ben
+Rockin' Robin|Michael Jackson|1972|s
+Me and Julio Down by the Schoolyard|Paul Simon|1972|p
+Freddie's Dead|Curtis Mayfield|1972|s
+Pusherman|Curtis Mayfield|1972|s
+Love and Happiness|Al Green|1972|s
+I'm Still in Love with You|Al Green|1972|sa
+Oh Girl|The Chi-Lites|1972|sa
+Betcha by Golly, Wow|The Stylistics|1972|sa
+I'll Be Around|The Spinners|1972|s
+Could It Be I'm Falling in Love|The Spinners|1972|sa
+Neither One of Us|Gladys Knight & The Pips|1972|sa
+Honky Cat|Elton John|1972|p
+Beautiful Sunday|Daniel Boone|1972|px
+Son of My Father|Chicory Tip|1972|p
+Mouldy Old Dough|Lieutenant Pigeon|1972|po
+Amazing Grace|The Royal Scots Dragoon Guards|1972|p
+Hello-A|Mouth & MacNeal|1972|p
+I Am Woman|Helen Reddy|1972|p
+Jackie Wilson Said|Van Morrison|1972|r
+Donna|10cc|1972|p
+From the Beginning|Emerson, Lake & Palmer|1972|r
+Space Truckin'|Deep Purple|1972|r
+Dancing in the Moonlight|King Harvest|1972|p
+Paper Plane|Status Quo|1972|r
+Saturday in the Park|Chicago|1972|p
+Summer Breeze|Seals and Crofts|1972|p
+Als de rook om je hoofd is verdwenen|Boudewijn de Groot|1972|n
+We zullen doorgaan|Ramses Shaffy|1972|n
+Buddy Joe|Golden Earring|1972|r
+Memories|Earth & Fire|1972|r
+Satellite of Love|Lou Reed|1972|r
 20th Century Boy|T. Rex|1973|rw
 Angie|The Rolling Stones|1973|rwt
 Ballroom Blitz|Sweet|1973|rw
@@ -810,6 +1344,57 @@ Tubular Bells|Mike Oldfield|1973|f|The Exorcist
 Whistle-Stop|Roger Miller|1973|Wfg|Robin Hood
 Yesterday Once More|Carpenters|1973|p
 You Are the Sunshine of My Life|Stevie Wonder|1973|hs
+Ain't No Woman (Like the One I've Got)|Four Tops|1973|s
+Until You Come Back to Me|Aretha Franklin|1973|sa
+The Payback|James Brown|1973|s
+Kodachrome|Paul Simon|1973|p
+Mind Games|John Lennon|1973|p
+Give Me Love (Give Me Peace on Earth)|George Harrison|1973|r
+Photograph|Ringo Starr|1973|p
+Jet|Wings|1973|r
+My Love|Wings|1973|pa
+48 Crash|Suzi Quatro|1973|r
+Dyna-mite|Mud|1973|r
+See My Baby Jive|Wizzard|1973|p
+Drive-In Saturday|David Bowie|1973|r
+Sorrow|David Bowie|1973|p
+Keep Yourself Alive|Queen|1973|r
+Dancing Machine|The Jackson 5|1973|s
+Here I Am (Come and Take Me)|Al Green|1973|s
+Drift Away|Dobie Gray|1973|s
+Dirty Ol' Man|The Three Degrees|1973|s
+The Love I Lost|Harold Melvin & The Blue Notes|1973|s
+Now That We Found Love|The O'Jays|1973|s
+Funky Stuff|Kool & The Gang|1973|s
+Hollywood Swinging|Kool & The Gang|1973|s
+I'm Gonna Love You Just a Little More Baby|Barry White|1973|sa
+Could It Be Magic|Barry Manilow|1973|pa
+The Way We Were|Barbra Streisand|1973|f|The Way We Were
+Ring Ring|ABBA|1973|p
+Delta Dawn|Helen Reddy|1973|c
+Rubber Bullets|10cc|1973|r
+Showdown|Electric Light Orchestra|1973|r
+Roll Over Beethoven|Electric Light Orchestra|1973|r
+Us and Them|Pink Floyd|1973|r
+Brain Damage|Pink Floyd|1973|r
+I Know What I Like (In Your Wardrobe)|Genesis|1973|r
+Woman from Tokyo|Deep Purple|1973|r
+All the Way from Memphis|Mott the Hoople|1973|r
+Roll Away the Stone|Mott the Hoople|1973|r
+Over the Hills and Far Away|Led Zeppelin|1973|r
+D'yer Mak'er|Led Zeppelin|1973|r
+The Ocean|Led Zeppelin|1973|r
+Jessica|The Allman Brothers Band|1973|r
+Ramblin' Man|The Allman Brothers Band|1973|r
+Tuesday's Gone|Lynyrd Skynyrd|1973|ra
+This Flight Tonight|Nazareth|1973|r
+Broken Down Angel|Nazareth|1973|r
+Caroline|Status Quo|1973|r
+Summer Breeze|The Isley Brothers|1973|s
+Turn the Page|Bob Seger|1973|r
+Rosalita (Come Out Tonight)|Bruce Springsteen|1973|r
+De eenzame fietser|Boudewijn de Groot|1973|n
+Maybe Tomorrow, Maybe Tonight|Earth & Fire|1973|r
 Annie's Song|John Denver|1974|ca
 Band on the Run|Wings|1974|rw
 Bennie and the Jets|Elton John|1974|p
@@ -852,6 +1437,49 @@ Tränen lügen nicht|Michael Holm|1974|xj
 Waterloo|ABBA|1974|pex
 You Ain't Seen Nothing Yet|Bachman-Turner Overdrive|1974|rw
 You're the First, the Last, My Everything|Barry White|1974|hs
+It's Only Rock 'n Roll (But I Like It)|The Rolling Stones|1974|r
+You Haven't Done Nothin'|Stevie Wonder|1974|s
+Boogie On Reggae Woman|Stevie Wonder|1974|s
+The Air That I Breathe|The Hollies|1974|pa
+Forever Young|Bob Dylan|1974|c
+You Are So Beautiful|Joe Cocker|1974|pa
+Whatever Gets You thru the Night|John Lennon|1974|r
+Far Far Away|Slade|1974|r
+The Six Teens|Sweet|1974|r
+The Cat Crept In|Mud|1974|r
+Diamond Dogs|David Bowie|1974|r
+Now I'm Here|Queen|1974|r
+Help Me|Joni Mitchell|1974|p
+Please Mr. Postman|Carpenters|1974|p
+Another Saturday Night|Cat Stevens|1974|p
+Take Me to the River|Al Green|1974|s
+You Make Me Feel Brand New|The Stylistics|1974|sa
+When Will I See You Again|The Three Degrees|1974|sa
+T.S.O.P. (The Sound of Philadelphia)|MFSB & The Three Degrees|1974|s
+Best Thing That Ever Happened to Me|Gladys Knight & The Pips|1974|sa
+I Can't Leave You Alone|George McCrae|1974|s
+Hang On in There Baby|Johnny Bristol|1974|s
+The Bitch Is Back|Elton John|1974|r
+Mandy|Barry Manilow|1974|pa
+Honey, Honey|ABBA|1974|p
+Rock Me Gently|Andy Kim|1974|p
+Sugar Baby Love|The Rubettes|1974|p
+Juke Box Jive|The Rubettes|1974|p
+Magic|Pilot|1974|p
+Angie Baby|Helen Reddy|1974|p
+Billy, Don't Be a Hero|Paper Lace|1974|p
+The Night Chicago Died|Paper Lace|1974|p
+The Wall Street Shuffle|10cc|1974|r
+Can't Get It Out of My Head|Electric Light Orchestra|1974|p
+School|Supertramp|1974|r
+Bloody Well Right|Supertramp|1974|r
+Crime of the Century|Supertramp|1974|r
+Soldier of Fortune|Deep Purple|1974|ra
+Call Me the Breeze|Lynyrd Skynyrd|1974|r
+Love Hurts|Nazareth|1974|ra
+Rikki Don't Lose That Number|Steely Dan|1974|r
+Be My Day|The Cats|1974|p
+Love Is Like a Butterfly|Dolly Parton|1974|c
 50 Ways to Leave Your Lover|Paul Simon|1975|p
 Baby, I Love Your Way|Peter Frampton|1975|rw
 Blue Eyes Crying in the Rain|Willie Nelson|1975|c
@@ -915,6 +1543,55 @@ Wickie de Viking|Wickie|1975|gnv|Wickie de Viking~Vicky the Viking
 Wish You Were Here|Pink Floyd|1975|rtw
 You Sexy Thing|Hot Chocolate|1975|ps
 Young Americans|David Bowie|1975|rw
+Squeeze Box|The Who|1975|r
+Tangled Up in Blue|Bob Dylan|1975|c
+Hurricane|Bob Dylan|1975|c
+Still Crazy After All These Years|Paul Simon|1975|p
+Nights on Broadway|Bee Gees|1975|s
+Landslide|Fleetwood Mac|1975|ra
+Say You Love Me|Fleetwood Mac|1975|r
+Low Rider|War|1975|s
+Listen to What the Man Said|Wings|1975|p
+I Don't Want to Talk About It|Rod Stewart|1975|ra
+Love Is the Drug|Roxy Music|1975|r
+Cortez the Killer|Neil Young|1975|r
+Sister Golden Hair|America|1975|c
+Only Yesterday|Carpenters|1975|p
+Can't Give You Anything (But My Love)|The Stylistics|1975|s
+Sing Baby Sing|The Stylistics|1975|s
+Wake Up Everybody|Harold Melvin & The Blue Notes|1975|s
+Bad Luck|Harold Melvin & The Blue Notes|1975|s
+I Love Music|The O'Jays|1975|s
+Rock Me Baby|George McCrae|1975|s
+Swing Your Daddy|Jim Gilstrap|1975|s
+What Am I Gonna Do with You|Barry White|1975|sa
+That's the Way of the World|Earth, Wind & Fire|1975|s
+Reasons|Earth, Wind & Fire|1975|sa
+Someone Saved My Life Tonight|Elton John|1975|p
+Philadelphia Freedom|Elton John|1975|p
+I Do, I Do, I Do, I Do, I Do|ABBA|1975|pa
+If You Think You Know How to Love Me|Smokie|1975|pa
+Don't Play Your Rock 'n' Roll to Me|Smokie|1975|p
+Movie Star|Harpo|1975|po
+Rocky|Austin Roberts|1975|p
+January|Pilot|1975|p
+Una paloma blanca|Jonathan King|1975|p
+Art for Art's Sake|10cc|1975|r
+Strange Magic|Electric Light Orchestra|1975|pa
+Have a Cigar|Pink Floyd|1975|r
+I Believe in Father Christmas|Greg Lake|1975|pk
+Trampled Under Foot|Led Zeppelin|1975|r
+Saturday Night Special|Lynyrd Skynyrd|1975|r
+Hair of the Dog|Nazareth|1975|r
+Slow Ride|Foghat|1975|r
+Fly by Night|Rush|1975|r
+Jungleland|Bruce Springsteen|1975|r
+Tenth Avenue Freeze-Out|Bruce Springsteen|1975|r
+Crazy on You|Heart|1975|r
+Magic Man|Heart|1975|r
+Dolannes Melody|Jean-Claude Borelly|1975|q
+Tim|Wim De Craene|1975|nb
+Rozane|Wim De Craene|1975|nba
 (Shake, Shake, Shake) Shake Your Booty|KC and the Sunshine Band|1976|dxs
 A far l'amore comincia tu|Raffaella Carrà|1976|l
 Aber bitte mit Sahne|Udo Jürgens|1976|xj
@@ -974,6 +1651,40 @@ You to Me Are Everything|The Real Thing|1976|s
 You're My Best Friend|Queen|1976|rw
 Young Hearts Run Free|Candi Staton|1976|s
 Zeven dagen lang|Bots|1976|n
+As|Stevie Wonder|1976|s
+Pastime Paradise|Stevie Wonder|1976|s
+Silly Love Songs|Wings|1976|pa
+Tonight's the Night (Gonna Be Alright)|Rod Stewart|1976|ra
+The First Cut Is the Deepest|Rod Stewart|1976|ra
+Let's Stick Together|Bryan Ferry|1976|r
+You Take My Breath Away|Queen|1976|ra
+Good Old-Fashioned Lover Boy|Queen|1976|p
+Beautiful Noise|Neil Diamond|1976|p
+The Rubberband Man|The Spinners|1976|s
+Getaway|Earth, Wind & Fire|1976|s
+Evergreen|Barbra Streisand|1976|f|A Star Is Born
+Jungle Rock|Hank Mizell|1976|r
+Year of the Cat|Al Stewart|1976|p
+On the Border|Al Stewart|1976|p
+The Things We Do for Love|10cc|1976|p
+Oh Lori|Alessi Brothers|1976|p
+Wild Side of Life|Status Quo|1976|r
+Lowdown|Boz Scaggs|1976|s
+Lido Shuffle|Boz Scaggs|1976|r
+If You Leave Me Now|Chicago|1976|pat
+Harvest for the World|The Isley Brothers|1976|s
+Fly Like an Eagle|Steve Miller Band|1976|r
+Rock'n Me|Steve Miller Band|1976|r
+Take the Money and Run|Steve Miller Band|1976|r
+Peace of Mind|Boston|1976|r
+Night Moves|Bob Seger|1976|r
+Breakdown|Tom Petty and the Heartbreakers|1976|r
+Lost in France|Bonnie Tyler|1976|p
+Bombay|Golden Earring|1976|r
+I'll Meet You at Midnight|Smokie|1976|pa
+Georgie|Pussycat|1976|p
+Smile|Pussycat|1976|p
+Je vais t'aimer|Michel Sardou|1976|qa
 't Smurfenlied|Vader Abraham|1977|gnv|De Smurfen~The Smurfs
 Alexandrie Alexandra|Claude François|1977|q
 Barracuda|Heart|1977|rw
@@ -1065,6 +1776,46 @@ Wonderful Tonight|Eric Clapton|1977|parw
 Yes Sir, I Can Boogie|Baccara|1977|dos
 Zillertaler Hochzeitsmarsch|Zillertaler Schürzenjäger|1977|jx
 Ça plane pour moi|Plastic Bertrand|1977|rbqwo
+You Make Loving Fun|Fleetwood Mac|1977|r
+You're in My Heart|Rod Stewart|1977|pa
+Hot Legs|Rod Stewart|1977|r
+Sound and Vision|David Bowie|1977|r
+Spread Your Wings|Queen|1977|r
+Running on Empty|Jackson Browne|1977|r
+Stay|Jackson Browne|1977|r
+Like a Hurricane|Neil Young|1977|r
+Baby Don't Change Your Mind|Gladys Knight & The Pips|1977|s
+Just the Way You Are|Barry White|1977|sa
+Strawberry Letter 23|The Brothers Johnson|1977|s
+Float On|The Floaters|1977|so
+Love's Unkind|Donna Summer|1977|s
+The Name of the Game|ABBA|1977|p
+Eagle|ABBA|1977|p
+Belfast|Boney M.|1977|sx
+Needles and Pins|Smokie|1977|p
+Good Morning Judge|10cc|1977|p
+Turn to Stone|Electric Light Orchestra|1977|p
+Fool's Overture|Supertramp|1977|r
+Fanfare for the Common Man|Emerson, Lake & Palmer|1977|r
+C'est la vie|Greg Lake|1977|pa
+Hymn|Barclay James Harvest|1977|r
+Dancing in the Moonlight (It's Caught Me in Its Spotlight)|Thin Lizzy|1977|r
+Closer to the Heart|Rush|1977|r
+Peg|Steely Dan|1977|r
+Jungle Love|Steve Miller Band|1977|r
+Two Tickets to Paradise|Eddie Money|1977|r
+Native New Yorker|Odyssey|1977|s
+Two Out of Three Ain't Bad|Meat Loaf|1977|ra
+You Took the Words Right Out of My Mouth|Meat Loaf|1977|r
+Come Sail Away|Styx|1977|r
+Een vriend zien huilen|Jacques Brel|1977|q
+My Broken Souvenirs|Pussycat|1977|p
+Starlight Dancer|Kayak|1977|p
+Voor haar|Frans Halsema|1977|na
+Margaritaville|Jimmy Buffett|1977|cz
+Waiting in Vain|Bob Marley & The Wailers|1977|la
+Exodus|Bob Marley & The Wailers|1977|l
+Magnolias for Ever|Claude François|1977|q
 A-Ba-Ni-Bi|Izhar Cohen & Alphabeta|1978|pe
 Ain't Talkin' 'bout Love|Van Halen|1978|rwm
 Alles is voor Bassie|Bassie & Adriaan|1978|gnv
@@ -1145,6 +1896,54 @@ You Make Me Feel (Mighty Real)|Sylvester|1978|s
 You're the Greatest Lover|Luv'|1978|p
 You're the One That I Want|John Travolta & Olivia Newton-John|1978|pf|Grease
 Zondag|Rob de Nijs|1978|n
+Beast of Burden|The Rolling Stones|1978|r
+Too Much Heaven|Bee Gees|1978|sa
+With a Little Luck|Wings|1978|p
+Love Is Like Oxygen|Sweet|1978|r
+Stumblin' In|Suzi Quatro & Chris Norman|1978|pa
+If You Can't Give Me Love|Suzi Quatro|1978|p
+Forever in Blue Jeans|Neil Diamond|1978|p
+Use ta Be My Girl|The O'Jays|1978|s
+Song for Guy|Elton John|1978|p
+Copacabana (At the Copa)|Barry Manilow|1978|px
+You Don't Bring Me Flowers|Barbra Streisand & Neil Diamond|1978|pa
+MacArthur Park|Donna Summer|1978|sd
+Heaven Knows|Donna Summer|1978|s
+Painter Man|Boney M.|1978|px
+Brown Girl in the Ring|Boney M.|1978|px
+Oh Carol|Smokie|1978|p
+Mexican Girl|Smokie|1978|p
+Right Down the Line|Gerry Rafferty|1978|p
+Sweet Talkin' Woman|Electric Light Orchestra|1978|p
+Follow You Follow Me|Genesis|1978|pa
+Don't Look Back|Boston|1978|r
+Still the Same|Bob Seger|1978|r
+Hollywood Nights|Bob Seger|1978|r
+We've Got Tonight|Bob Seger|1978|ra
+Badlands|Bruce Springsteen|1978|r
+Prove It All Night|Bruce Springsteen|1978|r
+Being Boiled|The Human League|1978|p
+Cuba|Gibson Brothers|1978|s
+In the Bush|Musique|1978|s
+I Want Your Love|Chic|1978|s
+Fire|The Pointer Sisters|1978|s
+Wheel in the Sky|Journey|1978|r
+Double Vision|Foreigner|1978|r
+Georgy Porgy|Toto|1978|s
+So Lonely|The Police|1978|r
+Can't Stand Losing You|The Police|1978|r
+The Man with the Child in His Eyes|Kate Bush|1978|pa
+Wow|Kate Bush|1978|p
+Fool (If You Think It's Over)|Chris Rea|1978|p
+Trojan Horse|Luv'|1978|x
+U.O.Me|Luv'|1978|x
+Ruthless Queen|Kayak|1978|ra
+Saturday Night|Herman Brood & His Wild Romance|1978|rt
+Still Believe|Herman Brood & His Wild Romance|1978|r
+Hendrik Haverkamp|Normaal|1978|nx
+Hong Kong Garden|Siouxsie and the Banshees|1978|i
+Rock Lobster|The B-52's|1978|ix
+Satisfy My Soul|Bob Marley & The Wailers|1978|l
 A Message to You Rudy|The Specials|1979|i
 After the Love Has Gone|Earth, Wind & Fire|1979|s
 Ain't No Stoppin' Us Now|McFadden & Whitehead|1979|s
@@ -1232,6 +2031,60 @@ What a Fool Believes|The Doobie Brothers|1979|s
 Whatever You Want|Status Quo|1979|rw
 When You're in Love with a Beautiful Woman|Dr. Hook|1979|p
 Wonderful Christmastime|Paul McCartney|1979|pk
+Tusk|Fleetwood Mac|1979|r
+She's in Love with You|Suzi Quatro|1979|p
+Dance Away|Roxy Music|1979|p
+Boys Keep Swinging|David Bowie|1979|r
+Too Hot|Kool & The Gang|1979|sa
+No More Tears (Enough Is Enough)|Barbra Streisand & Donna Summer|1979|sx
+Dim All the Lights|Donna Summer|1979|s
+Angeleyes|ABBA|1979|p
+Hooray! Hooray! It's a Holi-Holiday|Boney M.|1979|pxz
+Gotta Go Home|Boney M.|1979|px
+El Lute|Boney M.|1979|p
+Bahama Mama|Boney M.|1979|pxz
+Bright Side of the Road|Van Morrison|1979|r
+Night Owl|Gerry Rafferty|1979|p
+Get It Right Next Time|Gerry Rafferty|1979|p
+Shine a Little Love|Electric Light Orchestra|1979|p
+Last Train to London|Electric Light Orchestra|1979|p
+Confusion|Electric Light Orchestra|1979|p
+Take the Long Way Home|Supertramp|1979|p
+Run Like Hell|Pink Floyd|1979|r
+Mother|Pink Floyd|1979|r
+All My Love|Led Zeppelin|1979|ra
+Fool in the Rain|Led Zeppelin|1979|r
+Sarah|Thin Lizzy|1979|ra
+Waiting for an Alibi|Thin Lizzy|1979|r
+Living on an Island|Status Quo|1979|r
+Refugee|Tom Petty and the Heartbreakers|1979|r
+Don't Do Me Like That|Tom Petty and the Heartbreakers|1979|r
+Working My Way Back to You|The Spinners|1979|s
+She's Out of My Life|Michael Jackson|1979|sa
+I Wanna Be Your Lover|Prince|1979|s
+Electricity|Orchestral Manoeuvres in the Dark|1979|p
+Are "Friends" Electric?|Tubeway Army|1979|p
+D.I.S.C.O.|Ottawan|1979|xs
+Que sera mi vida|Gibson Brothers|1979|s
+Can You Feel the Force?|The Real Thing|1979|s
+Thinking of You|Sister Sledge|1979|s
+And the Beat Goes On|The Whispers|1979|s
+Street Life|The Crusaders & Randy Crawford|1979|s
+Oops Up Side Your Head|The Gap Band|1979|sx
+Still|Commodores|1979|sa
+Lost in Love|Air Supply|1979|pa
+Babe|Styx|1979|ra
+Boat on the River|Styx|1979|r
+99|Toto|1979|r
+Lady Writer|Dire Straits|1979|r
+Weekend Love|Golden Earring|1979|r
+Casanova|Luv'|1979|x
+Ooh, Yes I Do|Luv'|1979|x
+Bakske vol met stro|Urbanus|1979|nbkt
+Transmission|Joy Division|1979|i
+She's Lost Control|Joy Division|1979|i
+Bela Lugosi's Dead|Bauhaus|1979|i
+Moonraker|Shirley Bassey|1979|f|Moonraker
 'n Vriend|André Hazes|1980|n
 747 (Strangers in the Night)|Saxon|1980|mw
 9 to 5|Dolly Parton|1980|pfc|9 to 5
@@ -1285,7 +2138,6 @@ Je veux de l'amour|Raymond van het Groenewoud|1980|nb
 Keep On Loving You|REO Speedwagon|1980|rw
 La danse des canards|J.J. Lionel|1980|qxb
 La groupie du pianiste|Michel Berger|1980|q
-Laat de zon in je hart|Willy Sommers|1980|nbx
 Lay All Your Love on Me|ABBA|1980|pd
 Living After Midnight|Judas Priest|1980|mw
 Love Will Tear Us Apart|Joy Division|1980|rtiw
@@ -1327,6 +2179,50 @@ Wheels of Steel|Saxon|1980|mw
 Woman|John Lennon|1980|rw
 You Shook Me All Night Long|AC/DC|1980|rmxw
 Über sieben Brücken musst du gehn|Peter Maffay|1980|xj
+Emotional Rescue|The Rolling Stones|1980|r
+Lately|Stevie Wonder|1980|sa
+Spirit of the Radio|Rush|1980|r
+(Just Like) Starting Over|John Lennon|1980|p
+Coming Up|Paul McCartney|1980|p
+Oh Yeah|Roxy Music|1980|p
+Fashion|David Bowie|1980|r
+Save Me|Queen|1980|ra
+Play the Game|Queen|1980|r
+Love on the Rocks|Neil Diamond|1980|pa
+Stomp!|The Brothers Johnson|1980|sx
+Little Jeannie|Elton John|1980|pa
+Bermuda Triangle|Barry Manilow|1980|p
+Woman in Love|Barbra Streisand|1980|pa
+Guilty|Barbra Streisand & Barry Gibb|1980|pa
+Happy New Year|ABBA|1980|pk
+Turn It On Again|Genesis|1980|r
+Life Is for Living|Barclay James Harvest|1980|p
+What You're Proposing|Status Quo|1980|r
+Hey Nineteen|Steely Dan|1980|r
+Against the Wind|Bob Seger|1980|r
+Never Knew Love Like This Before|Stephanie Mills|1980|s
+To Cut a Long Story Short|Spandau Ballet|1980|p
+Hurra, hurra, die Schule brennt|Extrabreit|1980|r
+You're OK|Ottawan|1980|x
+Can't Stop the Music|Village People|1980|x
+It's a Love Thing|The Whispers|1980|s
+One Day I'll Fly Away|Randy Crawford|1980|sa
+Feels Like I'm in Love|Kelly Marie|1980|s
+Use It Up and Wear It Out|Odyssey|1980|s
+Burn Rubber on Me|The Gap Band|1980|s
+All Out of Love|Air Supply|1980|pa
+Fool for Your Loving|Whitesnake|1980|r
+I Will Follow|U2|1980|r
+De Do Do Do, De Da Da Da|The Police|1980|r
+Games Without Frontiers|Peter Gabriel|1980|r
+Biko|Peter Gabriel|1980|r
+Army Dreamers|Kate Bush|1980|p
+Tunnel of Love|Dire Straits|1980|r
+Long Blond Animal|Golden Earring|1980|r
+Atmosphere|Joy Division|1980|i
+Private Idaho|The B-52's|1980|i
+He Stopped Loving Her Today|George Jones|1980|c
+L'encre de tes yeux|Francis Cabrel|1980|qa
 32 jaar (Sinds 1 dag of 2)|Doe Maar|1981|n
 Ai No Corrida|Quincy Jones|1981|s
 Angel of the Morning|Juice Newton|1981|c
@@ -1463,6 +2359,30 @@ You Drive Me Crazy|Shakin' Stevens|1981|pR
 Young Turks|Rod Stewart|1981|p
 Zij gelooft in mij|André Hazes|1981|nax
 Être une femme|Michel Sardou|1981|q
+That Girl|Stevie Wonder|1981|s
+You Better You Bet|The Who|1981|r
+Jealous Guy|Roxy Music|1981|pa
+Hello Again|Neil Diamond|1981|pa
+Head Over Heels|ABBA|1981|p
+Slipping Through My Fingers|ABBA|1981|pa
+Ticket to the Moon|Electric Light Orchestra|1981|p
+Abacab|Genesis|1981|r
+Something 'bout You Baby I Like|Status Quo|1981|r
+Limelight|Rush|1981|r
+Turn Your Love Around|George Benson|1981|s
+Say Hello, Wave Goodbye|Soft Cell|1981|pa
+Bedsitter|Soft Cell|1981|p
+Maid of Orleans|Orchestral Manoeuvres in the Dark|1981|p
+Razzamatazz|Quincy Jones|1981|s
+Rainy Night in Georgia|Randy Crawford|1981|sa
+Going Back to My Roots|Odyssey|1981|s
+Lady (You Bring Me Up)|Commodores|1981|s
+Dead Ringer for Love|Meat Loaf & Cher|1981|r
+Spirits in the Material World|The Police|1981|r
+The Eyes of Jenny|Sandy Coast|1981|p
+Madammen met een bontjas|Urbanus|1981|nbt
+Ceremony|New Order|1981|i
+Spellbound|Siouxsie and the Banshees|1981|i
 1999|Prince|1982|ps
 A Town Called Malice|The Jam|1982|iP
 Abracadabra|Steve Miller Band|1982|p
@@ -1547,7 +2467,6 @@ Theme from Cheers (Where Everybody Knows Your Name)|Gary Portnoy|1982|v|Cheers
 Town Called Malice|The Jam|1982|rwP
 Twilight Zone|Golden Earring|1982|rw
 Up Where We Belong|Joe Cocker|1982|pfa|An Officer and a Gentleman
-Verliefd op Chris Lomme|De Kreuners|1982|nb
 Vriendschap|Het Goede Doel|1982|n
 Where Everybody Knows Your Name|Gary Portnoy|1982|v
 White Wedding|Billy Idol|1982|rw
@@ -1555,6 +2474,54 @@ Words|F. R. David|1982|po
 You Can't Hurry Love|Phil Collins|1982|p
 You've Got Another Thing Comin'|Judas Priest|1982|mw
 Ça (c'est vraiment toi)|Téléphone|1982|q
+Do I Do|Stevie Wonder|1982|s
+Heartbreaker|Dionne Warwick|1982|p
+Hold Me|Fleetwood Mac|1982|r
+Gypsy|Fleetwood Mac|1982|r
+Ebony and Ivory|Paul McCartney & Stevie Wonder|1982|p
+More Than This|Roxy Music|1982|pa
+Avalon|Roxy Music|1982|pa
+Las palabras de amor|Queen|1982|pa
+Why|Carly Simon|1982|p
+You Can Do Magic|America|1982|p
+Blue Eyes|Elton John|1982|pa
+Empty Garden|Elton John|1982|pa
+State of Independence|Donna Summer|1982|p
+The Day Before You Came|ABBA|1982|p
+Under Attack|ABBA|1982|p
+Dream On|Nazareth|1982|ra
+Hard to Say I'm Sorry|Chicago|1982|pa
+Atlantic City|Bruce Springsteen|1982|r
+P.Y.T. (Pretty Young Thing)|Michael Jackson|1982|p
+Delirious|Prince|1982|p
+Everybody|Madonna|1982|p
+Hymn|Ultravox|1982|p
+Only You|Yazoo|1982|pa
+Situation|Yazoo|1982|pd
+Time (Clock of the Heart)|Culture Club|1982|p
+Lifeline|Spandau Ballet|1982|p
+Pale Shelter|Tears for Fears|1982|p
+Wishing (If I Had a Photograph of You)|A Flock of Seagulls|1982|p
+Der Kommissar|After the Fire|1982|p
+A Night to Remember|Shalamar|1982|s
+There It Is|Shalamar|1982|s
+Inside Out|Odyssey|1982|s
+You Dropped a Bomb on Me|The Gap Band|1982|s
+Last Night a D.J. Saved My Life|Indeep|1982|so
+Risin' to the Top|Keni Burke|1982|s
+Truly|Lionel Richie|1982|sa
+I'm So Excited|The Pointer Sisters|1982|px
+View from a Bridge|Kim Wilde|1982|p
+I Won't Hold You Back|Toto|1982|ra
+Shock the Monkey|Peter Gabriel|1982|r
+Telegraph Road|Dire Straits|1982|r
+Don't Pay the Ferryman|Chris de Burgh|1982|r
+Promised You a Miracle|Simple Minds|1982|r
+Someone Somewhere (In Summertime)|Simple Minds|1982|r
+New Gold Dream (81–82–83–84)|Simple Minds|1982|r
+Sinterklaas (Wie kent hem niet)|Het Goede Doel & Het Klein Orkest|1982|nk
+Temptation|New Order|1982|i
+Au bout de mes rêves|Jean-Jacques Goldman|1982|q
 1 nacht alleen|Doe Maar|1983|n
 2000 Miles|The Pretenders|1983|rkw
 99 Luftballons|Nena|1983|poxj
@@ -1659,6 +2626,56 @@ Where Eagles Dare|Iron Maiden|1983|mw
 Wherever I Lay My Hat (That's My Home)|Paul Young|1983|p
 Whiplash|Metallica|1983|mw
 Zeg maar niets meer|André Hazes|1983|n
+Pipes of Peace|Paul McCartney|1983|p
+Say Say Say|Paul McCartney & Michael Jackson|1983|p
+My Oh My|Slade|1983|r
+Joanna|Kool & The Gang|1983|sa
+That's All|Genesis|1983|p
+Between the Sheets|The Isley Brothers|1983|sa
+In Your Eyes|George Benson|1983|sa
+(Keep Feeling) Fascination|The Human League|1983|p
+Temptation|Heaven 17|1983|p
+Everything Counts|Depeche Mode|1983|p
+I Won't Let the Sun Go Down on Me|Nik Kershaw|1983|p
+New Song|Howard Jones|1983|p
+Church of the Poison Mind|Culture Club|1983|p
+Victims|Culture Club|1983|pa
+It's a Miracle|Culture Club|1983|p
+Is There Something I Should Know?|Duran Duran|1983|p
+Union of the Snake|Duran Duran|1983|p
+Change|Tears for Fears|1983|p
+Sunglasses at Night|Corey Hart|1983|p
+Overkill|Men at Work|1983|p
+Leuchtturm|Nena|1983|p
+How Am I Supposed to Live Without You|Laura Branigan|1983|pa
+Lunatic|Gazebo|1983|p
+Happy Children|P. Lion|1983|p
+Let the Music Play|Shannon|1983|d
+Juicy Fruit|Mtume|1983|s
+Running with the Night|Lionel Richie|1983|p
+Cuts Like a Knife|Bryan Adams|1983|r
+Straight from the Heart|Bryan Adams|1983|ra
+Faster Than the Speed of Night|Bonnie Tyler|1983|r
+Making Love Out of Nothing at All|Air Supply|1983|pa
+Mr. Roboto|Styx|1983|r
+Sister Christian|Night Ranger|1983|r
+Two Hearts Beat as One|U2|1983|r
+King of Pain|The Police|1983|r
+Wrapped Around Your Finger|The Police|1983|r
+Synchronicity II|The Police|1983|r
+Twisting by the Pool|Dire Straits|1983|rz
+Local Hero (Going Home)|Mark Knopfler|1983|f|Local Hero
+Waterfront|Simple Minds|1983|r
+It's Like That|Run-DMC|1983|h
+Zoveel te doen|Toontje Lager|1983|n
+Schijn een licht op mij|Drukwerk|1983|n
+Vlinders|Het Goede Doel|1983|n
+The Lovecats|The Cure|1983|i
+The Cutter|Echo & the Bunnymen|1983|i
+Temple of Love|The Sisters of Mercy|1983|i
+Blister in the Sun|Violent Femmes|1983|i
+This Must Be the Place (Naive Melody)|Talking Heads|1983|i
+All Time High|Rita Coolidge|1983|f|Octopussy
 1000 und 1 Nacht (Zoom!)|Klaus Lage|1984|xj
 2 Minutes to Midnight|Iron Maiden|1984|mw
 Aces High|Iron Maiden|1984|mw
@@ -1783,6 +2800,45 @@ Young at Heart|The Bluebells|1984|p
 Zijn het je ogen|Koos Alberts|1984|n
 Zo lang de lepel in de brijpot staat|Katastroof|1984|nbx
 Zwart wit|Frank Boeijen Groep|1984|n
+Nobody Told Me|John Lennon|1984|r
+No More Lonely Nights|Paul McCartney|1984|pa
+Kalimba de Luna|Boney M.|1984|px
+You're the Inspiration|Chicago|1984|pa
+Hard Habit to Break|Chicago|1984|pa
+Cover Me|Bruce Springsteen|1984|r
+My Hometown|Bruce Springsteen|1984|r
+I Would Die 4 U|Prince|1984|p
+Angel|Madonna|1984|p
+The Lebanon|The Human League|1984|p
+Electric Dreams (Together in)|Giorgio Moroder & Philip Oakey|1984|f|Electric Dreams
+Dancing with Tears in My Eyes|Ultravox|1984|p
+People Are People|Depeche Mode|1984|p
+Master and Servant|Depeche Mode|1984|p
+Welcome to the Pleasuredome|Frankie Goes to Hollywood|1984|p
+Why?|Bronski Beat|1984|pd
+It Ain't Necessarily So|Bronski Beat|1984|p
+Sounds Like a Melody|Alphaville|1984|p
+Such a Shame|Talk Talk|1984|p
+It's My Life|Talk Talk|1984|p
+Flugzeuge im Bauch|Herbert Grönemeyer|1984|pa
+Self Control|Raf|1984|p
+Comanchero|Moon Ray|1984|p
+Mad Desire|Den Harrow|1984|d
+Fotonovela|Ivan|1984|l
+Somebody Else's Guy|Jocelyn Brown|1984|s
+Automatic|The Pointer Sisters|1984|s
+Better Be Good to Me|Tina Turner|1984|r
+It's Only Love|Bryan Adams|1984|r
+Can't Fight This Feeling|REO Speedwagon|1984|ra
+That Was Yesterday|Foreigner|1984|r
+The Search Is Over|Survivor|1984|ra
+Bad|U2|1984|r
+High on Emotion|Chris de Burgh|1984|p
+Missing You|John Waite|1984|r
+Macho|Doe Maar|1984|n
+Over de muur|Klein Orkest|1984|nt
+Heaven Knows I'm Miserable Now|The Smiths|1984|i
+Neutron Dance|The Pointer Sisters|1984|f|Beverly Hills Cop
 (I'll Never Be) Maria Magdalena|Sandra|1985|p
 19|Paul Hardcastle|1985|do
 3e sexe|Indochine|1985|q
@@ -1910,6 +2966,34 @@ When the Going Gets Tough, the Tough Get Going|Billy Ocean|1985|ps
 Working Class Man|Jimmy Barnes|1985|rw
 Would I Lie to You?|Eurythmics|1985|p
 You Can Win If You Want|Modern Talking|1985|p
+Overjoyed|Stevie Wonder|1985|sa
+Freeway of Love|Aretha Franklin|1985|s
+Slave to Love|Bryan Ferry|1985|pa
+Don't Stop the Dance|Bryan Ferry|1985|p
+Wrap Her Up|Elton John & George Michael|1985|p
+Santa Lucia by Night|George Baker Selection|1985|p
+Cannonball|Supertramp|1985|p
+If I Was|Midge Ure|1985|p
+Hit That Perfect Beat|Bronski Beat|1985|pd
+You Are My World|The Communards|1985|p
+Get It On (Bang a Gong)|The Power Station|1985|r
+Life's What You Make It|Talk Talk|1985|p
+Vienna Calling|Falco|1985|p
+Touch by Touch|Joy|1985|p
+Future Brain|Den Harrow|1985|d
+Tonight|Tina Turner & David Bowie|1985|pa
+These Dreams|Heart|1985|ra
+What About Love|Heart|1985|r
+Never|Heart|1985|r
+Take Me Home|Phil Collins|1985|p
+Hounds of Love|Kate Bush|1985|p
+Your Latest Trick|Dire Straits|1985|r
+Josephine|Chris Rea|1985|pa
+Sanctify Yourself|Simple Minds|1985|r
+Love Is in Your Eyes|Gerard Joling|1985|pa
+Cities in Dust|Siouxsie and the Banshees|1985|i
+Rain|The Cult|1985|r
+Ik dans wel met mezelf|De Kreuners|1985|nb
 (I Just) Died in Your Arms|Cutting Crew|1986|po
 (You Gotta) Fight for Your Right (To Party!)|Beastie Boys|1986|hx
 A Different Corner|George Michael|1986|pa
@@ -2042,6 +3126,27 @@ You Keep Me Hangin' On|Kim Wilde|1986|p
 You're the Voice|John Farnham|1986|rw
 Zelda Main Theme|Koji Kondo|1986|fG
 Ève lève-toi|Julie Pietri|1986|q
+Diamonds on the Soles of Her Shoes|Paul Simon|1986|p
+Coming Around Again|Carly Simon|1986|p
+Tonight, Tonight, Tonight|Genesis|1986|r
+Throwing It All Away|Genesis|1986|pa
+In Too Deep|Genesis|1986|pa
+A Question of Time|Depeche Mode|1986|p
+Stripped|Depeche Mode|1986|p
+Through the Barricades|Spandau Ballet|1986|pa
+Skin Trade|Duran Duran|1986|p
+Living in Another World|Talk Talk|1986|p
+Easy Lady|Spagna|1986|d
+Almaz|Randy Crawford|1986|sa
+Big Fun|The Gap Band|1986|s
+Candy|Cameo|1986|s
+I'll Be Over You|Toto|1986|ra
+Cherokee|Europe|1986|r
+Red Rain|Peter Gabriel|1986|r
+Cry Wolf|a-ha|1986|p
+Manhattan Skyline|a-ha|1986|p
+Jongens hebben geluk|De Kreuners|1986|nb
+Real Wild Child (Wild One)|Iggy Pop|1986|r
 (I've Had) The Time of My Life|Bill Medley & Jennifer Warnes|1987|f|Dirty Dancing
 Alone|Heart|1987|rw
 Always on My Mind|Pet Shop Boys|1987|p
@@ -2159,6 +3264,28 @@ Wonderful Life|Black|1987|pa
 Yé ké yé ké|Mory Kanté|1987|dz
 Évidemment|France Gall|1987|q
 Één kopje koffie|VOF De Kunst|1987|n
+You Win Again|Bee Gees|1987|p
+Got My Mind Set on You|George Harrison|1987|p
+Brilliant Disguise|Bruce Springsteen|1987|r
+Tunnel of Love|Bruce Springsteen|1987|r
+U Got the Look|Prince|1987|p
+Causing a Commotion|Madonna|1987|p
+Strangelove|Depeche Mode|1987|p
+Behind the Wheel|Depeche Mode|1987|p
+Never Can Say Goodbye|The Communards|1987|pd
+Everything I Own|Boy George|1987|pl
+Everlasting Love|Sandra|1987|p
+Hot Girl|Sabrina|1987|p
+Rock Steady|The Whispers|1987|s
+Heat of the Night|Bryan Adams|1987|r
+Fragile|Sting|1987|pa
+Let's Dance|Chris Rea|1987|p
+I Need Love|LL Cool J|1987|h
+Bring the Noise|Public Enemy|1987|h
+Why Can't I Be You?|The Cure|1987|i
+Lips Like Sugar|Echo & the Bunnymen|1987|i
+This Corrosion|The Sisters of Mercy|1987|i
+Lucretia My Reflection|The Sisters of Mercy|1987|i
 ...And Justice for All|Metallica|1988|mw
 A Groovy Kind of Love|Phil Collins|1988|pa
 A Little Respect|Erasure|1988|p
@@ -2304,6 +3431,27 @@ Wind Beneath My Wings|Bette Midler|1988|paf|Beaches
 You Came|Kim Wilde|1988|p
 You Got It (The Right Stuff)|New Kids on the Block|1988|py
 Zet een kaars voor je raam|Rob de Nijs|1988|n
+Stop!|Erasure|1988|p
+Four Letter Word|Kim Wilde|1988|pa
+Pamela|Toto|1988|r
+Stop Loving You|Toto|1988|r
+Superstitious|Europe|1988|r
+All I Want Is You|U2|1988|ra
+Missing You|Chris de Burgh|1988|p
+Touchy!|a-ha|1988|p
+Express Yourself|N.W.A|1988|h
+Don't Believe the Hype|Public Enemy|1988|h
+Children's Story|Slick Rick|1988|h
+Winter in America|René Froger|1988|pa
+Don't Cry for Louie|Vaya Con Dios|1988|pb
+Johnny|Vaya Con Dios|1988|pb
+Like a Mountain|Soulsister|1988|pb
+Welcome to Paradise|Front 242|1988|db
+I Sit on Acid|Lords of Acid|1988|db
+Everyday Is Like Sunday|Morrissey|1988|i
+Teen Age Riot|Sonic Youth|1988|i
+Freak Scene|Dinosaur Jr.|1988|i
+Verliefd op Chris Lomme|De Kreuners|1989|nb
 18 and Life|Skid Row|1989|rwm
 Agent Orange|Sodom|1989|mw
 Alfred J. Kwak|Herman van Veen|1989|nvG
@@ -2440,6 +3588,29 @@ Woman in Chains|Tears for Fears|1989|p
 Wouldn't Change a Thing|Kylie Minogue|1989|p
 You Keep It All In|The Beautiful South|1989|p
 Youth Gone Wild|Skid Row|1989|mrw
+You Got It|Roy Orbison|1989|r
+Breakthru|Queen|1989|r
+The Miracle|Queen|1989|r
+The Invisible Man|Queen|1989|r
+Have I Told You Lately|Van Morrison|1989|pa
+Oh Father|Madonna|1989|p
+Advice for the Young at Heart|Tears for Fears|1989|p
+Around My Heart|Sandra|1989|p
+I Wish It Would Rain Down|Phil Collins|1989|pa
+Something Happened on the Way to Heaven|Phil Collins|1989|p
+This Woman's Work|Kate Bush|1989|pa
+The Road to Hell|Chris Rea|1989|r
+Mandela Day|Simple Minds|1989|r
+On Our Own|Bobby Brown|1989|f|Ghostbusters II
+Me So Horny|2 Live Crew|1989|h
+Heel alleen|Clouseau|1989|nb
+Marie-Louise|Bart Kaëll|1989|nbt
+Through Before We Started|Soulsister|1989|pb
+C Day|Confetti's|1989|db
+Move This|Technotronic|1989|db
+About a Girl|Nirvana|1989|r
+Licence to Kill|Gladys Knight|1989|f|Licence to Kill
+Ojalá que llueva café|Juan Luis Guerra|1989|l
 21st Century (Digital Boy)|Bad Religion|1990|Prw
 A Little Time|The Beautiful South|1990|p
 A Touch of Evil|Judas Priest|1990|mw
@@ -2589,6 +3760,16 @@ Wind of Change|Scorpions|1990|rmw
 World in My Eyes|Depeche Mode|1990|p
 Zeg me dat het niet zo is|Frank Boeijen|1990|n
 Zo jong|De Kreuners|1990|nb
+Hanky Panky|Madonna|1990|p
+Hiroshima|Sandra|1990|p
+Play That Funky Music|Vanilla Ice|1990|h
+Rigoureus|The Scene|1990|n
+She's After My Money|The Scabs|1990|rb
+Age of Love|Age of Love|1990|dbt
+More|The Sisters of Mercy|1990|i
+Velouria|Pixies|1990|i
+Kool Thing|Sonic Youth|1990|i
+Candy|Iggy Pop & Kate Pierson|1990|r
 (Everything I Do) I Do It for You|Bryan Adams|1991|pfarw|Robin Hood: Prince of Thieves
 2 Legit 2 Quit|MC Hammer|1991|h
 3 a.m. Eternal|The KLF|1991|d
@@ -2742,6 +3923,31 @@ You Could Be Mine|Guns N' Roses|1991|rwm
 You Got the Love|The Source & Candi Staton|1991|d
 Zo mooi, zo blond en zo alleen|Luc Steeno|1991|nbx
 Zo ver weg|Mama's Jasje|1991|nb
+Headlong|Queen|1991|r
+No Son of Mine|Genesis|1991|r
+Hold On My Heart|Genesis|1991|pa
+Jesus He Knows Me|Genesis|1991|r
+Rescue Me|Madonna|1991|p
+Love to Hate You|Erasure|1991|pd
+When You Tell Me That You Love Me|Diana Ross|1991|pa
+There Will Never Be Another Tonight|Bryan Adams|1991|r
+Mad About You|Sting|1991|pa
+On Every Street|Dire Straits|1991|r
+Looking for the Summer|Chris Rea|1991|p
+Let There Be Love|Simple Minds|1991|r
+Ring Ring Ring (Ha Ha Hey)|De La Soul|1991|h
+Scenario|A Tribe Called Quest|1991|h
+Going to the Run|Golden Earring|1991|ra
+Quadrophonia|Quadrophonia|1991|db
+Mentasm|Second Phase|1991|d
+Running Out of Time|Digital Orgasm|1991|db
+Startouchers|Digital Orgasm|1991|db
+Rusty Cage|Soundgarden|1991|r
+Movin' On Up|Primal Scream|1991|i
+Safe from Harm|Massive Attack|1991|i
+Little Miss Can't Be Wrong|Spin Doctors|1991|r
+Layla|De Kreuners|1991|nb
+Maak me wakker|De Kreuners|1991|nb
 A Whole New World|Brad Kane & Lea Salonga|1992|fgaW|Aladdin
 A Whole New World|Peabo Bryson & Regina Belle|1992|Wfga|Aladdin
 Achy Breaky Heart|Billy Ray Cyrus|1992|pocx
@@ -2887,6 +4093,29 @@ Wish|Nine Inch Nails|1992|mw
 Workaholic|2 Unlimited|1992|ub
 Would I Lie to You?|Charles & Eddie|1992|so
 Would?|Alice in Chains|1992|rwm
+Hope of Deliverance|Paul McCartney|1992|p
+Simple Life|Elton John|1992|p
+Human Touch|Bruce Springsteen|1992|r
+Better Days|Bruce Springsteen|1992|r
+Sexy MF|Prince|1992|p
+Digging in the Dirt|Peter Gabriel|1992|r
+Steam|Peter Gabriel|1992|r
+Humpin' Around|Bobby Brown|1992|h
+It Was a Good Day|Ice Cube|1992|h
+Check Yo Self|Ice Cube|1992|h
+Passin' Me By|The Pharcyde|1992|h
+They Reminisce Over You (T.R.O.Y.)|Pete Rock & CL Smooth|1992|h
+Ooit was ik een soldaat|Gorki|1992|nb
+Dit is mijn huis|De Mens|1992|nb
+Nightswimming|R.E.M.|1992|ia
+100%|Sonic Youth|1992|i
+Yellow Ledbetter|Pearl Jam|1992|r
+Babies|Pulp|1992|i
+Motorcycle Emptiness|Manic Street Preachers|1992|i
+Hey Jealousy|Gin Blossoms|1992|r
+Queen of the Night|Whitney Houston|1992|f|The Bodyguard
+Iron Lion Zion|Bob Marley & The Wailers|1992|l
+Be My Baby|Vanessa Paradis|1992|p
 (I Can't Help) Falling in Love with You|UB40|1993|l
 Again|Janet Jackson|1993|pa
 Ain't Nothing to It|Def Dames Dope|1993|hb
@@ -3015,6 +4244,31 @@ Whatta Man|Salt-N-Pepa & En Vogue|1993|py
 Who Am I? (What's My Name?)|Snoop Dogg|1993|h
 Whoomp! (There It Is)|Tag Team|1993|ho
 Wild World|Mr. Big|1993|r
+For Whom the Bell Tolls|Bee Gees|1993|pa
+In Your Room|Depeche Mode|1993|p
+Break It Down Again|Tears for Fears|1993|p
+Alles aus Liebe|Die Toten Hosen|1993|P
+Rock and Roll Dreams Come Through|Meat Loaf|1993|r
+Seven Days|Sting|1993|p
+Julia|Chris Rea|1993|p
+None of Your Business|Salt-N-Pepa|1993|h
+Freak Me|Silk|1993|h
+What's My Name?|Snoop Dogg|1993|h
+Protect Ya Neck|Wu-Tang Clan|1993|h
+Hits from the Bong|Cypress Hill|1993|h
+Electric Relaxation|A Tribe Called Quest|1993|h
+This Is the Moment|René Froger|1993|pa
+Vive ma liberté|Arno|1993|qb
+Elle danse seule|Axelle Red|1993|qb
+The First Rebirth|Jones & Stephenson|1993|dbt
+Café del Mar|Energy 52|1993|dt
+Rape Me|Nirvana|1993|r
+Pennyroyal Tea|Nirvana|1993|r
+Soul to Squeeze|Red Hot Chili Peppers|1993|r
+Play Dead|Björk|1993|i
+Strong Enough|Sheryl Crow|1993|pa
+Round Here|Counting Crows|1993|r
+Chattahoochee|Alan Jackson|1993|c
 5 Minutes Alone|Pantera|1994|m
 A Tout le Monde|Megadeth|1994|m
 All I Wanna Do|Sheryl Crow|1994|p
@@ -3138,6 +4392,39 @@ Welcome to Paradise|Green Day|1994|Pri
 Wonderful Days|Charly Lownoise & Mental Theo|1994|du
 You Gotta Be|Des'ree|1994|p
 Zombie|The Cranberries|1994|rti
+Summer in the City|Joe Cocker|1994|r
+Practice What You Preach|Barry White|1994|sa
+The Most Beautiful Girl in the World|Prince|1994|pa
+Secret|Madonna|1994|p
+Take a Bow|Madonna|1994|pa
+Human Nature|Madonna|1994|p
+Always|Erasure|1994|pa
+Two Can Play That Game|Bobby Brown|1994|h
+Red Light Special|TLC|1994|h
+Without You|Mariah Carey|1994|pa
+Anytime You Need a Friend|Mariah Carey|1994|p
+On Bended Knee|Boyz II Men|1994|hay
+This D.J.|Warren G|1994|h
+Waar is de zon|Willeke Alberti|1994|n
+Satelliet S.U.Z.Y.|Noordkaap|1994|nbt
+Vinde gij mijn gat (niet te dik in deze rok)?|Clement Peerens Explosition|1994|nbx
+House of House|Cherrymoon Trax|1994|dbt
+What's the Frequency, Kenneth?|R.E.M.|1994|i
+Bang and Blame|R.E.M.|1994|i
+Possum Kingdom|Toadies|1994|r
+Lightning Crashes|Live|1994|r
+I Alone|Live|1994|r
+Selling the Drama|Live|1994|r
+Cigarettes & Alcohol|Oasis|1994|i
+Rock 'n' Roll Star|Oasis|1994|i
+Whatever|Oasis|1994|i
+Rocks|Primal Scream|1994|r
+Karmacoma|Massive Attack|1994|i
+Sour Times|Portishead|1994|i
+Roads|Portishead|1994|i
+Lover, You Should've Come Over|Jeff Buckley|1994|ia
+Grace|Jeff Buckley|1994|i
+Last Goodbye|Jeff Buckley|1994|i
 7 Words|Deftones|1995|m
 A Cruel Angel's Thesis|Yoko Takahashi|1995|vG
 Ademnood|Linda, Roos & Jessica|1995|n
@@ -3252,6 +4539,40 @@ You Oughta Know|Alanis Morissette|1995|ri
 You've Got a Friend in Me|Randy Newman|1995|fgWG|Toy Story
 Zonder jou|Paul de Leeuw & Simone Kleinsma|1995|n
 Zonder jou|Simone Kleinsma & Paul de Leeuw|1995|n
+Heaven for Everyone|Queen|1995|r
+Too Much Love Will Kill You|Queen|1995|ra
+You Don't Fool Me|Queen|1995|r
+Believe|Elton John|1995|pa
+Days Like This|Van Morrison|1995|p
+Secret Garden|Bruce Springsteen|1995|ra
+Stranger in Moscow|Michael Jackson|1995|p
+Gold|Prince|1995|p
+You'll See|Madonna|1995|pa
+I'd Lie for You (And That's the Truth)|Meat Loaf|1995|ra
+I Will Remember|Toto|1995|ra
+When Love & Hate Collide|Def Leppard|1995|ra
+Hold Me, Thrill Me, Kiss Me, Kill Me|U2|1995|f|Batman Forever
+She's a River|Simple Minds|1995|r
+Hypnotised|Simple Minds|1995|r
+Always Be My Baby|Mariah Carey|1995|p
+Keep Their Heads Ringin'|Dr. Dre|1995|h
+Fu-Gee-La|Fugees|1995|h
+Why Goodbye|René Froger|1995|pa
+Conflictation|Cherrymoon Trax|1995|db
+Do What's Good for Me|2 Unlimited|1995|dub
+Zero|The Smashing Pumpkins|1995|r
+My Friends|Red Hot Chili Peppers|1995|r
+Aeroplane|Red Hot Chili Peppers|1995|r
+She's Electric|Oasis|1995|i
+Charmless Man|Blur|1995|i
+Wake Up Boo!|The Boo Radleys|1995|i
+Black Steel|Tricky|1995|i
+Army of Me|Björk|1995|i
+It's Oh So Quiet|Björk|1995|i
+Hyperballad|Björk|1995|i
+You Learn|Alanis Morissette|1995|p
+Head over Feet|Alanis Morissette|1995|pa
+Check Yes or No|George Strait|1995|c
 's Nachts na tweeën|Van Dik Hout|1996|n
 15 miljoen mensen|Fluitsma & Van Tijn|1996|n
 18 til I Die|Bryan Adams|1996|r
@@ -3364,6 +4685,31 @@ Wie|Marco Borsato|1996|n
 Words|Boyzone|1996|py
 Zij|Marco Borsato|1996|n
 Ænema|Tool|1996|m
+Everyday Is a Winding Road|Sheryl Crow|1996|r
+Hallo Spaceboy|David Bowie|1996|r
+Don't Cry for Me Argentina|Madonna|1996|f|Evita
+On Silent Wings|Tina Turner|1996|pa
+The Only Thing That Looks Good on Me Is You|Bryan Adams|1996|r
+Dance into the Light|Phil Collins|1996|p
+Pony|Ginuwine|1996|h
+Twisted|Keith Sweat|1996|h
+Don't Leave Me|Blackstreet|1996|h
+Hail Mary|2Pac|1996|h
+Ambitionz az a Ridah|2Pac|1996|h
+Tha Crossroads|Bone Thugs-n-Harmony|1996|h
+Sheryl Crow|De Mens|1996|nb
+Rester femme|Axelle Red|1996|qb
+A tâtons|Axelle Red|1996|qb
+Theme from Turnpike|dEUS|1996|ib
+E-Bow the Letter|R.E.M.|1996|i
+Devils Haircut|Beck|1996|i
+Swallowed|Bush|1996|r
+A Design for Life|Manic Street Preachers|1996|i
+6 Underground|Sneaker Pimps|1996|i
+Trigger Hippie|Morcheeba|1996|i
+Salvation|The Cranberries|1996|r
+A Long December|Counting Crows|1996|r
+Push|Matchbox Twenty|1996|r
 3AM|Matchbox Twenty|1997|r
 5,6,7,8|Steps|1997|pxy
 Als de dag van toen|Mama's Jasje|1997|nb
@@ -3466,6 +4812,34 @@ Wat zou je doen|BLØF|1997|n
 Who Do You Think You Are|Spice Girls|1997|py
 Woke Up This Morning|Alabama 3|1997|v|The Sopranos
 Zero to Hero|Tawatha Agee|1997|gfW|Hercules
+History Repeating|Propellerheads & Shirley Bassey|1997|d
+Something About the Way You Look Tonight|Elton John|1997|pa
+Blood on the Dance Floor|Michael Jackson|1997|p
+It's No Good|Depeche Mode|1997|p
+Back to You|Bryan Adams|1997|r
+Discothèque|U2|1997|r
+Staring at the Sun|U2|1997|r
+No, No, No Part 2|Destiny's Child|1997|h
+Honey|Mariah Carey|1997|h
+4 Seasons of Loneliness|Boyz II Men|1997|hay
+Too Close|Next|1997|h
+C U When U Get There|Coolio|1997|h
+Do for Love|2Pac|1997|h
+Can't Nobody Hold Me Down|Puff Daddy|1997|h
+Gone till November|Wyclef Jean|1997|h
+The Rain (Supa Dupa Fly)|Missy Elliott|1997|h
+You Make Me Wanna...|Usher|1997|h
+Crispy Bacon|Laurent Garnier|1997|d
+La Isla Bonita|Milk Inc.|1997|db
+D'You Know What I Mean?|Oasis|1997|i
+Stand by Me|Oasis|1997|i
+All Around the World|Oasis|1997|i
+All Mine|Portishead|1997|i
+Bachelorette|Björk|1997|i
+Tomorrow Never Dies|Sheryl Crow|1997|f|Tomorrow Never Dies
+Jumper|Third Eye Blind|1997|r
+How Do I Live|Trisha Yearwood|1997|f|Con Air
+It's Your Love|Tim McGraw & Faith Hill|1997|ca
 ...Baby One More Time|Britney Spears|1998|p
 9 PM (Till I Come)|ATB|1998|du
 9PM (Till I Come)|ATB|1998|du
@@ -3583,6 +4957,38 @@ When the Lights Go Out|Five|1998|py
 Whiskey in the Jar|Metallica|1998|m
 Wide Open Spaces|The Chicks|1998|c
 You're Still the One|Shania Twain|1998|pca
+Nothing Really Matters|Madonna|1998|p
+Out of the Dark|Falco|1998|p
+Cloud Number Nine|Bryan Adams|1998|p
+When You're Gone|Bryan Adams & Melanie C|1998|p
+Sweetest Thing|U2|1998|p
+True Colors|Phil Collins|1998|pa
+Come with Me|Puff Daddy & Jimmy Page|1998|f|Godzilla
+Everything Is Everything|Lauryn Hill|1998|h
+Ghetto Supastar|Pras|1998|f|Bulworth
+Are You That Somebody?|Aaliyah|1998|f|Dr. Dolittle
+Ruff Ryders' Anthem|DMX|1998|h
+Body Movin'|Beastie Boys|1998|h
+Zelfs je naam is mooi|Henk Westbroek|1998|na
+Conversation Intercom|Soulwax|1998|ib
+Universal Nation|Push|1998|dbt
+Daysleeper|R.E.M.|1998|i
+Do the Evolution|Pearl Jam|1998|r
+Ava Adore|The Smashing Pumpkins|1998|i
+This Is Hardcore|Pulp|1998|i
+If You Tolerate This Your Children Will Be Next|Manic Street Preachers|1998|i
+Angel|Massive Attack|1998|i
+The Sea|Morcheeba|1998|i
+I Think I'm Paranoid|Garbage|1998|i
+Push It|Garbage|1998|i
+Thank U|Alanis Morissette|1998|p
+Uninvited|Alanis Morissette|1998|f|City of Angels
+My Favorite Mistake|Sheryl Crow|1998|r
+Closing Time|Semisonic|1998|r
+Secret Smile|Semisonic|1998|p
+This Kiss|Faith Hill|1998|cp
+La Copa de la Vida|Ricky Martin|1998|lx
+On ne change pas|Céline Dion|1998|q
 (sic)|Slipknot|1999|m
 (You Drive Me) Crazy|Britney Spears|1999|p
 All Star|Smash Mouth|1999|rfg|Shrek
@@ -3713,6 +5119,34 @@ Wild Wild West|Will Smith|1999|hf|Wild Wild West
 You'll Be in My Heart|Phil Collins|1999|gfWa|Tarzan
 Zehn nackte Friseusen|Mickie Krause|1999|jx
 Zombie Nation|Kernkraft 400|1999|d
+Beautiful Stranger|Madonna|1999|f|Austin Powers
+Whatever You Need|Tina Turner|1999|p
+When the Heartache Is Over|Tina Turner|1999|pd
+Desert Rose|Sting & Cheb Mami|1999|p
+Brand New Day|Sting|1999|p
+Unpretty|TLC|1999|h
+Jumpin' Jumpin'|Destiny's Child|1999|h
+Heartbreaker|Mariah Carey|1999|h
+Party Up (Up in Here)|DMX|1999|h
+You Can Do It|Ice Cube|1999|h
+Yeke Yeke|K3|1999|nbg
+Ce matin|Axelle Red|1999|qb
+Airwave|Rank 1|1999|d
+Dream Universe|Airwave|1999|db
+Sexx Laws|Beck|1999|i
+Run to the Water|Live|1999|r
+The Dolphin's Cry|Live|1999|r
+Around the World|Red Hot Chili Peppers|1999|r
+Moving|Supergrass|1999|i
+Just My Imagination|The Cranberries|1999|p
+Animal Instinct|The Cranberries|1999|p
+Promises|The Cranberries|1999|r
+Hanginaround|Counting Crows|1999|r
+Writing to Reach You|Travis|1999|i
+Muscle Museum|Muse|1999|i
+Sunburn|Muse|1999|i
+Breathe|Faith Hill|1999|ca
+Turn Your Lights Down Low|Bob Marley & Lauryn Hill|1999|l
 Adam's Song|blink-182|2000|rP
 Again|Lenny Kravitz|2000|r
 Aimer|Roméo & Juliette|2000|q
@@ -3849,6 +5283,35 @@ With Arms Wide Open|Creed|2000|r
 Wrong|Novastar|2000|ib
 Yellow|Coldplay|2000|rpi
 Zomer in Nederland|De Sjonnies|2000|njx
+American Pie|Madonna|2000|p
+Don't Tell Me|Madonna|2000|p
+What It Feels Like for a Girl|Madonna|2000|p
+Stuck in a Moment You Can't Get Out Of|U2|2000|r
+Walk On|U2|2000|r
+What It Is|Mark Knopfler|2000|r
+Summer Moved On|a-ha|2000|p
+Gravel Pit|Wu-Tang Clan|2000|h
+911|Wyclef Jean & Mary J. Blige|2000|h
+So Fresh, So Clean|OutKast|2000|h
+Country Grammar|Nelly|2000|h
+The Way I Am|Eminem|2000|h
+(Rock) Superstar|Cypress Hill|2000|h
+Butterfly|Crazy Town|2000|ro
+Hello World|Belle Perez|2000|pb
+Almost Happy|K's Choice|2000|ib
+The Best Is Yet to Come|Novastar|2000|ib
+The Man with the Red Face|Laurent Garnier|2000|d
+Land of the Living|Milk Inc.|2000|db
+Strange World|Push|2000|db
+Till We Meet Again|Push|2000|db
+Everything in Its Right Place|Radiohead|2000|i
+Idioteque|Radiohead|2000|i
+Go Let It Out|Oasis|2000|i
+Rome Wasn't Built in a Day|Morcheeba|2000|p
+Shiver|Coldplay|2000|i
+Don't Panic|Coldplay|2000|i
+Main Offender|The Hives|2000|r
+If I Ever Feel Better|Phoenix|2000|i
 19-2000|Gorillaz|2001|pi
 Aan de grens van de Duitse heuvelen|Frans Bauer|2001|n
 Afscheid van een vriend|Clouseau|2001|nb
@@ -4000,6 +5463,40 @@ Your Disease|Saliva|2001|m
 Youth of the Nation|P.O.D.|2001|r
 Zij maakt het verschil|De Poema's|2001|n
 Zo ver weg|Guus Meeuwis|2001|n
+Original Sin|Elton John|2001|pa
+I Want Love|Elton John|2001|p
+You Rock My World|Michael Jackson|2001|p
+Dream On|Depeche Mode|2001|p
+Emotion|Destiny's Child|2001|pa
+Izzo (H.O.V.A.)|Jay-Z|2001|h
+No More Drama|Mary J. Blige|2001|h
+A Woman's Worth|Alicia Keys|2001|s
+More Than a Woman|Aaliyah|2001|h
+Rock the Boat|Aaliyah|2001|h
+U Remind Me|Usher|2001|h
+What's Luv?|Fat Joe & Ashanti|2001|h
+Always on Time|Ja Rule & Ashanti|2001|h
+My Way|Herman Brood|2001|r
+Rescue|Ozark Henry|2001|ib
+Never Again|Milk Inc.|2001|db
+Forever in Love|Sylver|2001|db
+Skin|Sylver|2001|db
+Resurrection|PPK|2001|d
+The Legacy|Push|2001|db
+Crystal|New Order|2001|i
+Imitation of Life|R.E.M.|2001|i
+Overcome|Live|2001|r
+Pyramid Song|Radiohead|2001|i
+One Last Breath|Creed|2001|r
+Adrienne|The Calling|2001|r
+Side|Travis|2001|i
+Handbags and Gladrags|Stereophonics|2001|i
+New Born|Muse|2001|i
+Feeling Good|Muse|2001|i
+Bliss|Muse|2001|i
+Hotel Yorba|The White Stripes|2001|r
+Hard to Explain|The Strokes|2001|i
+There You'll Be|Faith Hill|2001|f|Pearl Harbor
 A Dios le pido|Juanes|2002|l
 Aerials|System of a Down|2002|m
 All My Life|Foo Fighters|2002|ri
@@ -4118,6 +5615,41 @@ What I Go to School For|Busted|2002|pyP
 Without Me|Eminem|2002|h
 Work It|Missy Elliott|2002|h
 Year 3000|Busted|2002|pyP
+The Rising|Bruce Springsteen|2002|r
+Here I Am|Bryan Adams|2002|f|Spirit
+Anyplace, Anywhere, Anytime|Nena & Kim Wilde|2002|p
+Electrical Storm|U2|2002|r
+Beautiful|Snoop Dogg|2002|h
+'03 Bonnie & Clyde|Jay-Z & Beyoncé|2002|h
+Made You Look|Nas|2002|h
+I Can|Nas|2002|h
+Superman|Eminem|2002|h
+X Gon' Give It to Ya|DMX|2002|h
+Foolish|Ashanti|2002|h
+Luv U Better|LL Cool J|2002|h
+Miss You More Tomorrow|Belle Perez|2002|pb
+Manhattan-Kaboul|Renaud & Axelle Red|2002|qb
+Sometimes|Hooverphonic|2002|ib
+Sweet Intuition|Ozark Henry|2002|ib
+In Your Eyes|Sylver|2002|db
+Alone|Lasgo|2002|db
+Reason|Ian Van Dahl|2002|db
+Try|Ian Van Dahl|2002|db
+You Know You're Right|Nirvana|2002|r
+The Zephyr Song|Red Hot Chili Peppers|2002|r
+Little by Little|Oasis|2002|i
+The Hindu Times|Oasis|2002|i
+Hands Clean|Alanis Morissette|2002|p
+Big Yellow Taxi|Counting Crows|2002|p
+When I'm Gone|3 Doors Down|2002|r
+God Put a Smile upon Your Face|Coldplay|2002|i
+Grace|Supergrass|2002|i
+Lost Cause|Beck|2002|i
+Get Free|The Vines|2002|r
+Obstacle 1|Interpol|2002|i
+PDA|Interpol|2002|i
+Personal Jesus|Johnny Cash|2002|c
+Marie|Johnny Hallyday|2002|q
 21 Questions|50 Cent|2003|h
 Ab in den Süden|Buddy|2003|x
 Addicted|Simple Plan|2003|Pr
@@ -4224,6 +5756,39 @@ White Flag|Dido|2003|p
 Wicked Soul|Admiral Freebee|2003|ib
 Wildest Dreams|Iron Maiden|2003|m
 Windowpane|Opeth|2003|m
+Me, Myself and I|Beyoncé|2003|h
+Dirt off Your Shoulder|Jay-Z|2003|h
+If I Ain't Got You|Alicia Keys|2003|sa
+You Don't Know My Name|Alicia Keys|2003|sa
+The Way You Move|OutKast|2003|h
+Through the Wire|Kanye West|2003|h
+Milkshake|Kelis|2003|h
+Trick Me|Kelis|2003|h
+Breathe|Blu Cantrell & Sean Paul|2003|h
+Ken je mij|Trijntje Oosterhuis|2003|na
+Ik wou dat ik jou was|Veldhuis & Kemper|2003|n
+Einstein Brain|Admiral Freebee|2003|ib
+Longee|Arsenal|2003|ib
+The Sun Always Shines on TV|Milk Inc.|2003|db
+Livin' My Life|Sylver|2003|db
+Why Worry|Sylver|2003|db
+Surrender|Lasgo|2003|db
+I Can't Let You Go|Ian Van Dahl|2003|db
+Bad Day|R.E.M.|2003|i
+Heaven|Live|2003|r
+Fortune Faded|Red Hot Chili Peppers|2003|r
+There There|Radiohead|2003|i
+The Reason|Hoobastank|2003|ra
+Stockholm Syndrome|Muse|2003|i
+Sing for Absolution|Muse|2003|i
+The Hardest Button to Button|The White Stripes|2003|r
+12:51|The Strokes|2003|i
+Cold Hard Bitch|Jet|2003|r
+Look What You've Done|Jet|2003|ra
+Don't Look Back into the Sun|The Libertines|2003|i
+Molly's Chambers|Kings of Leon|2003|r
+It's Five O'Clock Somewhere|Alan Jackson & Jimmy Buffett|2003|c
+J'en ai marre!|Alizée|2003|q
 1, 2 Step|Ciara|2004|h
 1001 Arabian Nights|Ch!pz|2004|pyg
 1985|Bowling for Soup|2004|Pr
@@ -4344,6 +5909,42 @@ Y'all Want a Single|Korn|2004|m
 Yeah!|Usher|2004|hx
 Zelfs je naam is mooi|Bart Peeters|2004|nb
 Zinloos|Lange Frans & Baas B|2004|nhu
+Open Road|Bryan Adams|2004|r
+Sometimes You Can't Make It on Your Own|U2|2004|ra
+City of Blinding Lights|U2|2004|r
+Lose My Breath|Destiny's Child|2004|h
+Soldier|Destiny's Child|2004|h
+Signs|Snoop Dogg & Justin Timberlake|2004|h
+Over and Over|Nelly & Tim McGraw|2004|h
+My Boo|Usher & Alicia Keys|2004|ha
+Confessions Part II|Usher|2004|h
+How We Do|The Game & 50 Cent|2004|h
+Like Toy Soldiers|Eminem|2004|h
+Locked Up|Akon|2004|h
+All Falls Down|Kanye West|2004|h
+Lean Back|Terror Squad|2004|h
+Wonderful|Ja Rule|2004|h
+Ch-Check It Out|Beastie Boys|2004|h
+Liefdeskapitein|K3|2004|nbg
+Any Minute Now|Soulwax|2004|ib
+Miserable Girl|Soulwax|2004|ib
+My Heroics, Part One|Absynthe Minded|2004|ib
+One of It|Milow|2004|pb
+Whisper|Milk Inc.|2004|db
+Only If I|Kate Ryan|2004|db
+Out of Touch|Uniting Nations|2004|d
+Bedshaped|Keane|2004|i
+Walk Idiot Walk|The Hives|2004|r
+Smile Like You Mean It|The Killers|2004|i
+The Dark of the Matinée|Franz Ferdinand|2004|i
+This Fire|Franz Ferdinand|2004|i
+Oh My God|Kaiser Chiefs|2004|i
+Can't Stand Me Now|The Libertines|2004|i
+Evil|Interpol|2004|i
+Slow Hands|Interpol|2004|i
+The Bucket|Kings of Leon|2004|r
+Neighborhood #1 (Tunnels)|Arcade Fire|2004|i
+Live Like You Were Dying|Tim McGraw|2004|c
 Adagio for Strings|Tiësto|2005|d
 All About You|McFly|2005|pyP
 All These Things I Hate (Revolve Around Me)|Bullet for My Valentine|2005|m
@@ -4478,6 +6079,40 @@ Wings of a Butterfly|HIM|2005|m
 You Raise Me Up|Westlife|2005|py
 You Spin Me Round (Like a Record)|Danzel|2005|ub
 You're Beautiful|James Blunt|2005|pa
+Electricity|Elton John|2005|p
+Sorry|Madonna|2005|pd
+Jump|Madonna|2005|pd
+Precious|Depeche Mode|2005|p
+Check on It|Beyoncé|2005|h
+It's Like That|Mariah Carey|2005|h
+Shake It Off|Mariah Carey|2005|h
+Just a Lil Bit|50 Cent|2005|h
+Hate It or Love It|The Game & 50 Cent|2005|h
+When I'm Gone|Eminem|2005|h
+Touch the Sky|Kanye West|2005|h
+Heard 'Em Say|Kanye West & Adam Levine|2005|h
+Switch|Will Smith|2005|h
+Dat komt door jou|Guus Meeuwis|2005|n
+Laat me / Vivre|Alderliefste, Ramses Shaffy & Liesbeth List|2005|nq
+Bad Timing|dEUS|2005|ib
+7 Days, 7 Weeks|dEUS|2005|ib
+The Coming|Arsenal|2005|ib
+Mr. Doorman|Arsenal|2005|ib
+E-Pro|Beck|2005|i
+Lyla|Oasis|2005|i
+The Importance of Being Idle|Oasis|2005|i
+Savin' Me|Nickelback|2005|r
+You and Me|Lifehouse|2005|ra
+Talk|Coldplay|2005|i
+Blue Orchid|The White Stripes|2005|r
+Juicebox|The Strokes|2005|i
+This Modern Love|Bloc Party|2005|i
+Blood|Editors|2005|i
+Bullets|Editors|2005|i
+Daft Punk Is Playing at My House|LCD Soundsystem|2005|di
+Mr. November|The National|2005|i
+Rompe|Daddy Yankee|2005|l
+Laat de zon in je hart|Willy Sommers|2006|nbx
 '54, '74, '90, 2006|Sportfreunde Stiller|2006|jx
 A Beautiful Mine|RJD2|2006|v|Mad Men
 Ain't No Other Man|Christina Aguilera|2006|p
@@ -4611,6 +6246,29 @@ Ya ya yippee|K3|2006|nbgy
 You Know My Name|Chris Cornell|2006|f|James Bond: Casino Royale
 Young Folks|Peter Bjorn and John|2006|i
 Zwemmen in Bacardi lemon|Mooi Wark|2006|njx
+Déjà Vu|Beyoncé & Jay-Z|2006|h
+I Wanna Love You|Akon|2006|h
+Don't Matter|Akon|2006|h
+Cupid's Chokehold|Gym Class Heroes|2006|h
+Aanzoek zonder ringen|BLØF & Kodo|2006|na
+Une belle histoire|Alderliefste|2006|q
+Que viva la vida|Belle Perez|2006|lb
+These Days|Ozark Henry|2006|ib
+Tainted Love|Milk Inc.|2006|db
+Put Your Hands Up in the Air!|Danzel|2006|db
+Tell Me Baby|Red Hot Chili Peppers|2006|r
+Country Girl|Primal Scream|2006|r
+Is It Any Wonder?|Keane|2006|i
+Crystal Ball|Keane|2006|i
+You're All I Have|Snow Patrol|2006|i
+Map of the Problematique|Muse|2006|i
+Steady, as She Goes|The Raconteurs|2006|r
+You Only Live Once|The Strokes|2006|i
+Read My Mind|The Killers|2006|i
+Bones|The Killers|2006|i
+Gold Lion|Yeah Yeah Yeahs|2006|i
+When the Sun Goes Down|Arctic Monkeys|2006|i
+The Funeral|Band of Horses|2006|i
 1973|James Blunt|2007|p
 505|Arctic Monkeys|2007|ri
 About You Now|Sugababes|2007|py
@@ -4737,6 +6395,34 @@ What Time Is It|High School Musical Cast|2007|Wfg|High School Musical
 Wiegelied|3JS|2007|n
 You Are the Music in Me|Zac Efron & Vanessa Hudgens|2007|Wfg|High School Musical
 You Know I'm No Good|Amy Winehouse|2007|hs
+Radio Nowhere|Bruce Springsteen|2007|r
+Sensual Seduction|Snoop Dogg|2007|h
+Can't Tell Me Nothing|Kanye West|2007|h
+Good Life|Kanye West|2007|h
+Homecoming|Kanye West & Chris Martin|2007|h
+Crank That (Soulja Boy)|Soulja Boy|2007|ho
+Harder Than You Think|Public Enemy|2007|h
+Blijf bij mij|André Hazes & Gerard Joling|2007|na
+Kusjessoldaten|K3|2007|nbg
+Gravity|The Black Box Revelation|2007|rb
+Set Your Head on Fire|The Black Box Revelation|2007|rb
+Out of My Mind|Lasgo|2007|db
+Voyage voyage|Kate Ryan|2007|db
+Jigsaw Falling into Place|Radiohead|2007|i
+Nude|Radiohead|2007|i
+Signal Fire|Snow Patrol|2007|f|Spider-Man 3
+Flux|Bloc Party|2007|i
+An End Has a Start|Editors|2007|i
+Brianstorm|Arctic Monkeys|2007|i
+On Call|Kings of Leon|2007|r
+No Cars Go|Arcade Fire|2007|i
+Keep the Car Running|Arcade Fire|2007|i
+All My Friends|LCD Soundsystem|2007|di
+Dashboard|Modest Mouse|2007|i
+No One's Gonna Love You|Band of Horses|2007|ia
+Fake Empire|The National|2007|i
+Beggin'|Madcon|2007|px
+Me enamora|Juanes|2007|l
 4 Minutes|Madonna & Justin Timberlake|2008|p
 40:1|Sabaton|2008|m
 A Milli|Lil Wayne|2008|h
@@ -4855,6 +6541,31 @@ Wit licht|Marco Borsato|2008|n
 Womanizer|Britney Spears|2008|p
 You Don't Know|Milow|2008|pb
 You're Gonna Go Far, Kid|The Offspring|2008|rP
+Give It 2 Me|Madonna|2008|pd
+Sweet Dreams|Beyoncé|2008|p
+Touch My Body|Mariah Carey|2008|h
+Love in This Club|Usher|2008|h
+Love Lockdown|Kanye West|2008|h
+Kiss Me Thru the Phone|Soulja Boy|2008|h
+Eén wereld|Jeroen van der Boom|2008|n
+Mars Needs Woman|Novastar|2008|ib
+Because|Novastar|2008|ib
+First Taste|Triggerfinger|2008|rb
+I Think I Like You|The Black Box Revelation|2008|rb
+Forever|Milk Inc.|2008|db
+Supernatural Superserious|R.E.M.|2008|i
+Violet Hill|Coldplay|2008|i
+Strawberry Swing|Coldplay|2008|i
+Spaceman|The Killers|2008|i
+Never Miss a Beat|Kaiser Chiefs|2008|i
+Revelry|Kings of Leon|2008|r
+White Winter Hymnal|Fleet Foxes|2008|i
+Mykonos|Fleet Foxes|2008|i
+A-Punk|Vampire Weekend|2008|i
+Oxford Comma|Vampire Weekend|2008|i
+Sleepyhead|Passion Pit|2008|i
+Another Way to Die|Jack White & Alicia Keys|2008|f|Quantum of Solace
+In Color|Jamey Johnson|2008|c
 1901|Phoenix|2009|i
 21 Guns|Green Day|2009|riP
 A Night Like This|Caro Emerald|2009|p
@@ -4968,6 +6679,31 @@ Whatcha Say|Jason Derulo|2009|p
 When Love Takes Over|David Guetta|2009|d
 You Belong with Me|Taylor Swift|2009|pc
 You've Got the Love|Florence + the Machine|2009|pi
+Wrong|Depeche Mode|2009|p
+Get On Your Boots|U2|2009|r
+Foot of the Mountain|a-ha|2009|p
+Obsessed|Mariah Carey|2009|h
+Young Forever|Jay-Z|2009|h
+Try Sleeping with a Broken Heart|Alicia Keys|2009|p
+Best I Ever Had|Drake|2009|h
+Work|Ciara|2009|d
+Moodswing Baby|Absynthe Minded|2009|ib
+Blackout|Milk Inc.|2009|db
+Babacar|Kate Ryan|2009|db
+Just Breathe|Pearl Jam|2009|ra
+Just Say Yes|Snow Patrol|2009|i
+Undisclosed Desires|Muse|2009|i
+Resistance|Muse|2009|i
+Ulysses|Franz Ferdinand|2009|i
+No You Girls|Franz Ferdinand|2009|i
+Zero|Yeah Yeah Yeahs|2009|i
+Crying Lightning|Arctic Monkeys|2009|i
+Cornerstone|Arctic Monkeys|2009|i
+Two Weeks|Grizzly Bear|2009|i
+My Girls|Animal Collective|2009|i
+Crystalised|The xx|2009|i
+Islands|The xx|2009|i
+The House That Built Me|Miranda Lambert|2009|c
 A Warrior's Call|Volbeat|2010|m
 Airplanes|B.o.B|2010|h
 Alejandro|Lady Gaga|2010|p
@@ -5080,6 +6816,32 @@ Wonderful Life|Hurts|2010|p
 Words|Goose|2010|ib
 Your Betrayal|Bullet for My Valentine|2010|m
 Zuipen|PartyfrieX|2010|njx
+Runaway|Kanye West|2010|h
+6 Foot 7 Foot|Lil Wayne|2010|h
+Find Your Love|Drake|2010|h
+Magic|B.o.B & Rivers Cuomo|2010|h
+Moment 4 Life|Nicki Minaj & Drake|2010|h
+Acapella|Kelis|2010|d
+Hallo K3|K3|2010|nbg
+Always on the Run|Admiral Freebee|2010|ib
+All This Dancin' Around|Triggerfinger|2010|rb
+Love Lost in Love|Triggerfinger|2010|rb
+Let It Ride|Triggerfinger|2010|rb
+High on a Wire|The Black Box Revelation|2010|rb
+Te quiero|Stromae|2010|qb
+Fifteen Floors|Balthazar|2010|ib
+Blood Like Wine|Balthazar|2010|ib
+Come and Get It|Netsky|2010|db
+Iron Heart|Netsky|2010|db
+Halfway Gone|Lifehouse|2010|r
+Radioactive|Kings of Leon|2010|r
+Pyro|Kings of Leon|2010|r
+Dance Yrself Clean|LCD Soundsystem|2010|di
+Bloodbuzz Ohio|The National|2010|i
+Spanish Sahara|Foals|2010|i
+Cough Syrup|Young the Giant|2010|i
+My Body|Young the Giant|2010|i
+Limit to Your Love|James Blake|2010|i
 Ai se eu te pego|Michel Teló|2011|lxzo
 All of the Lights|Kanye West|2011|h
 Atlas Hands|Benjamin Francis Leftwich|2011|i
@@ -5198,6 +6960,28 @@ Wild Ones|Flo Rida|2011|d
 Without You|David Guetta|2011|da
 Young, Wild & Free|Snoop Dogg|2011|h
 Zo stil|BLØF|2011|n
+Best Thing I Never Had|Beyoncé|2011|p
+How to Love|Lil Wayne|2011|h
+Take Care|Drake & Rihanna|2011|h
+Headlines|Drake|2011|h
+Stereo Hearts|Gym Class Heroes & Adam Levine|2011|h
+Ass Back Home|Gym Class Heroes|2011|h
+Armen open|Guus Meeuwis|2011|n
+Constant Now|dEUS|2011|ib
+Melvin|Arsenal|2011|ib
+One Day at a Time|Arsenal|2011|ib
+You and Me (In My Pocket)|Milow|2011|pb
+Little in the Middle|Milow|2011|pb
+Crazy Vibes|Selah Sue|2011|sb
+Please|Selah Sue & CeeLo Green|2011|sb
+The Adventures of Rain Dance Maggie|Red Hot Chili Peppers|2011|r
+Lotus Flower|Radiohead|2011|i
+When We Stand Together|Nickelback|2011|r
+Called Out in the Dark|Snow Patrol|2011|i
+Under Cover of Darkness|The Strokes|2011|i
+Dirty Paws|Of Monsters and Men|2011|i
+Wait|M83|2011|i
+La Terre est ronde|Orelsan|2011|qh
 Adorn|Miguel|2012|h
 Altes Fieber|Die Toten Hosen|2012|xj
 Anastasia|Slash|2012|m
@@ -5330,6 +7114,26 @@ Wide Awake|Katy Perry|2012|p
 Wings|Little Mix|2012|py
 Would You?|Iris|2012|pbe
 You and Me|Joan Franka|2012|pe
+Scream|Usher|2012|d
+Climax|Usher|2012|h
+White Walls|Macklemore & Ryan Lewis|2012|h
+Vandaag|Bakermat|2012|d
+Quatre mains|dEUS|2012|ib
+Do Not Claim Them Anymore|Balthazar|2012|ib
+The Oldest of Sisters|Balthazar|2012|ib
+Love Has Gone|Netsky|2012|db
+Silenced by the Night|Keane|2012|i
+Survival|Muse|2012|i
+Runaways|The Killers|2012|i
+Feels Like We Only Go Backwards|Tame Impala|2012|i
+Elephant|Tame Impala|2012|i
+Tessellate|alt-J|2012|i
+Angels|The xx|2012|i
+Stubborn Love|The Lumineers|2012|i
+Hopeless Wanderer|Mumford & Sons|2012|i
+Lover of the Light|Mumford & Sons|2012|i
+Take a Walk|Passion Pit|2012|i
+Blue Jeans|Lana Del Rey|2012|i
 22|Taylor Swift|2013|p
 Ain't It Fun|Paramore|2013|rP
 Alcohol Is Free|Koza Mostra & Agathonas Iordanidis|2013|pe
@@ -5476,6 +7280,24 @@ Year Zero|Ghost|2013|m
 You & Me (Flume Remix)|Disclosure|2013|d
 Young and Beautiful|Lana Del Rey|2013|pfi|The Great Gatsby
 Youth|Daughter|2013|i
+Ordinary Love|U2|2013|r
+XO|Beyoncé|2013|p
+Holy Grail|Jay-Z & Justin Timberlake|2013|h
+Berzerk|Eminem|2013|h
+Black Skinhead|Kanye West|2013|h
+Amalfi|Hooverphonic|2013|ib
+I'm Your Sacrifice|Ozark Henry|2013|ib
+Carmen|Stromae|2013|qb
+Quand c'est?|Stromae|2013|qb
+A Ton of Love|Editors|2013|i
+I Wanna Be Yours|Arctic Monkeys|2013|ia
+Wait for Me|Kings of Leon|2013|r
+Supersoaker|Kings of Leon|2013|r
+Reflektor|Arcade Fire|2013|i
+I Need My Girl|The National|2013|ia
+Retrograde|James Blake|2013|i
+Propuesta indecente|Romeo Santos|2013|l
+J'me tire|Maître Gims|2013|q
 #Selfie|The Chainsmokers|2014|d
 A Sky Full of Stars|Coldplay|2014|pdi
 All About That Bass|Meghan Trainor|2014|p
@@ -5587,6 +7409,25 @@ Words as Weapons|Seether|2014|m
 Zandloper|Typhoon|2014|nh
 Zo volwassen|Ronnie Flex|2014|nh
 Zwart licht|Typhoon|2014|nh
+Love Never Felt So Good|Michael Jackson & Justin Timberlake|2014|p
+No Role Modelz|J. Cole|2014|h
+No Type|Rae Sremmurd|2014|h
+G.D.F.R.|Flo Rida|2014|h
+Closer to You|Novastar|2014|ib
+Nothing Else to Do|Admiral Freebee|2014|ib
+By Absence of the Sun|Triggerfinger|2014|rb
+Against the Tide|Milow|2014|pb
+Alone|Selah Sue|2014|sb
+You're Mine|Oscar and the Wolf|2014|ib
+Magic|Coldplay|2014|p
+Every Other Freckle|alt-J|2014|i
+From Eden|Hozier|2014|i
+Someone New|Hozier|2014|i
+Hold Back the River|James Bay|2014|i
+Let It Go|James Bay|2014|ia
+West Coast|Lana Del Rey|2014|i
+Astronomia|Vicetone & Tony Igy|2014|dT
+Travesuras|Nicky Jam|2014|l
 10.000 luchtballonnen|K3|2015|nbgy
 Adventure of a Lifetime|Coldplay|2015|pi
 Ain't Nobody (Loves Me Better)|Felix Jaehn|2015|d
@@ -5719,6 +7560,26 @@ Worth It|Fifth Harmony|2015|py
 Writing's on the Wall|Sam Smith|2015|pf|James Bond: Spectre
 Zoveel te doen|Tourist LeMC|2015|nbh
 Élan|Nightwish|2015|m
+Lazarus|David Bowie|2015|r
+King Kunta|Kendrick Lamar|2015|h
+Antidote|Travis Scott|2015|h
+White Iverson|Post Malone|2015|h
+679|Fetty Wap|2015|h
+My House|Flo Rida|2015|hx
+Manon|De Jeugd van Tegenwoordig|2015|nh
+Badaboum|Hooverphonic|2015|ib
+Reason|Selah Sue|2015|sb
+The Game|Oscar and the Wolf|2015|ib
+Then What|Balthazar|2015|ib
+Higher Place|Dimitri Vegas & Like Mike & Ne-Yo|2015|db
+Everglow|Coldplay|2015|pa
+Ship to Wreck|Florence + the Machine|2015|i
+What Went Down|Foals|2015|i
+Daddy Issues|The Neighbourhood|2015|i
+Believe|Mumford & Sons|2015|i
+High by the Beach|Lana Del Rey|2015|i
+El Perdón|Nicky Jam & Enrique Iglesias|2015|l
+Tilted|Christine and the Queens|2015|p
 1944|Jamala|2016|pe
 24K Magic|Bruno Mars|2016|ps
 Ain't My Fault|Zara Larsson|2016|p
@@ -5844,6 +7705,27 @@ You Don't Know Me|Jax Jones|2016|d
 You're Welcome|Dwayne Johnson|2016|fgW|Vaiana~Moana
 Zij weet het|Tino Martin|2016|nj
 Zo bijzonder|Kinderen voor Kinderen|2016|ng
+Hold Up|Beyoncé|2016|h
+Famous|Kanye West|2016|h
+Controlla|Drake|2016|h
+I Fall Apart|Post Malone|2016|h
+Caroline|Aminé|2016|h
+Broccoli|DRAM|2016|h
+Ushuaia|K3|2016|nbg
+Lux|Bazart|2016|nb
+Nacht|Bazart|2016|nb
+Voodoo|Bazart|2016|nb
+Howling at the Moon|Milow|2016|pb
+Beautiful Life|Lost Frequencies|2016|db
+Work It Out|Netsky|2016|db
+Dark Necessities|Red Hot Chili Peppers|2016|r
+Burn the Witch|Radiohead|2016|i
+Waste a Moment|Kings of Leon|2016|r
+On Hold|The xx|2016|i
+Humble and Kind|Tim McGraw|2016|c
+Hurricane|Luke Combs|2016|c
+Duele el corazón|Enrique Iglesias|2016|l
+Reggaetón lento (Bailemos)|CNCO|2016|l
 A Million Dreams|Ziv Zaifman, Hugh Jackman & Michelle Williams|2017|f|The Greatest Showman
 Alleen|Lil Kleine|2017|nh
 Amar pelos dois|Salvador Sobral|2017|pe
@@ -5953,6 +7835,27 @@ Wolves|Selena Gomez & Marshmello|2017|p
 XO Tour Llif3|Lil Uzi Vert|2017|h
 Zoutelande|BLØF|2017|nb
 Échame la culpa|Luis Fonsi & Demi Lovato|2017|l
+River|Eminem & Ed Sheeran|2017|h
+Passionfruit|Drake|2017|h
+DNA|Kendrick Lamar|2017|h
+Loyalty|Kendrick Lamar & Rihanna|2017|h
+Love|Kendrick Lamar|2017|h
+Stir Fry|Migos|2017|h
+Jocelyn Flores|XXXTentacion|2017|h
+Gucci Gang|Lil Pump|2017|h
+Good Old Days|Macklemore & Kesha|2017|h
+Pina Colada|K3|2017|nbg
+Fever|Oscar and the Wolf|2017|ib
+Breathing|Oscar and the Wolf|2017|ib
+Cigar|Tamino|2017|ib
+Crazy|Lost Frequencies & Zonderling|2017|db
+Complicated|Dimitri Vegas & Like Mike|2017|db
+The Man|The Killers|2017|i
+Everything Now|Arcade Fire|2017|i
+Love|Lana Del Rey|2017|ia
+Pretty Girl|Clairo|2017|i
+Never Enough|Loren Allred|2017|f|The Greatest Showman
+Macarena|Damso|2017|qbh
 2002|Anne-Marie|2018|p
 A Matter of Time|Sennek|2018|ebp
 All Out Life|Slipknot|2018|m
@@ -6064,6 +7967,32 @@ When the Curtain Falls|Greta Van Fleet|2018|r
 Whiskey Glasses|Morgan Wallen|2018|c
 Without Me|Halsey|2018|p
 Zombie|Bad Wolves|2018|m
+Nice for What|Drake|2018|h
+Nonstop|Drake|2018|h
+All the Stars|Kendrick Lamar & SZA|2018|f|Black Panther
+Pray for Me|The Weeknd & Kendrick Lamar|2018|f|Black Panther
+Psycho|Post Malone|2018|h
+Wow|Post Malone|2018|h
+All Girls Are the Same|Juice WRLD|2018|h
+Sad!|XXXTentacion|2018|h
+Moonlight|XXXTentacion|2018|h
+Level Up|Ciara|2018|h
+Luka Luna|K3|2018|nbg
+Onderweg|Bazart|2018|nb
+Romantic|Hooverphonic|2018|ib
+Entertainment|Balthazar|2018|ib
+Indigo Night|Tamino|2018|ib
+On Fire|Loïc Nottet|2018|pb
+Melody|Lost Frequencies & James Blunt|2018|db
+Pressure|Muse|2018|i
+Four Out of Five|Arctic Monkeys|2018|i
+Hunger|Florence + the Machine|2018|i
+Love It If We Made It|The 1975|2018|i
+Nobody|Mitski|2018|i
+Washing Machine Heart|Mitski|2018|i
+X (Equis)|Nicky Jam & J Balvin|2018|l
+Baila conmigo|Dayvi & Víctor Cárdenas|2018|l
+Mía|Bad Bunny & Drake|2018|l
 (I'm Gonna) Love Me Again|Elton John & Taron Egerton|2019|f|Rocketman
 10,000 Hours|Dan + Shay & Justin Bieber|2019|c
 7 Rings|Ariana Grande|2019|p
@@ -6182,6 +8111,27 @@ Watermelon Sugar|Harry Styles|2019|pzT
 You Need to Calm Down|Taylor Swift|2019|p
 Zo kan het dus ook|Maan|2019|n
 Zo ver weg|Regi & Milo Meskens|2019|nbd
+Middle Child|J. Cole|2019|h
+Highest in the Room|Travis Scott|2019|h
+Goodbyes|Post Malone|2019|h
+Bandit|Juice WRLD|2019|h
+Robbery|Juice WRLD|2019|h
+Suge|DaBaby|2019|h
+Ransom|Lil Tecca|2019|h
+Instagram|Dimitri Vegas & Like Mike, David Guetta & Daddy Yankee|2019|db
+Orphans|Coldplay|2019|p
+Borderline|Tame Impala|2019|i
+Doin' Time|Lana Del Rey|2019|i
+Bags|Clairo|2019|i
+Heartless|The Weeknd|2019|p
+The Man|Taylor Swift|2019|p
+Falling|Harry Styles|2019|pa
+Lights Up|Harry Styles|2019|p
+Treat People with Kindness|Harry Styles|2019|p
+Hold Me While You Wait|Lewis Capaldi|2019|pa
+Those Eyes|New West|2019|ia
+Heading South|Zach Bryan|2019|c
+Tutu|Camilo & Pedro Capó|2019|l
 17 miljoen mensen|Davina Michelle & Snelle|2020|n
 34+35|Ariana Grande|2020|p
 A Hero's Death|Fontaines D.C.|2020|r
@@ -6304,6 +8254,23 @@ Wishing Well|Juice WRLD|2020|h
 Without You|The Kid LAROI|2020|pT
 Wonder|Shawn Mendes|2020|p
 Yummy|Justin Bieber|2020|p
+Losers|Balthazar|2020|ib
+The Adults Are Talking|The Strokes|2020|i
+Caution|The Killers|2020|i
+Lost in Yesterday|Tame Impala|2020|i
+My Future|Billie Eilish|2020|p
+Betty|Taylor Swift|2020|c
+Champagne Problems|Taylor Swift|2020|c
+Afterglow|Ed Sheeran|2020|p
+Lay All Your Love on Me|Purple Disco Machine|2020|d
+Fly Away|Tones and I|2020|p
+Goosebumps (Remix)|HVME|2020|d
+You Broke Me First|Tate McRae|2020|p
+Starting Over|Chris Stapleton|2020|c
+You Should Probably Leave|Chris Stapleton|2020|c
+Bebé|Camilo & El Alfa|2020|l
+Vida de rico|Camilo|2020|l
+Bichota|Karol G|2020|l
 1 op een miljoen|Metejoor & Babet|2021|nb
 10 Years|Daði og Gagnamagnið|2021|pe
 abcdefu|GAYLE|2021|pT
@@ -6418,6 +8385,34 @@ Where Are You Now|Lost Frequencies|2021|db
 Woman|Doja Cat|2021|p
 Your Love (9PM)|ATB, Topic & A7S|2021|d
 Zitti e buoni|Måneskin|2021|re
+Waterval|K3|2021|nbg
+Rise|Lost Frequencies|2021|db
+We're Good|Dua Lipa|2021|p
+Your Power|Billie Eilish|2021|p
+Lost Cause|Billie Eilish|2021|p
+Brutal|Olivia Rodrigo|2021|P
+All Too Well (10 Minute Version)|Taylor Swift|2021|c
+Visiting Hours|Ed Sheeran|2021|p
+2step|Ed Sheeran|2021|p
+Beautiful Mistakes|Maroon 5|2021|p
+I Drink Wine|Adele|2021|pa
+To Be Loved|Adele|2021|pa
+Blow Your Mind|Tom Grennan|2021|p
+Little Bit of Love|Tom Grennan|2021|p
+By Your Side|Calvin Harris & Tom Grennan|2021|d
+Dopamine|Purple Disco Machine|2021|d
+Fireworks|Purple Disco Machine|2021|d
+Never Going Home|Kungs|2021|d
+Rampampam|Minelli|2021|d
+Wasted on You|Morgan Wallen|2021|c
+Buy Dirt|Jordan Davis & Luke Bryan|2021|c
+Son of a Sinner|Jelly Roll|2021|c
+Yonaguni|Bad Bunny|2021|l
+La fama|Rosalía & The Weeknd|2021|l
+Démons|Angèle & Damso|2021|qb
+Libre|Angèle|2021|qb
+Respire encore|Clara Luciani|2021|q
+La Quête|Orelsan|2021|qh
 About Damn Time|Lizzo|2022|ps
 Afraid to Feel|LF System|2022|d
 Afterlife|Five Finger Death Punch|2022|m
@@ -6545,6 +8540,30 @@ Zo is 't leven|Laura Tesoro|2022|nb
 Zombified|Falling in Reverse|2022|m
 Zotteke|Metejoor|2022|nb
 Zukunft Pink|Peter Fox & Inéz|2022|xj
+Fils de joie|Stromae|2022|qb
+The First Disciple|Tamino|2022|ib
+Questions|Lost Frequencies & James Arthur|2022|db
+Black Summer|Red Hot Chili Peppers|2022|r
+King|Florence + the Machine|2022|i
+About You|The 1975|2022|ia
+Out of Time|The Weeknd|2022|s
+Sacrifice|The Weeknd|2022|p
+Bejeweled|Taylor Swift|2022|p
+Midnight Rain|Taylor Swift|2022|p
+Remind Me|Tom Grennan|2022|p
+Potion|Calvin Harris, Dua Lipa & Young Thug|2022|d
+Clap Your Hands|Kungs|2022|d
+Belly Dancer|Imanbek & BYOR|2022|d
+Deep Down|Alok, Ella Eyre & Kenny Dope|2022|d
+She's All I Wanna Be|Tate McRae|2022|p
+Numb Little Bug|Em Beihold|2022|p
+Ceilings|Lizzy McAlpine|2022|ia
+Here with Me|d4vd|2022|ia
+Romantic Homicide|d4vd|2022|i
+Everything I Know About Love|Laufey|2022|pa
+Need a Favor|Jelly Roll|2022|c
+Heart Like a Truck|Lainey Wilson|2022|c
+Ojitos lindos|Bad Bunny & Bomba Estéreo|2022|l
 (It Goes Like) Nanana|Peggy Gou|2023|dz
 Agora Hills|Doja Cat|2023|h
 Aqua Regia|Sleep Token|2023|m
@@ -6652,6 +8671,20 @@ Water|Tyla|2023|hld
 Welcome to the DCC|Nothing But Thieves|2023|r
 What Was I Made For?|Billie Eilish|2023|pfi|Barbie
 Wish You the Best|Lewis Capaldi|2023|p
+Fein|Travis Scott|2023|h
+How to Replace It|dEUS|2023|ib
+The Feeling|Lost Frequencies|2023|db
+Say Yes to Heaven|Lana Del Rey|2023|ia
+My Love Mine All Mine|Mitski|2023|ia
+Speed Drive|Charli xcx|2023|f|Barbie
+Lacy|Olivia Rodrigo|2023|p
+All-American Bitch|Olivia Rodrigo|2023|P
+I Can See You|Taylor Swift|2023|p
+Boat|Ed Sheeran|2023|p
+Substitution|Purple Disco Machine & Kungs|2023|d
+From the Start|Laufey|2023|p
+Bewitched|Laufey|2023|pa
+Oscar Winning Tears|Raye|2023|s
 30 for 30|SZA & Kendrick Lamar|2024|h
 360|Charli xcx|2024|pd
 A Bar Song (Tipsy)|Shaboozey|2024|pxc
@@ -6764,6 +8797,13 @@ Who|Jimin|2024|py
 Wildflower|Billie Eilish|2024|pi
 yes, and?|Ariana Grande|2024|p
 Zorra|Nebulossa|2024|pe
+L'amour de ma vie|Billie Eilish|2024|p
+I Can Do It with a Broken Heart|Taylor Swift|2024|p
+Down Bad|Taylor Swift|2024|p
+Free|Calvin Harris & Ellie Goulding|2024|d
+Beat of Your Heart|Purple Disco Machine & ASDIS|2024|d
+Genesis|Raye|2024|s
+Pink Skies|Zach Bryan|2024|c
 12 to 12|sombr|2025|pi
 Abracadabra|Lady Gaga|2025|pd
 Als het weer zomer wordt|Gert Verhulst & James Cooke|2025|nbxz
@@ -6852,6 +8892,7 @@ What It Sounds Like|HUNTR/X|2025|pfg|KPop Demon Hunters
 What Was That|Lorde|2025|pi
 Where Is My Husband!|RAYE|2025|ps
 Your Idol|Saja Boys|2025|pfg|KPop Demon Hunters
+Survive|Lewis Capaldi|2025|pa
 American Girls|Harry Styles|2026|p
 Aperture|Harry Styles|2026|p
 Babydoll|Jamie Miller|2026|pT

@@ -818,12 +818,89 @@ body.viarelay .ptop .me::after{content:' 📡';font-size:.7em;opacity:.7}
 .ph .pracban{position:static;transform:none;font-size:.95rem;text-align:center;margin-bottom:6px;animation:none}
 .hostmenu{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;margin-top:8px}.hostmenu h4{margin:6px 0 0;font-size:.85rem;color:var(--mute)}.hostmenu .chipset{display:flex;flex-wrap:wrap;gap:6px}
 .prow2{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.prow2 .n{flex:1;font-weight:700}.prow2 .e{font-size:1.4rem}
+
+/* ================= DE SHOW (alleen op de tv) ================= */
+#lights,#era{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s}
+body.lit #lights{opacity:1}
+#lights b{position:absolute;top:-12vh;width:26vw;height:125vh;transform-origin:50% 0;background:linear-gradient(180deg,var(--lc),transparent 82%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);opacity:calc(.05 + var(--bt,0)*.30);will-change:opacity}
+#lights b:nth-child(1){left:-4vw;--lc:var(--pink);transform:rotate(-20deg)}
+#lights b:nth-child(2){left:20vw;--lc:var(--cyan);transform:rotate(-7deg)}
+#lights b:nth-child(3){right:20vw;--lc:var(--yel);transform:rotate(7deg)}
+#lights b:nth-child(4){right:-4vw;--lc:var(--pink);transform:rotate(20deg)}
+#lights b:nth-child(even){opacity:calc(.04 + var(--bu,0)*.30)}
+#lights u{position:absolute;left:0;right:0;bottom:0;height:26vh;background:linear-gradient(0deg,var(--b1),transparent);opacity:calc(var(--bt,0)*.35)}
+
+/* tijdreis: het decor van het decennium bij de onthulling */
+body.era #era{opacity:1}
+#era .ed{position:absolute;inset:0}
+#era .el{position:absolute;right:3vw;bottom:-3vh;font:900 30vh/1 var(--hd);letter-spacing:-.05em;color:#fff;opacity:.07;white-space:nowrap}
+#era[data-d="1950"] .ed{background:conic-gradient(#fff 25%,#c2183a 0 50%,#fff 0 75%,#c2183a 0) 0 0/12vh 12vh;opacity:.32;top:62%;transform:perspective(50vh) rotateX(58deg);transform-origin:50% 0;left:-40%;right:-40%}
+#era[data-d="1960"] .ed{inset:-60vmax;background:repeating-radial-gradient(circle,#f59e0b 0 4vmax,#db2777 4vmax 8vmax,#0ea5a4 8vmax 12vmax,#facc15 12vmax 16vmax);opacity:.15;animation:eraz 9s linear infinite}
+#era[data-d="1970"] .ed{inset:-40vmax;background:repeating-conic-gradient(#f97316 0 9deg,#b45309 9deg 18deg,#facc15 18deg 27deg,#7c2d12 27deg 36deg);opacity:.22;animation:spin 60s linear infinite}
+#era[data-d="1980"] .ed{background:radial-gradient(circle at 50% 58%,#ffd23f 0 9vh,#ff3d9a 22vh,transparent 23vh),linear-gradient(180deg,transparent 57%,#12052b 57.2%);opacity:.38}
+#era[data-d="1980"] .ed::after{content:'';position:absolute;left:-60%;right:-60%;top:57%;height:60%;background:linear-gradient(90deg,#ff3d9a .3vh,transparent .3vh) 50% 0/9vh 100%,linear-gradient(#22d3ee .3vh,transparent .3vh) 0 0/100% 7vh;transform:perspective(38vh) rotateX(60deg);transform-origin:50% 0;animation:erag 1.1s linear infinite}
+#era[data-d="1990"] .ed{background:radial-gradient(circle,#22d3ee 1.3vh,transparent 1.5vh) 0 0/17vh 17vh,linear-gradient(135deg,transparent 46%,#facc15 46% 54%,transparent 54%) 5vh 9vh/22vh 22vh,linear-gradient(45deg,transparent 47%,#a855f7 47% 53%,transparent 53%) 14vh 3vh/27vh 27vh;opacity:.11;animation:erad 14s linear infinite}
+#era[data-d="2000"] .ed{background:radial-gradient(circle at 34% 30%,#fff 0 7%,#7dd3fc 20%,#2563eb 46%,transparent 50%) 0 0/24vh 24vh,radial-gradient(circle at 34% 30%,#fff 0 7%,#c7d2fe 20%,#64748b 46%,transparent 50%) 9vh 13vh/38vh 38vh;opacity:.25;animation:erad 20s linear infinite}
+#era[data-d="2010"] .ed{background:linear-gradient(60deg,transparent 49.4%,#22d3ee 49.6% 50.4%,transparent 50.6%) 0 0/18vh 31vh,linear-gradient(-60deg,transparent 49.4%,#f472b6 49.6% 50.4%,transparent 50.6%) 0 0/18vh 31vh;opacity:.34;animation:erad 16s linear infinite}
+#era[data-d="2020"] .ed{background:radial-gradient(60vmax 40vmax at 15% 20%,#3ee08f,transparent 70%),radial-gradient(50vmax 50vmax at 85% 75%,#a78bfa,transparent 70%),radial-gradient(40vmax 30vmax at 70% 10%,#ff3d9a,transparent 70%);opacity:.36}
+@keyframes eraz{to{transform:scale(1.35) rotate(20deg)}}
+@keyframes erag{to{background-position:50% 0,0 7vh}}
+@keyframes erad{to{background-position:17vh 17vh,27vh 31vh,41vh 30vh}}
+
+/* jaartal rolt, pas daarna de uitslag */
+body.sus .reveal .rv-side>:not(.tvtop){opacity:0}
+.reveal .rv-side>:not(.tvtop){transition:opacity .35s}
+.rv-card .year.roll{animation:none;filter:blur(.25vh)}
+.rv-card .year.slam{animation:slam .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes slam{0%{transform:scale(2.6);opacity:0}30%{opacity:1}60%{transform:scale(.92)}100%{transform:none}}
+
+/* opening */
+.opening{align-items:center;justify-content:center;flex-direction:column;gap:3vh;overflow:hidden}
+.opening .cur1,.opening .cur2{position:absolute;top:0;bottom:0;width:52vw;background:repeating-linear-gradient(90deg,#7a0f2b 0 3vw,#a3153a 3vw 5vw,#5e0a20 5vw 6vw);box-shadow:0 0 6vh rgba(0,0,0,.6);animation:curl 1.5s .5s cubic-bezier(.7,0,.3,1) forwards;z-index:3}
+.opening .cur1{left:-1vw}.opening .cur2{right:-1vw;animation-name:curr}
+@keyframes curl{to{transform:translateX(-105%)}}@keyframes curr{to{transform:translateX(105%)}}
+.opening h1{font:900 11vh/1 var(--hd);margin:0;text-align:center;letter-spacing:-.03em;animation:slam .7s 1.6s cubic-bezier(.2,1.5,.4,1) both}
+.opening .osub{font-size:3.2vh;font-weight:800;color:var(--yel);text-align:center;animation:pop .5s 2.1s both}
+.opening .cast{display:flex;flex-wrap:wrap;gap:2.2vh 2.6vh;justify-content:center;max-width:82vw}
+.opening .cm{display:flex;flex-direction:column;align-items:center;gap:.6vh;font-weight:800;font-size:2.8vh;animation:flyin .6s cubic-bezier(.2,1.4,.4,1) both}
+.opening .cm span{display:grid;place-items:center;width:15vh;height:15vh;border-radius:50%;font-size:9vh;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 75%,#fff),var(--c));box-shadow:0 0 5vh var(--c)}
+.opening.many .cm span{width:10vh;height:10vh;font-size:6vh}.opening.many .cm{font-size:2.2vh}
+@keyframes flyin{from{transform:translateY(60vh) scale(.4) rotate(-14deg);opacity:0}}
+
+/* banner: nieuwe leider, op dreef */
+#banner{position:fixed;left:50%;top:13vh;z-index:46;pointer-events:none;transform:translateX(-50%)}
+#banner div{display:flex;align-items:center;gap:1.6vh;padding:1.6vh 4vh;border-radius:99px;font:900 4.2vh var(--hd);white-space:nowrap;color:#140a24;background:linear-gradient(90deg,var(--yel),#fff,var(--yel));box-shadow:0 2vh 6vh rgba(0,0,0,.55);animation:ban 3.3s cubic-bezier(.2,1.2,.4,1) both}
+#banner div.hot{background:linear-gradient(90deg,#ff7a18,#ffd23f,#ff7a18)}
+@keyframes ban{0%{transform:translateY(-34vh) rotate(-4deg)}14%,84%{transform:none;opacity:1}100%{transform:translateY(-34vh);opacity:0}}
+
+/* finale: het podium van 3 naar 1 */
+.cere .wintitle{animation:slam .8s 5.1s cubic-bezier(.2,1.5,.4,1) both}
+.cere .center .sub,.cere .tbreak{animation:pop .5s 5.8s both}
+.cere .pod{position:relative}
+.cere .pod .em,.cere .pod .nm{animation:pop .5s var(--pd) both}
+.cere .pod .em{animation:pop .5s var(--pd) both,bob 1.1s calc(var(--pd) + .6s) ease-in-out infinite alternate}
+.cere .pod .col{animation-delay:calc(var(--pd) - .45s)!important}
+.cere .pod.p1::before{content:'';position:absolute;left:50%;top:-30vh;width:44vh;height:110vh;margin-left:-22vh;background:linear-gradient(180deg,#fff9,transparent 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:fadein .6s var(--pd) both;z-index:-1}
+.cere .awards{animation:fadein .5s 6.2s both}
+@keyframes fadein{from{opacity:0}}
+.reel{position:relative;height:13.5vh;overflow:hidden;margin:0 -5vw;animation:fadein .8s 7s both}
+.reel .rl{position:absolute;display:flex;gap:1.6vh;left:0;top:0;white-space:nowrap;animation:reel var(--rt,40s) linear infinite}
+@keyframes reel{to{transform:translateX(-50%)}}
+.reel .rc{display:flex;align-items:center;gap:1.2vh;background:rgba(255,255,255,.08);border-radius:1.6vh;padding:.9vh 2vh .9vh .9vh;height:9vh}
+.reel .rc img,.reel .rc i{width:7.2vh;height:7.2vh;border-radius:1vh;background:linear-gradient(135deg,var(--pink),var(--cyan));display:block}
+.reel .rc b{display:block;font-size:2vh;max-width:30vh;overflow:hidden;text-overflow:ellipsis}.reel .rc small{font-size:1.7vh;opacity:.8}
+.reel p{position:absolute;left:0;right:0;text-align:center;bottom:0;margin:0;font-size:2vh;font-weight:700;opacity:.85}
+.packh{grid-column:1/-1;margin:10px 0 0;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){#era .ed{animation:none!important}}
 </style>
 </head>
 <body>
 <script src="jonb.js"></script>
 <script>try{if(window.JONB)JONB.arrive('music')}catch(e){}</script>
 <div id="bg"><i></i><i></i><i></i></div>
+<div id="era"><div class="ed"></div><div class="el"></div></div>
+<div id="lights"><b></b><b></b><b></b><b></b><u></u></div>
+<div id="banner"></div>
 <div id="app"></div>
 <div id="fx"></div>
 <div id="corner" hidden></div>
@@ -1249,6 +1326,10 @@ Object.assign(I18N.nl,I18N_ADD8.nl);Object.assign(I18N.vl,I18N_ADD8.nl,I18N_ADD8
 /* ---------- v8: film, series, Disney + Soundtrack van… ---------- */
 const I18N_ADD9={
 nl:{
+pgTop:"Meest gekozen",pgTime:"Per tijd",pgStyle:"Per stijl",pgOcc:"Per gelegenheid",pgScreen:"Van het scherm",
+pk_SS:"Supersterren",pkd_SS:"Alleen de allergrootsten",pk_h:"Hiphop & r&b",pkd_h:"Van Run-DMC tot Kendrick",pk_d:"Dance",pkd_d:"Van new beat tot festival",pk_i:"Indie & alternative",pkd_i:"Van The Cure tot Tame Impala",pk_m:"Metal",pkd_m:"Van Black Sabbath tot nu",pk_P:"Punk & poppunk",pkd_P:"Drie akkoorden en gaan",pk_c:"Country & folk",pkd_c:"Van Johnny Cash tot nu",
+pk_d50:"Jaren 50 en ouder",pkd_d50:"Rock-'n-roll en crooners",pk_d60:"Jaren 60",pkd_d60:"Beatles, Motown, hippies",pk_d70:"Jaren 70",pkd_d70:"Disco, rock, soul",pk_d80:"Jaren 80",pkd_d80:"Synths en schoudervullingen",pk_d90:"Jaren 90",pkd_d90:"Grunge, eurodance, boybands",pk_d00:"Jaren 2000",pkd_d00:"Van Britney tot Rihanna",pk_d10:"Jaren 2010",pkd_d10:"Van Gaga tot Ed Sheeran",pk_d20:"Nu",pkd_d20:"Van 2020 tot vandaag",
+pkd_R:"Elvis, Sinatra en co",pkd_T:"Bekend van je scherm",pkd_G:"Van Pokémon tot Minecraft",showLbl:"Show",openSub:"Dames en heren, hier zijn jullie spelers!",openPhone:"Kijk naar de tv!",newLead:"Nieuwe leider: {n}!",hotN:"{n}: {k} op rij!",reelSum:"De soundtrack van vanavond: {n} nummers, van {a} tot {b}. Vaakst gehoord: {d}.",era:"Jaren {d}",
 pk_W:"Disney & Pixar",pkd_W:"Van Sneeuwwitje tot Encanto",pk_f:"Films",pkd_f:"Van Bond tot Barbie",pk_v:"Series & tv",pkd_v:"Van Friends tot Stranger Things",pk_g:"Kinderhits",pkd_g:"K3, Samson, tekenfilms en meer",
 m_film:"Raad de film",md_film:"Je hoort een nummer. Uit welke film, serie of Disneyfilm komt het?",
 rules_film:"🎞️ Luister naar het fragment en kies op je telefoon uit welke film, serie of Disneyfilm het komt. Snel antwoorden levert meer punten op. Kies bij Muziek het pakket Disney, Films of Series om het thema te bepalen.",
@@ -1268,6 +1349,10 @@ vl:{rules_snd:"🎭 Elke ronde is iemand anders de jury. Op tv verschijnt een st
 sndYouJudge:"Gij zijt de jury!",sndJudgeWait:"{a} van {b} kaarten ingeleverd. Daarna kiest gij de winnaar.",sndWasJudge:"Gij waart de jury",sndYouWin:"Uw kaart wint!",sndJudgeTip:"Luister naar de tv en tik uw favoriet aan.",
 snd_prompts:"Muziek voor in de lift|Het nummer dat de buren om 3 uur 's nachts horen|De opkomstmuziek van de juf of meester|Wat de hond zou kiezen|Het lied voor op uw eigen begrafenis|Muziek bij een eerste date die mislukt|Het nummer dat oma stiekem luistert|De soundtrack van een file op de Antwerpse ring|Wat er speelt als ge de vaatwasser uitruimt|Het themalied van deze familie|Het lied voor een sollicitatiegesprek|Het nummer bij een verrassingsfeestje|Muziek voor in de wachtrij van de bank|Het perfecte nummer om mee te stofzuigen|Het lied dat ge in de douche zingt|De muziek als de frieten eindelijk komen|Het nummer bij een slow-motion-wandeling|Het nummer dat papa zingt in de auto|De soundtrack van een maandagochtend|Het lied om de kinderen wakker te maken|Muziek voor een romantisch diner|Wat er speelt als ge de trein net mist|Het nummer om een ruzie bij te leggen|De opkomstmuziek van een bokser|Het lied bij een verloren voetbalmatch|Muziek voor in de sauna|Het nummer bij het afscheid van een collega|Het lied om op te dansen op een trouwfeest|De soundtrack van een huiswerkavond|Het nummer dat de kat zou kiezen|Het lied als iemand zijn sleutels kwijt is|Muziek voor een roadtrip naar Spanje|Het nummer van een superheld die te laat is|Wat de dinosaurussen luisterden|Het lied bij het uitpakken van cadeaus|Het nummer voor een spannende penalty|Muziek bij het koken van spaghetti|De soundtrack van een verhuis|Het lied bij een eerste kus|Het nummer dat ge nooit meer uit uw hoofd krijgt|De muziek in de wachtzaal van de tandarts|Het lied om de juf te bedanken|Het nummer bij een sneeuwbalgevecht|Muziek voor een spooktocht|Het lied voor de laatste dag van de vakantie|Het nummer bij het verliezen van een spelletje|De soundtrack van een cowboy|Het lied als de wifi uitvalt|Muziek voor een modeshow in de living|Het nummer bij het winnen van de Lotto"},
 en:{
+pgTop:"Most picked",pgTime:"By era",pgStyle:"By style",pgOcc:"By occasion",pgScreen:"From the screen",
+pk_SS:"Superstars",pkd_SS:"Only the very biggest",pk_h:"Hip-hop & R&B",pkd_h:"From Run-DMC to Kendrick",pk_d:"Dance",pkd_d:"From new beat to festival",pk_i:"Indie & alternative",pkd_i:"From The Cure to Tame Impala",pk_m:"Metal",pkd_m:"From Black Sabbath to now",pk_P:"Punk & pop punk",pkd_P:"Three chords and go",pk_c:"Country & folk",pkd_c:"From Johnny Cash to now",
+pk_d50:"50s and older",pkd_d50:"Rock 'n' roll and crooners",pk_d60:"60s",pkd_d60:"Beatles, Motown, hippies",pk_d70:"70s",pkd_d70:"Disco, rock, soul",pk_d80:"80s",pkd_d80:"Synths and shoulder pads",pk_d90:"90s",pkd_d90:"Grunge, eurodance, boy bands",pk_d00:"2000s",pkd_d00:"From Britney to Rihanna",pk_d10:"2010s",pkd_d10:"From Gaga to Ed Sheeran",pk_d20:"Now",pkd_d20:"From 2020 to today",
+pkd_R:"Elvis, Sinatra and co",pkd_T:"Known from your feed",pkd_G:"From Pokémon to Minecraft",showLbl:"Show",openSub:"Ladies and gentlemen, here are your players!",openPhone:"Watch the TV!",newLead:"New leader: {n}!",hotN:"{n}: {k} in a row!",reelSum:"Tonight's soundtrack: {n} songs, from {a} to {b}. Heard most: {d}.",era:"{d}s",
 pk_W:"Disney & Pixar",pkd_W:"From Snow White to Encanto",pk_f:"Movies",pkd_f:"From Bond to Barbie",pk_v:"Series & TV",pkd_v:"From Friends to Stranger Things",pk_g:"Kids hits",pkd_g:"Cartoons and children's songs",
 m_film:"Name the movie",md_film:"You hear a song. Which movie, series or Disney film is it from?",
 rules_film:"🎞️ Listen to the clip and pick on your phone which movie, series or Disney film it's from. Fast answers earn more points. Pick the Disney, Movies or Series pack under Music to set the theme.",
@@ -1558,7 +1643,12 @@ const NEED3=['snd','who','herd','fake','battle'];
 /* Kortste fragment: zo lang duurt elk fragment (seconden), de stilte ertussen en de tijd na het laatste */
 const SNIP=[1,2,4,8,15],SNIP_GAP=3200,SNIP_END=6000,SNIP_TOTAL=Math.ceil(2+SNIP.reduce((a,b)=>a+b,0)+SNIP.length*.5+(SNIP.length-1)*SNIP_GAP/1000+SNIP_END/1000+2);
 const GENRES=['p','r','P','d','x','h','s','i','n','b','q','l','c','m','f','v'];
-const PACKS=[['W','🏰'],['f','🎬'],['v','📺'],['t','⭐'],['w','🎸'],['u','💿'],['y','💖'],['a','🌹'],['s','🕺'],['j','🍻'],['g','🧸'],['n','🧡'],['b','🍟'],['q','🥖'],['l','🌴'],['e','🏆'],['z','☀️'],['o','🦄'],['R','🎙️'],['T','📱'],['G','🎮'],['k','🎄']];
+const PACKS=[['W','🏰'],['f','🎬'],['v','📺'],['t','⭐'],['w','🎸'],['u','💿'],['y','💖'],['a','🌹'],['s','🕺'],['j','🍻'],['g','🧸'],['n','🧡'],['b','🍟'],['q','🥖'],['l','🌴'],['e','🏆'],['z','☀️'],['o','🦄'],['R','🎙️'],['T','📱'],['G','🎮'],['k','🎄'],['SS','👑'],['h','🎤'],['d','🎧'],['i','🎸'],['m','🤘'],['P','⚡'],['c','🤠'],['d50','🎙️'],['d60','✌️'],['d70','🕺'],['d80','📼'],['d90','💾'],['d00','📱'],['d10','🎶'],['d20','🆕']];
+const PACK_GROUPS=[['pgTop',['t','SS','n','b','o','e']],['pgTime',['d50','d60','d70','d80','d90','d00','d10','d20']],['pgStyle',['w','s','h','d','u','i','m','P','c','l','q','y','a']],['pgOcc',['j','z','k','R','T']],['pgScreen',['W','f','v','g','G']]];
+/* sommige pakketten zijn geen tag maar een regel: een decennium, of de supersterren (artiesten met minstens 9 nummers in de lijst) */
+let STARS=null;const isStar=x=>{if(!STARS){const c=new Map();SONGS.forEach(q=>{const a=norm(firstArtist(q.artist));c.set(a,(c.get(a)||0)+1)});STARS=new Set([...c].filter(e=>e[1]>=9).map(e=>e[0]))}return STARS.has(norm(firstArtist(x.artist)))};
+function packSongs(k){if(k==='SS')return SONGS.filter(isStar);if(/^d\d\d$/.test(k)){const y=+k.slice(1),d=(y>=50?1900:2000)+y;return SONGS.filter(x=>Math.max(1950,decade(x.year))===d)}return SONGS.filter(x=>[...k].some(c=>x.tags.includes(c)))}
+const packN={};const packCount=k=>packN[k]||(packN[k]=packSongs(k).length);
 const DZ_GENRES=[[132,'Pop'],[152,'Rock'],[113,'Dance'],[116,'Hiphop'],[165,'R&B'],[106,'Electro'],[85,'Alternative'],[464,'Metal'],[169,'Soul & Funk'],[144,'Reggae'],[197,'Latin'],[84,'Country'],[173,'Film'],[95,'Kids']];
 const THEMES=[['neon','🌈'],['disco','🪩'],['arcade','👾'],['festival','🎪'],['strand','🏖️'],['rock','🤘'],['kerst','🎄']];
 const LANGS=[['vl','🇧🇪','Vlaams'],['nl','🇳🇱','Nederlands'],['en','🇬🇧','English']];
@@ -1704,7 +1794,7 @@ async function resolveTrack(song){
    ========================================================= */
 const T={code:null,peer:null,players:new Map(),units:new Map(),phase:'boot',msg:'',unlocked:false,joinUrl:'',
   settings:{mode:'hitster',play:'solo',teams:2,src:'mix',genres:GENRES.filter(g=>!'mvqc'.includes(g)),decades:DECADES.slice(),pack:'t',target:10,rounds:10,time:30,quick:4,bingo:4,
-    theme:'neon',lang:defLang(),voice:true,crowd:true,lives:0,double:0,evModes:['year','herd','fake','chip','battle'],evRounds:3,battleSize:8,fame:'mix',boardLen:30,boardModes:['year','hl','chip','buzz','herd','fake','cover','order','type','tm'],textSize:'M',mascot:true,vol:5,spice:'family',sndVar:'jury',sndMe:false,escMin:6},
+    theme:'neon',lang:defLang(),voice:true,crowd:true,show:true,lives:0,double:0,evModes:['year','herd','fake','chip','battle'],evRounds:3,battleSize:8,fame:'mix',boardLen:30,boardModes:['year','hl','chip','buzz','herd','fake','cover','order','type','tm'],textSize:'M',mascot:true,vol:5,spice:'family',sndVar:'jury',sndMe:false,escMin:6},
   live:null,liveStatus:'',liveResults:null,used:new Set(),round:0,segRound:0,sinceQuick:0,cur:null,roundStart:0,deadline:0,bonusQ:null,quick:null,qTimer:null,
   anchor:null,buzz:null,buzzWin:null,board:null,pre:null,paused:null,qFn:null,qAt:0,locked:new Set(),bingo:null,fake:null,herd:null,vibe:null,chip:null,snip:null,ord:null,tm:null,battle:null,ev:null,
   awards:null,coopWon:null,record:null,ratings:new Map(),hitflop:null,vol:1,lastSec:-1,explained:new Set(),wishes:new Map()};
@@ -1763,7 +1853,7 @@ function measureLoud(sg){if(MODE!=='tv'||!sg||!sg.preview||LOUD.has(sg.key)||(lo
     const r=await fetch(sg.preview,{mode:'cors',credentials:'omit'});if(!r.ok)throw 0;const buf=await r.arrayBuffer();
     const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(1,1,44100);
     const ab=await new Promise((res,rej)=>{try{const pr=oc.decodeAudioData(buf,res,rej);if(pr&&pr.then)pr.then(res,rej)}catch(e){rej(e)}});
-    const a=ab.getChannelData(0),b=ab.numberOfChannels>1?ab.getChannelData(1):null,B=Math.floor(ab.sampleRate*.4),en=[];
+    const a=ab.getChannelData(0),b=ab.numberOfChannels>1?ab.getChannelData(1):null;bassEnv(sg.key,a,ab.sampleRate);const B=Math.floor(ab.sampleRate*.4),en=[];
     for(let i=0;i+B<=a.length;i+=B){let q=0,n=0;for(let j=i;j<i+B;j+=3){const x=b?(a[j]+b[j])*.5:a[j];q+=x*x;n++}en.push(q/n)}
     if(!en.length)throw 0;
     en.sort((x,y)=>y-x);const top=en.slice(0,Math.max(1,Math.ceil(en.length*.6)));   /* stille stukken tellen niet mee */
@@ -1796,7 +1886,7 @@ function speak(txt){if(MODE!=='tv'||!T.settings.voice||!T.unlocked||!txt||!windo
 
 /* ---------- bronnen ---------- */
 function srcSongs(){const s=T.settings;if(s.src==='live')return T.live?T.live.songs:[];
-  if(s.src==='pack'){const k=s.pack;return SONGS.filter(x=>[...k].some(c=>x.tags.includes(c)))}
+  if(s.src==='pack')return packSongs(s.pack);
   if(isTour()){const G=tourGenres();const L=SONGS.filter(x=>[...x.tags].some(c=>G.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year))));const cg=tourCityGenre();if(cg){const f=L.filter(x=>x.tags.includes(cg));if(f.length>=12)return f}return L}
   return SONGS.filter(x=>[...x.tags].some(c=>s.genres.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year))))}
 const pool=()=>{const p=srcSongs();const b=repBlocked();if(!b.size)return p;const q=p.filter(s=>!b.has(s.key));return q.length>=20?q:p};
@@ -1881,8 +1971,13 @@ async function startGame(){
   if(needsTwo&&[...T.players.values()].filter(p=>p.online).length<2){T.liveStatus=t('needTwo');sync();return}
   store.set('dt_settings',Object.assign({},s,{src:s.src==='live'?'mix':s.src}));
   clearTimeout(T.qTimer);T.pre=null;T.paused=null;T.board=null;T.practice=null;T.practiceDone=false;T.used.clear();T.round=0;T.segRound=0;T.sinceQuick=0;T.anchor=null;T.cur=null;T.awards=null;T.coopWon=null;T.record=null;T.bingo=null;T.battle=null;T.buzz=null;T.buzzWin=null;T.liveStatus='';T.ratings=new Map();T.hitflop=null;
-  T.players.forEach(p=>{p.st=newStats()});T.wishes=new Map();
+  T.players.forEach(p=>{p.st=newStats()});T.wishes=new Map();T.log=[];T.lead=null;T.susTill=0;T.holdTill=0;banQ=[];
   buildUnits();sfx('start');crowd('clap');
+  if(showOn()&&T.unlocked){T.tour=null;T.ev=null;T.snd=null;T.esc=null;T.pot=null;T.phase='loading';T.opening=true;sync();setTimeout(()=>{if(T.opening)crowd('drum')},300);setTimeout(()=>{if(T.opening){crowd('cheer');speak(t('openSub'))}},2100);sched(openDone,openMs());return}
+  startShow();
+}
+function openDone(){if(!T.opening)return;clearTimeout(T.qTimer);T.opening=false;startShow()}
+function startShow(){const s=T.settings;
   T.tour=null;if(isTour())return startTour();
   if(isEvening()){const order=EV_MODES.filter(m=>s.evModes.includes(m));T.ev={list:order,idx:-1};return nextSegment()}
   T.ev=null;T.snd=null;T.esc=null;T.pot=null;if(isBoard())return startBoard();
@@ -1952,6 +2047,62 @@ async function nextRound(){
 /* vragen en schalen niet herhalen tot ze allemaal geweest zijn (onthouden op de tv, ook voor een volgende avond) */
 function pickFresh(kind,n){const k='dt_used_'+kind;let used=store.get(k,[]);if(!Array.isArray(used))used=[];used=used.filter(i=>i<n);if(used.length>=n)used=[];
   const free=[];for(let i=0;i<n;i++)if(!used.includes(i))free.push(i);const i=free[Math.floor(Math.random()*free.length)];used.push(i);store.set(k,used);return i}
+
+/* ================= DE SHOW: opening, lichten op de beat, tijdreis, banners en finale =================
+   Alles hier is aankleding op de tv. Uitzetten kan met de knop "Show" bij Geluid (settings.show).
+   Haalt de tv het niet (te weinig beelden per seconde), dan gaan de lichten vanzelf uit (T.lite). */
+const showOn=()=>MODE==='tv'&&T.settings.show!==false;
+const ENV=new Map();   // liedje → hoe hard de bas klinkt, 20 keer per seconde
+function bassEnv(key,a,rate){try{const B=Math.floor(rate/20),k=1-Math.exp(-2*Math.PI*140/(rate/4)),n=Math.floor(a.length/B),e=new Float32Array(n);let lp=0,mx=1e-6;
+  for(let i=0;i<n;i++){let q=0;for(let j=i*B,z=j+B;j<z;j+=4){lp+=(a[j]-lp)*k;q+=lp*lp}e[i]=Math.sqrt(q)}
+  const o=new Uint8Array(n);let avg=e[0]||0;for(let i=0;i<n;i++){avg+=(e[i]-avg)*.08;const v=Math.max(0,e[i]-avg*.85);e[i]=v;if(v>mx)mx=v}
+  const srt=Array.from(e).sort((x,y)=>y-x),top=srt[Math.floor(n*.04)]||mx;for(let i=0;i<n;i++)o[i]=Math.min(255,e[i]/top*255);
+  ENV.set(key,o);if(ENV.size>60)ENV.delete(ENV.keys().next().value)}catch(x){}}
+let ltOn=false,ltLast=0,ltSlow=0,ltN=0,ltV=0,ltU=0,ltKey=null,ltUrl='';
+function lightsTick(ts){if(!ltOn)return;requestAnimationFrame(lightsTick);const dt=ts-ltLast;if(dt<38)return;ltLast=ts;
+  if(dt<1000){ltN++;if(dt>95)ltSlow++;if(ltN>=80){if(ltSlow>36){T.lite=true;lights();return}ltN=0;ltSlow=0}}
+  const el=document.getElementById('lights');if(!el)return;let v=0;
+  if(!audio.paused&&audio.src){if(ltUrl!==audio.src){ltUrl=audio.src;const so=songOfUrl(audio.src);ltKey=so?so.key:null}
+    const e=ltKey&&ENV.get(ltKey);if(e)v=(e[Math.floor(audio.currentTime*20)]||0)/255;else{const b=(audio.currentTime*2)%1;v=Math.pow(1-b,3)*.6}}
+  ltV=Math.max(v,ltV*.78);ltU=ltU*.8+ltV*.2;el.style.setProperty('--bt',ltV.toFixed(2));el.style.setProperty('--bu',(ltU*1.5).toFixed(2));
+  const dk=document.querySelector('.stage .deck');if(dk)dk.style.transform='scale('+(1+ltV*.05).toFixed(3)+')'}
+function lights(){const on=showOn()&&!T.lite&&['round','reveal','quick','bingo','battle','end','potato'].includes(T.phase);document.body.classList.toggle('lit',on);
+  if(on&&!ltOn){ltOn=true;ltLast=performance.now();ltN=ltSlow=0;requestAnimationFrame(lightsTick)}else if(!on)ltOn=false}
+function eraSet(){const e=document.getElementById('era');if(!e)return;const y=T.phase==='reveal'&&T.cur&&T.cur.year,on=!!(showOn()&&y&&!(T.susTill&&now()<T.susTill));
+  if(on){const d=Math.max(1950,Math.min(2020,decade(y)));if(e.dataset.d!==String(d)){e.dataset.d=d;e.querySelector('.el').textContent=t('era',{d:d<2000?String(d).slice(2):d})}}
+  document.body.classList.toggle('era',on)}
+/* het jaartal rolt eerst; de uitslag (tv én telefoons) komt als het stilstaat */
+const SUS_MS=1700,SUS_MODES=['hitster','year','hl'];
+const susOn=()=>showOn()&&SUS_MODES.includes(curMode())&&T.cur&&T.cur.year;
+function rollYear(){const y=T.cur&&T.cur.year,k=T.round+'|'+T.segRound,t0=now(),max=new Date().getFullYear();document.body.classList.add('sus');let step=0;
+  const go=()=>{if(T.phase!=='reveal'||T.round+'|'+T.segRound!==k){document.body.classList.remove('sus');return}
+    const el=document.querySelector('.rv-card .year'),f=(now()-t0)/(SUS_MS-150);
+    if(f>=1){if(el){el.textContent=y;el.classList.remove('roll');el.classList.add('slam')}sfx('stamp');document.body.classList.remove('sus');eraSet();return}
+    if(el){el.classList.add('roll');const w=Math.max(2,Math.round((1-f)*34));let q=y;while(q===y)q=y+Math.round((Math.random()*2-1)*w);el.textContent=Math.min(max,Math.max(1930,q))}
+    if(step++%2===0)sfx('tick');setTimeout(go,50+f*f*190)};go()}
+let banQ=[],banBusy=false;
+function banner(html,cls){if(!showOn())return;banQ.push([html,cls||'']);if(!banBusy)banNext()}
+function banNext(){const b=document.getElementById('banner'),x=banQ.shift();if(!x||!b){banBusy=false;if(b)b.innerHTML='';return}banBusy=true;b.innerHTML=`<div class="${x[1]}">${x[0]}</div>`;sfx(x[1]==='hot'?'quick':'double');setTimeout(banNext,3350)}
+/* na elke ronde: nieuwe leider? iemand op dreef? */
+function roundNews(){if(T.practice||T.settings.play==='coop')return;const us=[...T.units.values()];const hot=[];
+  us.forEach(u=>{const r=u.res;if(!r||u.out)return;const ok=!!(r.pts>0||r.ok||r.buzzOk);u.row=ok?(u.row||0)+1:0;if(u.row===3||u.row===5||u.row===8||u.row===12)hot.push(u)});
+  const rk=ranking();if(us.length>1&&rk.length>1){const a=unitScore(rk[0]),b=unitScore(rk[1]);if(a>b){if(T.lead&&T.lead!==rk[0].id)banner(`👑 ${rk[0].emoji} ${esc(t('newLead',{n:uName(rk[0])}))}`);T.lead=rk[0].id}}
+  if(hot.length){hot.sort((x,y)=>y.row-x.row);const u=hot[0];banner(`🔥 ${u.emoji} ${esc(t('hotN',{n:uName(u),k:u.row}))}`,'hot')}}
+function logSong(){const c=T.cur;if(!c||T.practice||!T.log)return;if(!T.log.some(x=>x.key===c.key))T.log.push({key:c.key,title:c.title,artist:c.artist,year:c.year,cover:c.cover||null})}
+function reelHTML(){const L=(T.log||[]);if(!showOn()||L.length<4)return '';const ys=L.map(x=>x.year).filter(Boolean);const dc={};ys.forEach(y=>{const d=decade(y);dc[d]=(dc[d]||0)+1});const d=+(Object.entries(dc).sort((a,b)=>b[1]-a[1])[0]||[0])[0];
+  const one=L.slice(-40).map(c=>`<div class="rc">${c.cover?`<img src="${esc(c.cover)}" alt="" onerror="this.outerHTML='<i></i>'">`:'<i></i>'}<div><b>${esc(c.title)}</b><small>${esc(c.artist).slice(0,40)}${c.year?' · '+c.year:''}</small></div></div>`).join('');const reps=Math.max(1,Math.ceil(9/Math.min(40,L.length)));const half=one.repeat(reps);
+  return `<div class="reel" style="--rt:${Math.max(24,Math.min(40,L.length)*reps*3.2)}s"><div class="rl">${half}${half}</div><p>💿 ${esc(t('reelSum',{n:L.length,a:Math.min(...ys),b:Math.max(...ys),d:t('era',{d:d<2000?String(d).slice(2):d}).toLowerCase()}))}</p></div>`}
+const openMs=()=>Math.min(9000,4600+[...T.players.values()].filter(p=>p.online).length*260);
+function openingHTML(){const ps=[...T.players.values()].filter(p=>p.online);const s=T.settings;
+  return `<div class="tv opening ${ps.length>8?'many':''}"><div class="cur1"></div><div class="cur2"></div><h1>${modeEm(s.mode)} ${t('m_'+s.mode)}</h1><div class="osub">${t('openSub')}</div><div class="cast">${ps.map((p,i)=>{const u=unitOf(p);return `<div class="cm" style="--c:${(u&&u.color)||p.color};animation-delay:${(2.5+i*.26).toFixed(2)}s"><span>${p.emoji}</span>${esc(p.name)}</div>`}).join('')}</div></div>`}
+function fireworks(ms){const c=$('#confetti');if(!c||!c.getContext||!showOn()||T.lite)return confetti();const x=c.getContext('2d');if(!x)return;const W=c.width=Math.min(1280,innerWidth),H=c.height=Math.round(W*innerHeight/innerWidth);c.style.width='100vw';c.style.height='100vh';
+  const cols=['#ff3d9a','#22d3ee','#ffd23f','#3ee08f','#a78bfa','#ffffff'];let ps=[],next=0;const t0=now();let last=t0;
+  (function f(){const tn=now(),dt=Math.min(3,(tn-last)/16.7);last=tn;x.clearRect(0,0,W,H);
+    if(tn-t0<ms&&tn>next&&T.phase==='end'){next=tn+260+Math.random()*420;const px=W*(.12+Math.random()*.76),py=H*(.1+Math.random()*.36),col=rnd(cols),n=42;for(let i=0;i<n;i++){const a=i/n*6.283,v=(1.6+Math.random()*2.6)*W/1000;ps.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.2?'#fff':col})}try{if(actx&&T.settings.crowd)burst(actx.currentTime,.5,140,.8,.12,'lowpass')}catch(e){}}
+    ps=ps.filter(p=>p.l>0);for(const p of ps){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.028*dt;p.vx*=.985;p.vy*=.985;p.l-=.014*dt;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;const z=3.2*p.l*W/1000+.8;x.fillRect(p.x,p.y,z,z)}x.globalAlpha=1;
+    if((tn-t0<ms||ps.length)&&T.phase==='end')requestAnimationFrame(f);else{x.clearRect(0,0,W,H);c.style.width=c.style.height=''}})()}
+/* de telefoons wachten even mee, zodat ze de uitslag niet verklappen */
+function holdPhones(ms){T.holdTill=now()+ms;clearTimeout(T.holdT);T.holdT=setTimeout(()=>{T.holdTill=0;sync()},ms+20)}
 function announceRound(){const lastR=!cardMode()&&!isBoard()&&T.segRound===segRounds()&&(!isEvening()||T.ev.idx===T.ev.list.length-1)&&segRounds()>1;if(lastR){DJ('dj_last');crowd('drum')}else DJ('dj_round',null,.3);const m=mult()>1;if(m){sfx('double');crowd('clap')}speak(t('sayRound',{n:T.segRound})+(m?' '+t('sayDouble'):''))}
 function unitDone(u){const cm=curMode(),a=u.ans;
   if(cm==='fake'){if(!T.fake)return false;return T.fake.sub==='write'?!!(a&&a.fake):T.fake.votes.has(u.id)}
@@ -2007,10 +2158,13 @@ function reveal(){
   T.units.forEach(u=>{if(u.lives<0)u.lives=0});
   afterReveal(anyOk,maxErr);
 }
-function afterReveal(anyOk,maxErr){{const us=activeUnits().filter(u=>u.res);const good=us.filter(u=>u.res.pts>0||u.res.ok||u.res.buzzOk).length;DJ(maxErr>=20?'dj_blunder':us.length&&good===us.length?'dj_allok':!good?'dj_none':'dj_some',null,maxErr>=20||!good||good===us.length?.8:.35)}
-  sfx(anyOk?'win':'lose');crowd(anyOk?'cheer':'aww');if(isBoard()&&T.board)T.board.nextMode=pickBoardMode();sync();prefetch();
-  const c=T.cur;if(c)speak(t('sayReveal',{t:c.title,a:c.artist,y:c.year||''}));
-  if(maxErr>=20){shake();setTimeout(()=>crowd('boo'),900)}}
+function afterReveal(anyOk,maxErr){let djLine;{const us=activeUnits().filter(u=>u.res);const good=us.filter(u=>u.res.pts>0||u.res.ok||u.res.buzzOk).length;djLine=[maxErr>=20?'dj_blunder':us.length&&good===us.length?'dj_allok':!good?'dj_none':'dj_some',maxErr>=20||!good||good===us.length?.8:.35]}
+  if(isBoard()&&T.board)T.board.nextMode=pickBoardMode();logSong();
+  const sus=susOn(),rk=T.round+'|'+T.segRound;T.susTill=sus?now()+SUS_MS:0;if(sus){holdPhones(SUS_MS);document.body.classList.add('sus')}
+  sync();prefetch();if(sus)rollYear();
+  const c=T.cur,fin=()=>{if(T.phase!=='reveal'||T.round+'|'+T.segRound!==rk)return;T.susTill=0;DJ(djLine[0],null,djLine[1]);sfx(anyOk?'win':'lose');crowd(anyOk?'cheer':'aww');
+    if(c)speak(t('sayReveal',{t:c.title,a:c.artist,y:c.year||''}));if(maxErr>=20){shake();setTimeout(()=>crowd('boo'),900)}roundNews()};
+  if(sus)setTimeout(fin,SUS_MS);else fin()}
 
 /* ---------- nep-titels ---------- */
 function fakeVote(){const F=T.fake,song=T.cur;if(!F||F.sub!=='write')return;
@@ -2156,6 +2310,7 @@ function afterRound(){if(T.practice){practiceEnd();return nextRound()}const s=T.
   if(segOver){if(isTour()&&T.tour)return tourNews();if(isEvening()&&T.ev.idx<T.ev.list.length-1)return nextSegment();if(s.play==='coop')T.coopWon=true;return endGame()}
   nextRound()}
 function hostNext(){
+  if(T.opening)return openDone();
   if(T.phase==='reveal'||T.phase==='quickend')return afterRound();
   if(T.phase==='segintro'||T.phase==='howto')return startSegment();
   if(T.phase==='tourband'||T.phase==='tournews')return tourAdvance();
@@ -2172,15 +2327,15 @@ function removePlayer(x){const u=unitOf(x);T.players.delete(x.id);
   if(inGame()&&T.phase!=='end'&&!T.units.size)endGame();fixHost&&fixHost()}
 function endGame(){
   if(T.phase==='end')return;
-  T.phase='end';clearTimeout(T.qTimer);T.pre=null;T.paused=null;fadeOut();sfx('end');crowd('drum');setTimeout(()=>crowd('cheer'),1900);const s=T.settings;
+  const cere=showOn();T.phase='end';banQ=[];{const bn=document.getElementById('banner');if(bn)bn.innerHTML=''}clearTimeout(T.qTimer);T.pre=null;T.paused=null;fadeOut();sfx('end');crowd('drum');if(cere){holdPhones(5200);setTimeout(()=>{if(T.phase==='end')crowd('drum')},3000)}setTimeout(()=>{if(T.phase==='end')crowd('cheer')},cere?5100:1900);const s=T.settings;
   if(s.play==='coop'){const u=[...T.units.values()][0];if(T.coopWon==null)T.coopWon=!!(u&&u.lives>0);const sc=u?unitScore(u):0;const key='dt_rec_'+s.mode;const old=store.get(key,0);T.record={score:sc,old,isNew:sc>old};if(sc>old)store.set(key,sc)}
   T.awards=T.tour?tourAwards():computeAwards();T.hitflop=computeHitFlop();updateHof();
   if(T.tour){const w0=ranking()[0];const wp=w0&&members(w0)[0];if(wp){T.tour.breakup=tourLine('breakup',wp,null,{},s.spice||'family');setTimeout(()=>speak(T.tour&&T.tour.breakup||''),5200)}}
   sync();
-  const w=ranking()[0];DJ('dj_end',{n:w?uName(w):''});
-  speak(s.play==='coop'?(T.coopWon?t('coopWin'):t('coopLose')):w?t('sayWin',{n:uName(w)}):'');
+  const w=ranking()[0],say=()=>{if(T.phase!=='end')return;DJ('dj_end',{n:w?uName(w):''});
+  speak(s.play==='coop'?(T.coopWon?t('coopWin'):t('coopLose')):w?t('sayWin',{n:uName(w)}):'')};if(cere)setTimeout(say,5200);else say();
 }
-function toLobby(){clearTimeout(T.qTimer);T.pre=null;T.paused=null;T.board=null;T.tour=null;T.pot=null;T.phase='lobby';T.msg='';audio.pause();resetRate();T.bingo=null;T.battle=null;T.buzz=null;T.ev=null;
+function toLobby(){clearTimeout(T.qTimer);T.opening=false;T.holdTill=0;T.susTill=0;banQ=[];T.pre=null;T.paused=null;T.board=null;T.tour=null;T.pot=null;T.phase='lobby';T.msg='';audio.pause();resetRate();T.bingo=null;T.battle=null;T.buzz=null;T.ev=null;
   for(const [id,p] of T.players){if(!p.online)T.players.delete(id)}
   T.units=new Map();fixHost();sync()}
 function canSkip(auto){return T.phase==='round'&&!T.buzz&&!(auto&&T.paused)&&!['herd','vibe','order','tm','scene','snd'].concat(auto?['who','escape']:[]).includes(curMode())}
@@ -2244,6 +2399,7 @@ function applySettings(n){if(!n||typeof n!=='object')return;const s=T.settings;
   if(LANGS.some(x=>x[0]===n.lang))s.lang=n.lang;
   if(typeof n.voice==='boolean')s.voice=n.voice;
   if(typeof n.crowd==='boolean')s.crowd=n.crowd;
+  if(typeof n.show==='boolean')s.show=n.show;
   if(typeof n.mascot==='boolean')s.mascot=n.mascot;
   if(['family','stout','zwart'].includes(n.spice))s.spice=n.spice;
   if(['jury','crowd','duel'].includes(n.sndVar))s.sndVar=n.sndVar;
@@ -2412,6 +2568,7 @@ function view(p){const s=T.settings,u=unitOf(p),cm=curMode();
     v.who={q:W0.q,opts:[...T.players.values()].filter(q=>q.online||T.phase==='reveal').map(q=>({id:q.id,name:q.name,emoji:q.emoji})),my:mv?mv.target:null,n:W0.votes.size,
       counts:T.phase==='reveal'&&W0.counts?[...T.players.values()].map(q=>({id:q.id,name:q.name,emoji:q.emoji,n:W0.counts.get(q.id)||0})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n):null,tops:W0.tops||null}}
   if(T.pot&&['potato','potload'].includes(T.phase))v.pot=potView(p);
+  if(T.opening)v.opening=true;
   if(T.tour&&T.phase!=='lobby')v.tour=tourView(p);
   if(T.practice)v.practice=true;
   if(p.host&&inGame())v.hs={time:s.time,rounds:s.rounds,evRounds:s.evRounds,spice:s.spice||'family',mode:s.mode};
@@ -2466,7 +2623,7 @@ function view(p){const s=T.settings,u=unitOf(p),cm=curMode();
   if(T.phase==='end'){v.ranking=ranking().map(x=>pubUnit(x,false));v.awards=T.awards||[];v.coopWon=T.coopWon;v.record=T.record;v.hitflop=T.hitflop}
   return v;
 }
-function sync(){renderTV();for(const p of T.players.values()){if(p.online&&p.conn&&p.conn.open){try{p.conn.send(view(p))}catch(e){}}}}
+function sync(){renderTV();if(T.holdTill&&now()<T.holdTill)return;for(const p of T.players.values()){if(p.online&&p.conn&&p.conn.open){try{p.conn.send(view(p))}catch(e){}}}}
 function tick(){
   if(T.paused){if(MODE==='tv'){updCorner()}return}
   const tn=now(),cm=curMode();
@@ -3077,7 +3234,7 @@ function tvScreen(){const s=T.settings;
   case 'tourband':return tourBandScreen();
   case 'tournews':return tourNewsScreen();
   case 'escload':return `<div class="tv col">${tvHead()}<div class="big-center"><div class="segem">🔐</div>${vinylHTML('🔐',true,'5s')}<div class="sub">${t('escLoading')}</div></div></div>`;
-  case 'loading':case 'bingoload':case 'battleload':return `<div class="tv col">${tvHead()}<div class="big-center">${vinylHTML('♪',true,'5s')}<div class="sub">${T.phase==='bingoload'?t('makingCards'):T.phase==='battleload'?t('makingBracket'):t('searching')}</div></div></div>`;
+  case 'loading':if(T.opening)return openingHTML();case 'bingoload':case 'battleload':return `<div class="tv col">${tvHead()}<div class="big-center">${vinylHTML('♪',true,'5s')}<div class="sub">${T.phase==='bingoload'?t('makingCards'):T.phase==='battleload'?t('makingBracket'):t('searching')}</div></div></div>`;
   case 'round':return roundScreen();
   case 'reveal':return revealScreen();
   case 'battle':return battleScreen();
@@ -3097,11 +3254,11 @@ function tvScreen(){const s=T.settings;
     if(s.play==='coop')title=T.coopWon?t('coopWin'):t('coopLose');else title=w?t('wins',{n:esc(uName(w))}):t('end');
     const rec=T.record?`<div class="sub">${t('scoreN',{n:T.record.score})} · ${T.record.isNew?t('newRecord'):t('record',{n:T.record.old})}</div>`:'';
     const brk=T.tour&&T.tour.breakup?`<div class="tbreak"><span>📰 ${esc(T.tour.band)}</span><b>${esc(T.tour.breakup)}</b></div>`:'';
-    return `<div class="tv col endv"><div class="center"><h1 class="wintitle">${title}</h1>${rec}${brk}</div><div class="end-body"><div class="podium" id="podium"></div><div class="awards" id="awards"></div></div><div class="hint center">${t('hostAgain')}</div></div>`}
+    return `<div class="tv col endv ${showOn()?'cere':''}"><div class="center"><h1 class="wintitle">${title}</h1>${rec}${brk}</div><div class="end-body"><div class="podium" id="podium"></div><div class="awards" id="awards"></div></div>${reelHTML()}<div class="hint center">${t('hostAgain')}</div></div>`}
   case 'error':return `<div class="tv col"><div class="big-center"><div class="crown">😵</div><h1 class="wintitle" style="font-size:6vh">${t('oops')}</h1><div class="sub">${esc(T.msg)}</div><div class="hint">${t('hostRetry')}</div></div></div>`;
   }return ''}
 function podiumHTML(){const rk=ranking().slice(0,3);if(!rk.length)return '';const order=rk.length===1?[0]:rk.length===2?[1,0]:[1,0,2];const h=[86,64,48];const lbl=isBoard()?'📍':cardMode()?'🃏':'⭐';
-  return order.map(i=>{const u=rk[i];return `<div class="pod"><div class="em">${u.emoji}</div><div class="nm">${esc(uName(u))}</div><div class="col" style="--c:${u.color};height:${h[i]}%;animation-delay:${(.3+(2-i)*.35).toFixed(2)}s">${i+1}<small>${unitScore(u)} ${lbl}</small></div></div>`}).join('')}
+  return order.map(i=>{const u=rk[i];return `<div class="pod ${i===0?'p1':''}" style="--pd:${[4.6,2.8,1.4][i]}s"><div class="em">${u.emoji}</div><div class="nm">${esc(uName(u))}</div><div class="col" style="--c:${u.color};height:${h[i]}%;animation-delay:${(.3+(2-i)*.35).toFixed(2)}s">${i+1}<small>${unitScore(u)} ${lbl}</small></div></div>`}).join('')}
 function awardsHTML(){const A=(T.awards||[]).slice();const hf=T.hitflop;let h='';
   if(hf&&hf.hit)h+=`<div class="award hf" style="--c:#ffd23f;animation-delay:1.2s"><span class="ae">🔥</span><div><b>${t('hitNight')}</b><span>${esc(hf.hit.title)}</span><small>${esc(hf.hit.artist)} · ${hf.hit.avg.toFixed(1)}⭐</small></div></div>`;
   if(hf&&hf.flop)h+=`<div class="award hf" style="--c:#8b5a2b;animation-delay:1.5s"><span class="ae">💩</span><div><b>${t('flopNight')}</b><span>${esc(hf.flop.title)}</span><small>${esc(hf.flop.artist)} · ${hf.flop.avg.toFixed(1)}⭐</small></div></div>`;
@@ -3110,7 +3267,7 @@ function awardsHTML(){const A=(T.awards||[]).slice();const hf=T.hitflop;let h=''
   return h||`<div class="sub center" style="grid-column:span 2">${t('awardsNone')}</div>`}
 function afterTV(){
   if(T.phase==='lobby'){const q=document.getElementById('qr');if(q){if(window.QRCode){try{new QRCode(q,{text:T.joinUrl,width:256,height:256,colorDark:'#0b0618',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){}}else q.innerHTML='<div style="color:#1a0b33;display:grid;place-items:center;height:100%;text-align:center;font-weight:800">→</div>'}}
-  if(T.phase==='end'){const p=document.getElementById('podium');if(p)p.innerHTML=podiumHTML();const a=document.getElementById('awards');if(a)a.innerHTML=awardsHTML();if(T.settings.play!=='coop'||T.coopWon)setTimeout(confetti,1900)}
+  if(T.phase==='end'){const p=document.getElementById('podium');if(p)p.innerHTML=podiumHTML();const a=document.getElementById('awards');if(a)a.innerHTML=awardsHTML();if(T.settings.play!=='coop'||T.coopWon)setTimeout(()=>{if(T.phase==='end'){if(showOn())fireworks(12000);else confetti()}},showOn()?4900:1900)}
   if((T.phase==='bingo'&&T.bingo&&T.bingo.sub==='win')||(T.phase==='battle'&&T.battle&&T.battle.sub==='champ'))setTimeout(confetti,T.phase==='battle'?1900:0);
 }
 function chipsHTML(){const cm=curMode();return [...T.units.values()].filter(u=>unitOnline(u)||!u.out).map(u=>{const d=doneState(u);const off=!unitOnline(u);
@@ -3139,7 +3296,8 @@ function renderTV(){if(MODE!=='tv')return;LANG=T.settings.lang;const app=$('#app
   if(window.JONB)try{JONB.chip(!T.unlocked||['lobby','boot','error'].includes(T.phase))}catch(e){}
   if(!T.unlocked){if(T.probing)return;if(tvKey!=='unlock'+LANG){tvKey='unlock'+LANG;app.innerHTML=unlockHTML();const b=$('#unlockBtn');if(b&&b.focus)b.focus()}return}
   const cm=curMode();
-  const key=[T.phase,T.round,T.segRound,T.ev?T.ev.idx:'',T.quick?T.quick.i+T.quick.sub:'',T.bingo?T.bingo.i+T.bingo.sub:'',T.buzz?T.buzz.by:'',T.fake?T.fake.sub:'',T.herd?T.herd.playing:'',T.vibe?T.vibe.sub:'',
+  lights();eraSet();
+  const key=[T.phase,!!T.opening,T.round,T.segRound,T.ev?T.ev.idx:'',T.quick?T.quick.i+T.quick.sub:'',T.bingo?T.bingo.i+T.bingo.sub:'',T.buzz?T.buzz.by:'',T.fake?T.fake.sub:'',T.herd?T.herd.playing:'',T.vibe?T.vibe.sub:'',
     T.battle?T.battle.sub+T.battle.duel+T.battle.side:'',T.board?T.board.sub+T.board.turn+(T.board.msg?T.board.msg.txt:''):'',T.esc&&T.phase==='escape'?T.esc.i+T.esc.sub+T.esc.wrong.length+(T.esc.done?'d':'')+T.esc.playing+(T.esc.hint?JSON.stringify(T.esc.hint):''):'',T.who&&cm==='who'?T.who.votes.size:'',!!T.practice,T.pot?[T.pot.sub,T.pot.holder,T.pot.qi,T.pot.wrong.length,T.pot.bombs,[...T.pot.lives.values()].join('')].join(','):'',T.snd&&cm==='snd'?T.snd.sub+T.snd.subs.size+'v'+T.snd.votes.size+'/'+T.snd.playing+(T.snd.order?T.snd.order.length:''):'',T.scn?T.scn.playing+'/'+T.scn.heard:'',T.ord?T.ord.playing:'',T.tm?T.tm.i:'',T.settings.mode,cm,T.settings.play,LANG,['error','boot'].includes(T.phase)?T.msg:'',T.phase==='deal'&&T.anchor?'a':''].join('|');
   if(key!==tvKey){tvKey=key;let h;try{h=tvScreen()}catch(e){console.warn('tvScreen',e);tvKey='';h=`<div class="tv col"><div class="big-center">${vinylHTML('♪',true,'5s')}</div></div>`}if(T.practice&&['round','reveal','loading','deal'].includes(T.phase))h=`<div class="pracban">🧪 ${t('practiceBan')}</div>`+h;app.innerHTML=h;afterTV()}
   tvUpdate()}
@@ -3392,7 +3550,7 @@ function doJoin(){
   try{history.replaceState(null,'','?r='+P.code)}catch(e){}
   P.connecting=true;P.status='';renderPhone();wake();phoneConnect(true);
 }
-function phKey(v){const a=v.ans||{};let k=[v.phase,v.round,v.me.host,v.lang,v.mode,v.play,v.unit&&v.unit.out,v.ev?v.ev.i:''].join('|');
+function phKey(v){const a=v.ans||{};let k=[v.phase,v.round,v.me.host,v.lang,v.mode,v.play,!!v.opening,v.unit&&v.unit.out,v.ev?v.ev.i:''].join('|');
   if(v.esc){const E=v.esc;k+='|'+E.i+E.sub+E.wrong.length+(E.done?'d'+E.won:'')+(E.hint?JSON.stringify(E.hint):'')+E.playing}
   if(v.phase==='round'&&v.who)k+='|w'+v.who.my;
   if(v.pot){const Q=v.pot;k+='|pot'+Q.sub+Q.holder+Q.qi+Q.wrong.length+(Q.lock>0)+Q.lives.map(x=>x.n).join('')}
@@ -3605,7 +3763,7 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
   case 'segintro':if(v.tour)return W(tourCityPhone(v));return W(`<div class="hero"><div class="em">${modeEm(v.mode)}</div><p>🎪 ${t('partN',{i:v.ev.i+1,n:v.ev.n})}</p><h2>${t('m_'+v.mode)}</h2></div><div class="sec"><p>${t('md_'+v.mode)}</p></div>${H?`<button class="btn big" data-act="next" style="margin-top:auto">${t('startPart')}</button>`:''}`);
   case 'deal':if(v.anchor)return W(`<div class="hero"><div class="em">↕️</div><h2>${t('startCard')}</h2><p>${t('hlExplain')}</p></div><div class="tcard big" style="--c:${decCol(v.anchor.year)}"><b>${v.anchor.year}</b><span>${esc(v.anchor.title)}<br><small>${esc(v.anchor.artist)}</small></span></div>`);
     return W(`<div class="hero"><div class="em">🃏</div><h2>${t('yourStart')}</h2><p>${t('yourStartSub')}</p></div><div id="mytl" class="tl"></div>`);
-  case 'loading':case 'bingoload':case 'battleload':return W(`<div class="hero"><div class="em">${v.phase==='bingoload'?'🎱':v.phase==='battleload'?'🥊':'🎵'}</div><h2>${v.phase==='bingoload'?t('makingCards'):v.phase==='battleload'?t('makingBracket'):t('searching')}</h2><p>${t('listenTv')}</p></div>`);
+  case 'loading':if(v.opening)return W(`<div class="hero"><div class="em">🎬</div><h2>${t('openPhone')}</h2></div>`);case 'bingoload':case 'battleload':return W(`<div class="hero"><div class="em">${v.phase==='bingoload'?'🎱':v.phase==='battleload'?'🥊':'🎵'}</div><h2>${v.phase==='bingoload'?t('makingCards'):v.phase==='battleload'?t('makingBracket'):t('searching')}</h2><p>${t('listenTv')}</p></div>`);
   case 'round':return W(roundPhone(v));
   case 'battle':return W(battlePhone(v));
   case 'reveal':{const r=v.res||{},s=v.song,m=v.mode;let verdict='',extra='';
@@ -3688,7 +3846,7 @@ function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const 
   ['mix','pack','live'].forEach(id=>{const e=document.getElementById('p'+id);if(e)e.hidden=s.src!==id});
   set('sgen',`<button class="tg all" data-act="gall" data-v="1">✔ ${t('allOn')}</button><button class="tg all" data-act="gall" data-v="0">✖ ${t('allOff')}</button>`+GENRES.map(k=>`<button class="tg ${s.genres.includes(k)?'on':''}" data-act="g" data-v="${k}">${t('g_'+k)}</button>`).join(''));
   set('sdec',`<button class="tg all" data-act="dall" data-v="1">✔ ${t('allOn')}</button><button class="tg all" data-act="dall" data-v="0">✖ ${t('allOff')}</button>`+DECADES.map(d=>`<button class="tg ${s.decades.includes(d)?'on':''}" data-act="d" data-v="${d}">${decLabel(d)}</button>`).join(''));
-  set('spack',PACKS.map(([id,em])=>`<button class="pack ${s.pack===id?'on':''}" data-act="set" data-k="pack" data-v="${id}"><span>${em}</span><div>${t('pk_'+id)}<small>${t('pkd_'+id)}</small></div></button>`).join(''));
+  set('spack',PACK_GROUPS.map(([g,ids])=>`<h4 class="packh">${t(g)}</h4>`+ids.map(id=>[id,(PACKS.find(p=>p[0]===id)||[])[1]]).map(([id,em])=>`<button class="pack ${s.pack===id?'on':''}" data-act="set" data-k="pack" data-v="${id}"><span>${em}</span><div>${t('pk_'+id)}<small>${t('pkd_'+id)} · ${packCount(id)}</small></div></button>`).join('')).join(''));
   set('linfo',v.live?`<div class="row" style="margin-bottom:8px"><span style="flex:1">🎧 <b>${esc(v.live.name)}</b> (${v.live.n})</span><button class="btn ghost" data-act="lclear">✕</button></div>`:'');
   set('lsug',t('liveSugg').split('|').map(q=>`<button class="tg" data-act="lsug" data-v="${esc(q)}">${esc(q)}</button>`).join(''));
   set('lres',(v.liveStatus?`<p>${esc(v.liveStatus)}</p>`:'')+(v.liveResults||[]).map(r=>`<button class="lr" data-act="lload" data-v="${esc(r.id)}">${r.pic?`<img src="${esc(r.pic)}" alt="">`:''}<div>${esc(r.title)}<small>${r.artist?'👤 '+t('artistNight'):r.n+' '+t('songsWord')}</small></div></button>`).join(''));
@@ -3714,7 +3872,7 @@ function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const 
   set('srep',v.rep?`<span style="flex:1">🚩 ${t('repN',{n:v.rep})}</span><button class="tg" data-act="replist">${t('repView')}</button>`:'');
   set('sheard',v.heard?`<span style="flex:1">${t('heardN',{h:v.heard,n:v.pool})}</span><button class="tg" data-act="resetHeard">🔄 ${t('resetHeard')}</button>`:'');
   set('pman',v.players.map(p=>{const tm=TEAMS.find(x=>x[0]===p.team);const me=p.id===v.me.id;return `<div class="prow ${p.online?'':'off'}" style="--c:${p.color}"><span class="e">${p.emoji}</span><span class="n">${esc(p.name)}${p.host?' 👑':''}${me?' <small>('+t('you')+')</small>':''}${p.online?'':' 📵'}</span>${s.play==='teams'?`<button class="tg team ${tm?'on':''}" style="--c:${tm?tm[1]:'#888'}" data-act="pteam" data-v="${p.id}">${tm?tm[2]:'❔'}</button>`:''}${me?'':`<button class="tg" data-act="mkhost" data-v="${p.id}" ${p.online?'':'disabled'}>👑</button><button class="tg kick ${P.kickArm===p.id?'armed':''}" data-act="pkick" data-v="${p.id}">${P.kickArm===p.id?t('kickSure'):'✖'}</button>`}</div>`}).join(''));
-  set('svoice',`<button class="tg ${s.voice?'on':''}" data-act="tog" data-v="voice">${s.voice?'🔊':'🔇'} ${t('announcer')}</button><button class="tg ${s.crowd?'on':''}" data-act="tog" data-v="crowd">${s.crowd?'👏':'🔇'} ${t('crowdSounds')}</button><button class="tg ${s.mascot?'on':''}" data-act="tog" data-v="mascot">💿 ${t('mascotLbl')}</button>`);
+  set('svoice',`<button class="tg ${s.voice?'on':''}" data-act="tog" data-v="voice">${s.voice?'🔊':'🔇'} ${t('announcer')}</button><button class="tg ${s.crowd?'on':''}" data-act="tog" data-v="crowd">${s.crowd?'👏':'🔇'} ${t('crowdSounds')}</button><button class="tg ${s.show!==false?'on':''}" data-act="tog" data-v="show">🎆 ${t('showLbl')}</button><button class="tg ${s.mascot?'on':''}" data-act="tog" data-v="mascot">💿 ${t('mascotLbl')}</button>`);
   set('svol',[1,2,3,4,5].map(n=>`<button class="tg ${(s.vol||5)===n?'on':''}" data-act="set" data-k="vol" data-v="${n}">${'▮'.repeat(n)}</button>`).join(''));
   const n=v.pool;const need=m==='bingo'?(s.bingo===4?28:16):m==='battle'?s.battleSize+2:m==='evening'?12:8;const few3=(m==='snd'||m==='who')&&v.players.filter(p=>p.online).length<3;set('poolinfo',s.src==='mix'&&!s.genres.length?'⚠️ '+t('pickGenre'):s.src==='mix'&&!s.decades.length?'⚠️ '+t('pickDecade'):s.src==='live'&&!v.live?'⚠️ '+t('liveNone'):n<need?'⚠️ '+t('poolN',{n}):few3?'⚠️ '+t('sndNeed3'):(NEED3.includes(m)&&v.players.filter(p=>p.online).length<3)?'⚠️ '+t('best3',{m:t('m_'+m)}):'');
  const sb=document.getElementById('startBtn');if(sb)sb.disabled=n<need||few3;
