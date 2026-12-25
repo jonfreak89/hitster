@@ -3,7 +3,7 @@
    De liedjes (songs.js) komen meteen uit de cache; op de achtergrond wordt de nieuwste versie opgehaald. */
 const CACHE='draaitafel-v1';
 const STATIC=/^https:\/\/(unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
-const LOCAL=['songs.js','jonb.js'];
+const LOCAL=['songs.js','festivals.js','jonb.js'];
 const isLocal=url=>url.origin===self.location.origin&&LOCAL.some(f=>url.pathname.endsWith('/'+f));
 const tell=async()=>{const cl=await self.clients.matchAll({type:'window'});cl.forEach(x=>x.postMessage({t:'dt-update'}))};
 self.addEventListener('install',e=>{self.skipWaiting();

@@ -25,6 +25,7 @@
 })();
 </script>
 <script src="songs.js"></script>
+<script src="festivals.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -892,6 +893,42 @@ body.sus .reveal .rv-side>:not(.tvtop){opacity:0}
 .reel p{position:absolute;left:0;right:0;text-align:center;bottom:0;margin:0;font-size:2vh;font-weight:700;opacity:.85}
 .packh{grid-column:1/-1;margin:10px 0 0;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){#era .ed{animation:none!important}}
+/* ===== FESTIVAL ===== */
+#fest{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s}
+body.fest #fest{opacity:1}
+#fest .sky{position:absolute;inset:0;opacity:0;transition:opacity 4s}
+#fest .s0{background:linear-gradient(180deg,#123f73 0,#1f5f8f 55%,#3b6f6a 100%)}
+#fest .s1{background:linear-gradient(180deg,#26356e 0,#7a4a5c 60%,#a4602f 100%)}
+#fest .s2{background:linear-gradient(180deg,#1a1547 0,#6b1f56 55%,#a5352f 100%)}
+#fest .s3{background:radial-gradient(.3vh .3vh at 12% 18%,#fff,transparent),radial-gradient(.25vh .25vh at 31% 9%,#fff,transparent),radial-gradient(.3vh .3vh at 58% 14%,#fff,transparent),radial-gradient(.25vh .25vh at 76% 7%,#fff,transparent),radial-gradient(.3vh .3vh at 90% 22%,#fff,transparent),linear-gradient(180deg,#05061a 0,#141033 60%,#2b1240 100%)}
+#fest[data-sky="0"] .s0,#fest[data-sky="1"] .s1,#fest[data-sky="2"] .s2,#fest[data-sky="3"] .s3{opacity:1}
+#fest .flags{position:absolute;left:0;right:0;top:0;height:5vh;background:conic-gradient(from 330deg at 50% 100%,var(--fa) 60deg,transparent 0) 0 0/8vh 5vh repeat-x,conic-gradient(from 330deg at 50% 100%,var(--fb) 60deg,transparent 0) 4vh 0/8vh 3.6vh repeat-x;opacity:.55}
+#fest .crowd{position:absolute;left:-4vw;right:-4vw;bottom:-1vh;height:15vh;background-repeat:repeat-x;background-size:auto 100%;background-position:0 100%;opacity:.8;animation:fhop 1.1s ease-in-out infinite alternate}
+#fest .crowd.b{bottom:2vh;height:12vh;opacity:.4;background-position:9vh 100%;animation-duration:1.4s;animation-delay:-.5s}
+@keyframes fhop{to{transform:translateY(1.1vh)}}
+@media (prefers-reduced-motion:reduce){#fest .crowd{animation:none}}
+.festpill{overflow:hidden;text-overflow:ellipsis;min-width:0;background:linear-gradient(90deg,var(--fa,#e11d48),var(--fb,#f59e0b));color:#fff;border:0;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.rv-card .fstg{margin-top:1vh;font:800 2vh var(--bd);color:#8a2be2}
+.poster{width:min(86vw,150vh);max-height:66vh;box-sizing:border-box;padding:2.6vh 3vh;border-radius:2vh;background:linear-gradient(160deg,color-mix(in srgb,var(--fa) 82%,#000),color-mix(in srgb,var(--fa) 30%,#0b0618) 55%,color-mix(in srgb,var(--fb) 60%,#120812));box-shadow:0 3vh 9vh rgba(0,0,0,.6),inset 0 0 0 .5vh rgba(255,255,255,.16);color:#fff;text-align:center;overflow:hidden;animation:pop .7s 1.4s cubic-bezier(.3,1.4,.5,1) both}
+.poster .pt{font:900 8vh/1 var(--hd);margin:0;letter-spacing:-.02em;text-shadow:0 .5vh 0 rgba(0,0,0,.35)}
+.poster .pwhere{font-size:2vh;font-weight:800;opacity:.9;margin:.8vh 0 1.4vh}
+.poster .pcols{display:grid;grid-template-columns:repeat(var(--pc,3),1fr);gap:1.2vh 3vh}
+.poster .st{animation:pop .5s both}
+.poster .st h4{margin:0 0 .5vh;font:800 1.7vh var(--bd);text-transform:uppercase;letter-spacing:.12em;color:#fff;background:rgba(0,0,0,.35);display:inline-block;padding:.4vh 1.6vh;border-radius:9vh}
+.poster .st p{margin:0;font-weight:800;font-size:2vh;line-height:1.3}
+.poster .st.main{grid-column:1/-1}.poster .st.main p{font-size:2.5vh}
+.poster .st .h1{font:900 3.6vh/1.15 var(--hd);display:block}.poster .st.main .h1{font-size:4.6vh}
+.poster s{text-decoration:none;white-space:nowrap}.poster i{font-style:normal;opacity:.5;margin:0 .5em}
+:root[data-theme=arcade] .poster .pt{font-size:5vh}:root[data-theme=arcade] .poster .st.main .h1{font-size:2.8vh}:root[data-theme=arcade] .poster .st .h1{font-size:2vh}
+.opening.fop{gap:2.2vh}.opening.fop .cm{font-size:2vh}.opening.fop .cm span{width:9vh;height:9vh;font-size:5.4vh}.opening.fop .cast{gap:1.4vh 2.4vh}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs.t4 button{font-size:.76rem;padding:8px 2px;line-height:1.25}.tabs.t4 button span{display:block;font-size:1.25rem}
+.festban{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;border:0;border-radius:16px;padding:13px 14px;margin:0 0 12px;text-align:left;color:#fff;background:linear-gradient(110deg,#be123c,#7c3aed 60%,#0e7490);font:700 .95rem var(--bd)}
+.festban>span{font-size:1.9rem}.festban b{display:block;font-size:1.02rem}.festban small{display:block;font-weight:600;opacity:.92;font-size:.76rem;margin-top:2px}.festban em{margin-left:auto;font-style:normal;font-size:1.3rem}
+.faff{border-radius:16px;padding:16px 14px;margin-top:12px;color:#fff;text-align:center;background:linear-gradient(165deg,color-mix(in srgb,var(--fa) 78%,#000),color-mix(in srgb,var(--fa) 26%,#0b0618) 50%,color-mix(in srgb,var(--fb) 48%,#120812))}
+.faff h3{margin:0;font:900 1.6rem/1.1 var(--hd);color:#fff}.faff .fp{margin:4px 0 0;font-size:.8rem;font-weight:700;opacity:.92}
+.faff h5{margin:14px 0 5px;font:800 .7rem var(--bd);letter-spacing:.1em;text-transform:uppercase;color:#fff}.faff h5::before,.faff h5::after{content:' ★ ';opacity:.6}
+.faff p.fp,.faff p.fn,.faff p.fb{color:#fff}.faff p.fb{margin:0;font-weight:800;font-size:.92rem;line-height:1.5}.faff .fb s,.faff .fb u{text-decoration:none;white-space:nowrap}.faff .fb u{font-weight:500;opacity:.62;font-size:.84em}.faff .fb i{font-style:normal;opacity:.45;margin:0 .35em}
+.faff .fn{margin:14px 0 0;font-size:.75rem;opacity:.85}
 </style>
 </head>
 <body>
@@ -899,6 +936,7 @@ body.sus .reveal .rv-side>:not(.tvtop){opacity:0}
 <script>try{if(window.JONB)JONB.arrive('music')}catch(e){}</script>
 <div id="bg"><i></i><i></i><i></i></div>
 <div id="era"><div class="ed"></div><div class="el"></div></div>
+<div id="fest"><div class="sky s0"></div><div class="sky s1"></div><div class="sky s2"></div><div class="sky s3"></div><div class="flags"></div><div class="crowd b"></div><div class="crowd"></div></div>
 <div id="lights"><b></b><b></b><b></b><b></b><u></u></div>
 <div id="banner"></div>
 <div id="app"></div>
@@ -1625,6 +1663,15 @@ newVersion:"A new version is available. Reload the page when the game is over.",
 practiceLbl:"Practice round",practiceOn:"Practice round first",practiceTip:"The first round doesn't count, so everyone learns the buttons.",practiceBan:"Practice round · doesn't count",practiceOver:"That was the practice round! Now it's for real.",
 hmTime:"Time per round",hmRounds:"Number of rounds",hmPlayers:"Manage players",hmStop:"Stop now and show results",hmStopSure:"Sure? Tap again",hmNewName:"New name"}};
 Object.assign(I18N.nl,I18N_ADD16.nl);Object.assign(I18N.vl,I18N_ADD16.nl,I18N_ADD16.vl);Object.assign(I18N.en,I18N_ADD16.en);
+/* ---------- festival ---------- */
+const I18N_FEST={nl:{srcFest:"Festival",festBanT:"Speel op een festival",festBanS:"Kies Graspop, Werchter, Pukkelpop… en een jaar",festOnS:"Kies nu je spelvorm. Alles speelt op dit festival.",festPick:"Welk festival?",festYear:"Welk jaar?",festRnd:"Verras me",
+festCount:"{b} bands en {n} nummers in het spel",festFade:"Lichte namen staan op de affiche, maar hebben nog geen nummers in het spel.",festThin:"Van dit jaar heb ik enkel de grote namen, zonder podia.",festThinS:"Van dit jaar heb ik enkel de grote namen.",festOff:"Van het festival gaan",
+festOwn:"{m} gebruikt eigen nummers. Kies een andere spelvorm voor festivalmuziek.",festAt:"Speelde op: {s}",festBill:"Stond op de affiche",festSub:"Welkom op {f}!",festEnd:"Jullie {f}: {b} bands gezien, {n} nummers gehoord",festBands:"{b} bands"},
+vl:{festOnS:"Kies nu uw spelvorm. Alles speelt op dit festival.",festRnd:"Verras mij"},
+en:{srcFest:"Festival",festBanT:"Play at a festival",festBanS:"Pick Graspop, Werchter, Pukkelpop… and a year",festOnS:"Now pick your game mode. Everything plays at this festival.",festPick:"Which festival?",festYear:"Which year?",festRnd:"Surprise me",
+festCount:"{b} bands and {n} songs in the game",festFade:"Faded names were on the bill but have no songs in the game yet.",festThin:"For this year I only have the big names, without stages.",festThinS:"For this year I only have the big names.",festOff:"Leave the festival",
+festOwn:"{m} uses its own songs. Pick another mode for festival music.",festAt:"Played on: {s}",festBill:"Was on the bill",festSub:"Welcome to {f}!",festEnd:"Your {f}: saw {b} bands, heard {n} songs",festBands:"{b} bands"}};
+Object.assign(I18N.nl,I18N_FEST.nl);Object.assign(I18N.vl,I18N_FEST.nl,I18N_FEST.vl);Object.assign(I18N.en,I18N_FEST.en);
 
 /* =========================================================
    DRAAITAFEL v3 — muziekquiz: TV = speelbord, telefoons = controllers
@@ -1672,6 +1719,28 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''
 const toks=s=>norm(s).split(' ').filter(Boolean);
 const overlap=(a,b)=>{const A=toks(a),B=new Set(toks(b));return A.length?A.filter(x=>B.has(x)).length/A.length:0};
 const firstArtist=a=>String(a||'').split(/ & | and | feat\.? | ft\.? | x |, /i)[0];
+/* ---------- festivals (affiches in festivals.js) ---------- */
+const FESTS=[['gmm','🤘','Graspop','Dessel','#c81e3a','#f59e0b'],['rw','🎸','Rock Werchter','Werchter','#0b7fb8','#eab308'],['pkp','🎪','Pukkelpop','Kiewit, Hasselt','#d6246e','#f97316'],['dl','🔥','Download','Donington, Engeland','#b91c1c','#6d28d9'],['woa','🐂','Wacken','Wacken, Duitsland','#a16207','#dc2626'],['pp','🌷','Pinkpop','Landgraaf, Nederland','#db2777','#7c3aed']];
+const FEST={};if(typeof FEST_RAW!=='undefined')FEST_RAW.trim().split('\n').forEach(l=>{const [id,y,...st]=l.split('|');(FEST[id]=FEST[id]||{})[+y]=st.map(x=>{const i=x.indexOf('=');return {name:x.slice(0,i),bands:x.slice(i+1).split(';').filter(Boolean).map(b=>{const [n,m]=b.split('~');return {n,m:actNorm(m||n)}})}})});
+const FEST_OK=Object.keys(FEST).length>0;
+function actNorm(a){return norm(a).replace(/^the /,'')}
+const festMeta=id=>FESTS.find(f=>f[0]===id)||FESTS[0];
+const festYears=id=>Object.keys(FEST[id]||{}).map(Number).sort((a,b)=>b-a);
+const festName=s=>festMeta(s.fest)[2]+' '+s.festYear;
+/* bestaat dat jaar niet op dit festival, neem dan het dichtstbijzijnde */
+function festFix(s){if(!FEST[s.fest])s.fest='gmm';const ys=festYears(s.fest);if(ys.length&&!ys.includes(+s.festYear))s.festYear=ys.slice().sort((a,b)=>Math.abs(a-s.festYear)-Math.abs(b-s.festYear))[0];return s}
+let ACTS=null;const FESTC={};
+/* alles over één editie: podia, bands die meespelen en hun nummers (enkel wat toen al uit was) */
+function festOf(id,y){const k=id+y;if(FESTC[k])return FESTC[k];
+  if(!ACTS){ACTS=new Map();SONGS.forEach(q=>{new Set([q.artist,...q.artist.split(/ & | feat\.? | x |, /i)].map(actNorm)).forEach(a=>{if(!ACTS.has(a))ACTS.set(a,[]);ACTS.get(a).push(q)})})}
+  const E={stages:[],songs:[],act:new Map(),bands:0,named:true};
+  ((FEST[id]||{})[y]||[]).forEach((st,si)=>{if(!st.name)E.named=false;const o={name:st.name,bands:st.bands.map((b,bi)=>{const L=(ACTS.get(b.m)||[]).filter(q=>q.year<=y);let n=0;L.forEach(q=>{if(!E.act.has(q.key)){E.act.set(q.key,{band:b.n,stage:st.name,w:(bi<3?4:bi<7?3:2)*(si?1:1.3)});E.songs.push(q)}n++});if(n)E.bands++;return {n:b.n,on:n>0}})};E.stages.push(o)});
+  return FESTC[k]=E}
+/* eerst een band, dan pas een nummer: zo krijgt niet elke avond Iron Maiden de helft van de tijd. Headliners komen vaker. */
+function festPick(c){const s=T.settings,E=festOf(s.fest,s.festYear),G=new Map();c.forEach(q=>{const a=E.act.get(q.key);if(!a)return;if(!G.has(a.band))G.set(a.band,{w:a.w,l:[]});G.get(a.band).l.push(q)});if(!G.size)return rnd(c);
+  T.festLast=T.festLast||[];let L=[...G.entries()];const f=L.filter(([b])=>!T.festLast.includes(b));if(f.length)L=f;
+  let x=Math.random()*L.reduce((a,e)=>a+e[1].w,0),pick=L[L.length-1];for(const e of L){x-=e[1].w;if(x<=0){pick=e;break}}
+  T.festLast.push(pick[0]);while(T.festLast.length>Math.min(10,Math.floor(G.size/2)))T.festLast.shift();return rnd(pick[1].l)}
 const songKey=(t,a)=>norm(t)+'|'+norm(firstArtist(a));
 const decade=y=>Math.floor(y/10)*10;
 const decLabel=d=>"'"+String(d).slice(2,4)+'s';
@@ -1793,7 +1862,7 @@ async function resolveTrack(song){
    TV — spelleiding
    ========================================================= */
 const T={code:null,peer:null,players:new Map(),units:new Map(),phase:'boot',msg:'',unlocked:false,joinUrl:'',
-  settings:{mode:'hitster',play:'solo',teams:2,src:'mix',genres:GENRES.filter(g=>!'mvqc'.includes(g)),decades:DECADES.slice(),pack:'t',target:10,rounds:10,time:30,quick:4,bingo:4,
+  settings:{mode:'hitster',play:'solo',teams:2,src:'mix',genres:GENRES.filter(g=>!'mvqc'.includes(g)),decades:DECADES.slice(),pack:'t',fest:'gmm',festYear:2008,target:10,rounds:10,time:30,quick:4,bingo:4,
     theme:'neon',lang:defLang(),voice:true,crowd:true,show:true,lives:0,double:0,evModes:['year','herd','fake','chip','battle'],evRounds:3,battleSize:8,fame:'mix',boardLen:30,boardModes:['year','hl','chip','buzz','herd','fake','cover','order','type','tm'],textSize:'M',mascot:true,vol:5,spice:'family',sndVar:'jury',sndMe:false,escMin:6},
   live:null,liveStatus:'',liveResults:null,used:new Set(),round:0,segRound:0,sinceQuick:0,cur:null,roundStart:0,deadline:0,bonusQ:null,quick:null,qTimer:null,
   anchor:null,buzz:null,buzzWin:null,board:null,pre:null,paused:null,qFn:null,qAt:0,locked:new Set(),bingo:null,fake:null,herd:null,vibe:null,chip:null,snip:null,ord:null,tm:null,battle:null,ev:null,
@@ -1886,6 +1955,7 @@ function speak(txt){if(MODE!=='tv'||!T.settings.voice||!T.unlocked||!txt||!windo
 
 /* ---------- bronnen ---------- */
 function srcSongs(){const s=T.settings;if(s.src==='live')return T.live?T.live.songs:[];
+  if(s.src==='fest')return festOf(s.fest,s.festYear).songs;
   if(s.src==='pack')return packSongs(s.pack);
   if(isTour()){const G=tourGenres();const L=SONGS.filter(x=>[...x.tags].some(c=>G.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year))));const cg=tourCityGenre();if(cg){const f=L.filter(x=>x.tags.includes(cg));if(f.length>=12)return f}return L}
   return SONGS.filter(x=>[...x.tags].some(c=>s.genres.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year))))}
@@ -1901,11 +1971,12 @@ function heardCount(){const pm=playedMap();return pool().filter(s=>pm[s.key]).le
 function drawSong(L){const p=L||pool();const held=new Set();T.units.forEach(u=>u.timeline.forEach(c=>held.add(c.key)));
   let c=p.filter(s=>!T.used.has(s.key)&&!held.has(s.key));if(!c.length){T.used.clear();c=p.filter(s=>!held.has(s.key))}
   if(!c.length)return null;
-  const pm=playedMap();const fresh=c.filter(s=>!pm[s.key]);if(fresh.length>=Math.min(6,c.length))c=fresh;else c=c.slice().sort((a,b)=>(pm[a.key]||0)-(pm[b.key]||0)).slice(0,Math.max(6,Math.ceil(c.length*.3)));const s=rnd(c);T.used.add(s.key);return s}
+  const pm=playedMap();const fresh=c.filter(s=>!pm[s.key]);if(fresh.length>=Math.min(6,c.length))c=fresh;else c=c.slice().sort((a,b)=>(pm[a.key]||0)-(pm[b.key]||0)).slice(0,Math.max(6,Math.ceil(c.length*.3)));const s=T.settings.src==='fest'?festPick(c):rnd(c);T.used.add(s.key);return s}
 function mergeSong(s,d){if(!s.year&&d.year)s.year=d.year;const o=Object.assign({},s,{preview:d.preview,cover:d.cover||s.cover,link:d.link,year:s.year||d.year||null});if(o.preview){urlSong.set(baseUrl(o.preview),o);measureLoud(o)}return o}
 /* bekendheid: Deezer-populariteit (0–1.000.000) */
 const FAME_THR={hits:500000,mix:150000,all:0};
-const fameThr=()=>FAME_THR[T.settings.fame]||0;
+/* op een festival staan ook bands die niemand als 'hit' meetelt: daar ligt de lat lager */
+const fameThr=()=>(FAME_THR[T.settings.fame]||0)*(T.settings.src==='fest'?.6:1);
 const famous=d=>{const th=fameThr();return !th||d.rank==null||d.rank>=th};
 async function getPlayableSong(needY,L){let net=0,fb=null;const tries=fameThr()>=500000?22:16;for(let i=0;i<tries;i++){const s=drawSong(L);if(!s)break;let d=null;
   try{d=await resolveTrack(s)}catch(e){if(++net>=3)throw e;continue}
@@ -1973,7 +2044,7 @@ async function startGame(){
   clearTimeout(T.qTimer);T.pre=null;T.paused=null;T.board=null;T.practice=null;T.practiceDone=false;T.used.clear();T.round=0;T.segRound=0;T.sinceQuick=0;T.anchor=null;T.cur=null;T.awards=null;T.coopWon=null;T.record=null;T.bingo=null;T.battle=null;T.buzz=null;T.buzzWin=null;T.liveStatus='';T.ratings=new Map();T.hitflop=null;
   T.players.forEach(p=>{p.st=newStats()});T.wishes=new Map();T.log=[];T.lead=null;T.susTill=0;T.holdTill=0;banQ=[];
   buildUnits();sfx('start');crowd('clap');
-  if(showOn()&&T.unlocked){T.tour=null;T.ev=null;T.snd=null;T.esc=null;T.pot=null;T.phase='loading';T.opening=true;sync();setTimeout(()=>{if(T.opening)crowd('drum')},300);setTimeout(()=>{if(T.opening){crowd('cheer');speak(t('openSub'))}},2100);sched(openDone,openMs());return}
+  if(showOn()&&T.unlocked){T.tour=null;T.ev=null;T.snd=null;T.esc=null;T.pot=null;T.phase='loading';T.opening=true;sync();setTimeout(()=>{if(T.opening)crowd('drum')},300);setTimeout(()=>{if(T.opening){crowd('cheer');speak(s.src==='fest'?t('festSub',{f:festName(s)}):t('openSub'))}},2100);sched(openDone,openMs());return}
   startShow();
 }
 function openDone(){if(!T.opening)return;clearTimeout(T.qTimer);T.opening=false;startShow()}
@@ -2068,7 +2139,20 @@ function lightsTick(ts){if(!ltOn)return;requestAnimationFrame(lightsTick);const 
   const dk=document.querySelector('.stage .deck');if(dk)dk.style.transform='scale('+(1+ltV*.05).toFixed(3)+')'}
 function lights(){const on=showOn()&&!T.lite&&['round','reveal','quick','bingo','battle','end','potato'].includes(T.phase);document.body.classList.toggle('lit',on);
   if(on&&!ltOn){ltOn=true;ltLast=performance.now();ltN=ltSlow=0;requestAnimationFrame(lightsTick)}else if(!on)ltOn=false}
-function eraSet(){const e=document.getElementById('era');if(!e)return;const y=T.phase==='reveal'&&T.cur&&T.cur.year,on=!!(showOn()&&y&&!(T.susTill&&now()<T.susTill));
+/* het festivalterrein: de zon zakt naarmate het spel vordert */
+const CROWD="url(\"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100'><g fill='#05030d' stroke='#05030d' stroke-width='7' stroke-linecap='round'><circle cx='20' cy='62' r='11'/><path d='M2 100Q20 66 38 100zM9 80L4 42M31 80L38 44' /><circle cx='68' cy='72' r='11'/><path d='M50 104Q68 76 86 104z'/><circle cx='112' cy='58' r='11'/><path d='M94 100Q112 62 130 100zM123 76L134 32'/><circle cx='160' cy='70' r='11'/><path d='M142 104Q160 74 178 104zM150 86L140 50'/><circle cx='205' cy='60' r='11'/><path d='M187 100Q205 64 223 100zM195 78L186 40M216 78L226 38'/><circle cx='252' cy='74' r='11'/><path d='M234 104Q252 78 270 104z'/><circle cx='288' cy='66' r='11'/><path d='M270 102Q288 70 306 102z'/></g></svg>")+"\")";
+function festScene(){const e=document.getElementById('fest');if(!e)return;const s=T.settings,on=FEST_OK&&s.src==='fest'&&showOn();document.body.classList.toggle('fest',on);if(!on)return;const f=festMeta(s.fest);const R=document.documentElement.style;R.setProperty('--fa',f[4]);R.setProperty('--fb',f[5]);
+  if(!e.dataset.c){e.dataset.c=1;e.querySelectorAll('.crowd').forEach(x=>x.style.backgroundImage=CROWD)}
+  let q=0;if(T.phase==='end')q=1;else if(!['lobby','boot','error'].includes(T.phase)&&!T.opening){const m=segRounds();q=m>1&&m<100?(T.segRound-1)/(m-1):Math.min(1,(T.log||[]).length/12)}
+  e.dataset.sky=q<.25?0:q<.5?1:q<.75?2:3}
+const festAct=c=>T.settings.src==='fest'&&c?festOf(T.settings.fest,T.settings.festYear).act.get(c.key):null;
+const FEST_MULTI=['order','herd','tm','scene','snd','who','film','esc','bingo','battle','vibe'];
+function festPill(){const s=T.settings;if(s.src!=='fest'||['film','scene','esc'].includes(curMode()))return '';const a=['round','reveal'].includes(T.phase)&&!FEST_MULTI.includes(curMode())?festAct(T.cur):null;const f=festMeta(s.fest);return `<div class="pill festpill" style="--fa:${f[4]};--fb:${f[5]}">${f[1]} ${esc(f[2])} ${s.festYear}${a&&a.stage?' · '+esc(a.stage):''}</div>`}
+function festLine(c){const a=festAct(c);return a?`<div class="fstg">🎪 ${a.stage?t('festAt',{s:esc(a.stage)}):t('festBill')}</div>`:''}
+/* de affiche op tv */
+function posterHTML(){const s=T.settings,f=festMeta(s.fest),E=festOf(s.fest,s.festYear);const st=E.stages.filter(x=>x.bands.length);const rest=st.length-1;const lim=[st.length>1?11:19,rest>3?5:7];
+  return `<div class="poster" style="--fa:${f[4]};--fb:${f[5]};--pc:${Math.min(4,Math.max(1,rest))}"><h1 class="pt" style="animation:none">${esc(f[2])} ${s.festYear}</h1><div class="pwhere">📍 ${esc(f[3])}</div><div class="pcols">${st.slice(0,5).map((x,i)=>{const L=x.bands.slice(0,lim[i?1:0]).map(b=>`<s>${esc(b.n)}</s>`);return `<div class="st ${i?'':'main'}" style="animation-delay:${(1.9+i*.35).toFixed(2)}s">${x.name?`<h4>${esc(x.name)}</h4>`:''}<p><span class="h1">${L.slice(0,i?1:3).join(' <i>·</i> ')}</span>${L.slice(i?1:3).join(' <i>·</i> ')}</p></div>`}).join('')}</div></div>`}
+function eraSet(){festScene();const e=document.getElementById('era');if(!e)return;const y=T.phase==='reveal'&&T.settings.src!=='fest'&&T.cur&&T.cur.year,on=!!(showOn()&&y&&!(T.susTill&&now()<T.susTill));
   if(on){const d=Math.max(1950,Math.min(2020,decade(y)));if(e.dataset.d!==String(d)){e.dataset.d=d;e.querySelector('.el').textContent=t('era',{d:d<2000?String(d).slice(2):d})}}
   document.body.classList.toggle('era',on)}
 /* het jaartal rolt eerst; de uitslag (tv én telefoons) komt als het stilstaat */
@@ -2091,9 +2175,10 @@ function roundNews(){if(T.practice||T.settings.play==='coop')return;const us=[..
 function logSong(){const c=T.cur;if(!c||T.practice||!T.log)return;if(!T.log.some(x=>x.key===c.key))T.log.push({key:c.key,title:c.title,artist:c.artist,year:c.year,cover:c.cover||null})}
 function reelHTML(){const L=(T.log||[]);if(!showOn()||L.length<4)return '';const ys=L.map(x=>x.year).filter(Boolean);const dc={};ys.forEach(y=>{const d=decade(y);dc[d]=(dc[d]||0)+1});const d=+(Object.entries(dc).sort((a,b)=>b[1]-a[1])[0]||[0])[0];
   const one=L.slice(-40).map(c=>`<div class="rc">${c.cover?`<img src="${esc(c.cover)}" alt="" onerror="this.outerHTML='<i></i>'">`:'<i></i>'}<div><b>${esc(c.title)}</b><small>${esc(c.artist).slice(0,40)}${c.year?' · '+c.year:''}</small></div></div>`).join('');const reps=Math.max(1,Math.ceil(9/Math.min(40,L.length)));const half=one.repeat(reps);
-  return `<div class="reel" style="--rt:${Math.max(24,Math.min(40,L.length)*reps*3.2)}s"><div class="rl">${half}${half}</div><p>💿 ${esc(t('reelSum',{n:L.length,a:Math.min(...ys),b:Math.max(...ys),d:t('era',{d:d<2000?String(d).slice(2):d}).toLowerCase()}))}</p></div>`}
-const openMs=()=>Math.min(9000,4600+[...T.players.values()].filter(p=>p.online).length*260);
+  return `<div class="reel" style="--rt:${Math.max(24,Math.min(40,L.length)*reps*3.2)}s"><div class="rl">${half}${half}</div><p>${T.settings.src==='fest'?'🎪 '+esc(t('festEnd',{f:festName(T.settings),b:new Set(L.map(x=>(festAct(x)||{}).band).filter(Boolean)).size,n:L.length})):'💿 '+esc(t('reelSum',{n:L.length,a:Math.min(...ys),b:Math.max(...ys),d:t('era',{d:d<2000?String(d).slice(2):d}).toLowerCase()}))}</p></div>`}
+const openMs=()=>T.settings.src==='fest'?Math.min(11500,8200+[...T.players.values()].filter(p=>p.online).length*220):Math.min(9000,4600+[...T.players.values()].filter(p=>p.online).length*260);
 function openingHTML(){const ps=[...T.players.values()].filter(p=>p.online);const s=T.settings;
+  if(s.src==='fest')return `<div class="tv opening fop"><div class="cur1"></div><div class="cur2"></div>${posterHTML()}<div class="cast">${ps.slice(0,14).map((p,i)=>{const u=unitOf(p);return `<div class="cm" style="--c:${(u&&u.color)||p.color};animation-delay:${(3.8+i*.2).toFixed(2)}s"><span>${p.emoji}</span>${esc(p.name)}</div>`}).join('')}</div></div>`;
   return `<div class="tv opening ${ps.length>8?'many':''}"><div class="cur1"></div><div class="cur2"></div><h1>${modeEm(s.mode)} ${t('m_'+s.mode)}</h1><div class="osub">${t('openSub')}</div><div class="cast">${ps.map((p,i)=>{const u=unitOf(p);return `<div class="cm" style="--c:${(u&&u.color)||p.color};animation-delay:${(2.5+i*.26).toFixed(2)}s"><span>${p.emoji}</span>${esc(p.name)}</div>`}).join('')}</div></div>`}
 function fireworks(ms){const c=$('#confetti');if(!c||!c.getContext||!showOn()||T.lite)return confetti();const x=c.getContext('2d');if(!x)return;const W=c.width=Math.min(1280,innerWidth),H=c.height=Math.round(W*innerHeight/innerWidth);c.style.width='100vw';c.style.height='100vh';
   const cols=['#ff3d9a','#22d3ee','#ffd23f','#3ee08f','#a78bfa','#ffffff'];let ps=[],next=0;const t0=now();let last=t0;
@@ -2377,7 +2462,8 @@ function applySettings(n){if(!n||typeof n!=='object')return;const s=T.settings;
   if(MODES.some(m=>m[0]===n.mode))s.mode=n.mode;
   if(['solo','teams','coop'].includes(n.play))s.play=n.play;
   if([2,3,4].includes(+n.teams))s.teams=+n.teams;
-  if(['mix','pack','live'].includes(n.src))s.src=n.src;
+  if(['mix','pack','live'].includes(n.src)||(n.src==='fest'&&FEST_OK))s.src=n.src;
+  if(n.fest||n.festYear){if(FEST[n.fest])s.fest=n.fest;if(+n.festYear)s.festYear=+n.festYear;if(FEST_OK)festFix(s)}
   if(Array.isArray(n.genres))s.genres=n.genres.filter(x=>GENRES.includes(x));
   if(Array.isArray(n.decades))s.decades=n.decades.map(Number).filter(x=>DECADES.includes(x));
   if(Array.isArray(n.evModes))s.evModes=EV_MODES.filter(x=>n.evModes.includes(x));
@@ -3102,8 +3188,9 @@ function tvHead(extra=''){const s=T.settings,cm=curMode();
   const left=cardMode()?`🃏 ${t('round',{n:T.segRound})}`:`${modeEm(cm)} ${t('m_'+cm)}`;
   const goal=isBoard()?t('boardGoal',{n:T.settings.boardLen}):cardMode()?t('firstTo',{n:s.target}):cm==='bingo'?t('bingoGoal'):cm==='battle'?stageName():t('roundsOf',{n:T.segRound,m:segRounds()});
   const x2=mult()>1?'<div class="pill x2">×2</div>':'';
-  return `<header class="tvtop">${evLabel()}<div class="pill">${left}</div>${x2}<div class="goal">${goal}</div>${s.play==='coop'?'<div class="lives" id="lives"></div>':''}${extra}</header>`}
+  return `<header class="tvtop">${evLabel()}<div class="pill">${left}</div>${festPill()}${x2}<div class="goal">${goal}</div>${s.play==='coop'?'<div class="lives" id="lives"></div>':''}${extra}</header>`}
 function srcLabel(){const s=T.settings;if(s.src==='live')return T.live?'🎧 <b>'+esc(T.live.name)+'</b>':'🎧 '+t('liveNone');
+  if(s.src==='fest'){const f=festMeta(s.fest),E=festOf(s.fest,s.festYear);return f[1]+' <b>'+esc(f[2])+' '+s.festYear+'</b> · '+t('festBands',{b:E.bands})}
   if(s.src==='pack'){const p=PACKS.find(x=>x[0]===s.pack)||PACKS[0];return p[1]+' <b>'+t('pk_'+p[0])+'</b>'}
   return '🎵 <b>'+s.genres.map(g=>t('g_'+g)).join(', ')+'</b><br>📅 <b>'+s.decades.map(decLabel).join('  ')+'</b>'}
 function setSummary(){const s=T.settings;
@@ -3209,7 +3296,7 @@ function revealScreen(){const s=T.settings,cm=curMode(),c=T.cur;let extra='';
       return `<div class="frow ${o.real?'real':''}" style="animation-delay:${(.3+i*.25).toFixed(2)}s"><span class="ltr L${i%4}">${'ABCDEF'[i]}</span><span class="ft">${esc(o.text)}</span><span class="fa">${o.real?'✅ '+t('realTitle'):o.bot?'🤖':au.map(u=>u.emoji+' '+esc(uName(u))).join(', ')}</span><span class="fv">${vs.map(u=>u.emoji).join('')}</span></div>`}).join('')}</div>`;
   if(cm==='herd'&&T.herd){const H=T.herd;const mx=Math.max(1,...H.counts);extra=`<div class="bonusline">🐑 ${esc(tList('herdQs')[H.q])}</div><div class="hbars">${H.songs.map((sg,i)=>`<div class="hbar ${i===H.win?'win':''}"><span class="ltr L${i}">${'ABCD'[i]}</span><span class="ht">${esc(sg.title)}</span><span class="hb"><i style="width:${H.counts[i]/mx*100}%"></i></span><b>${[...H.votes.entries()].filter(([,v])=>v.i===i).map(([uid])=>(T.units.get(uid)||{}).emoji||'').join('')||'0'}</b></div>`).join('')}</div><div class="bonusline">${H.win>=0?t('herdWin'):t('herdTie')}</div>`}
   if(cm==='vibe'&&T.vibe){const V=T.vibe;const sc=tList('vibeScales')[V.scale].split('/');const marks=[...T.units.values()].filter(u=>u.res&&u.res.pos!=null).map(u=>({pos:u.res.pos,color:u.color,emoji:u.emoji}));extra=scaleHTML(sc,V.target,marks)+`<div class="bonusline">🎧 ${t('vibeDj',{n:'<b>'+esc(pName(V.dj))+'</b>'})}</div>`}
-  return `<div class="tv reveal"><div class="rv-card">${coverHTML(c)}<div class="year">${c.year||'♪'}</div><div class="ttl">${esc(c.title)}</div><div class="art">${esc(c.artist)}</div></div>
+  return `<div class="tv reveal"><div class="rv-card">${coverHTML(c)}<div class="year">${c.year||'♪'}</div><div class="ttl">${esc(c.title)}</div><div class="art">${esc(c.artist)}</div>${festLine(c)}</div>
     <div class="rv-side">${tvHead()}<h2>${t('howDid')}</h2>${extra}${['fake','herd','snd','who'].includes(cm)?'':'<div id="results" class="res"></div>'}<div id="scores" class="scores"></div><div class="hint">${t('hostNext')} · ⭐ ${t('rateHint')}</div></div></div>`}
 function battleScreen(){const B=T.battle;const head=tvHead(['predict','duel'].includes(B.sub)?timerSVG():'');
   if(B.sub==='predict')return `<div class="tv col">${head}<div class="center"><h1 class="wintitle sm">🥊 ${t('battlePredict')}</h1><div class="sub">${t('battlePredictSub')}</div></div><div class="bgrid8 n${B.size}">${B.songs.map((c,i)=>songTile(c,'',i+1)).join('')}</div><footer id="chips" class="chips"></footer></div>`;
@@ -3620,7 +3707,7 @@ function scalePhone(sc,target,id){return `<div class="pscale"><div class="psbar"
 function hostLobby(){return `<div class="wiz"><div id="wsteps" class="wsteps"></div><div id="tvwarn"></div>
   <div class="wpane" data-step="1"><h2 class="wtitle">${t('wiz1T')}</h2>
     <div class="presets"><span>⚡ ${t('presetsLbl')}</span>${[['party','🎉'],['family','👨‍👩‍👧'],['expert','🧠'],['short','⏱️'],['random','🎲']].map(([k,e])=>`<button class="tg" data-act="preset" data-v="${k}">${e} ${t('pre_'+k)}</button>`).join('')}</div>
-    <div id="smode" class="modegrid compact"></div>
+    <div id="sfestb"></div><div id="smode" class="modegrid compact"></div>
     <div class="sec modeinfo"><div id="sminfo"></div><div id="sev"></div><div id="srules"></div></div>
     <div class="sec" id="secTour" hidden><h3>🎸 ${t('tourPickG')}</h3><p class="small">${t('tourPickTip')}</p><div id="stgen" class="chipset"></div><div id="stband" class="small"></div></div>
     <div class="sec"><h3>${t('howPlay')}</h3><div id="splay" class="chipset"></div><div id="steams" class="chipset"></div></div></div>
@@ -3628,6 +3715,7 @@ function hostLobby(){return `<div class="wiz"><div id="wsteps" class="wsteps"></
     <div class="sec"><div id="stabs" class="tabs"></div>
     <div id="pmix"><h4>${t('genres')}</h4><div id="sgen" class="chipset"></div><h4>${t('decades')}</h4><div id="sdec" class="chipset"></div></div>
     <div id="ppack"><div id="spack" class="packgrid"></div></div>
+    <div id="pfest"><div id="sfest"></div></div>
     <div id="plive"><div id="linfo"></div><button class="btn cyan" data-act="lchart" style="width:100%">🔥 ${t('liveChart')}</button>
       <div class="row" style="margin-top:8px"><input id="lq" placeholder="${t('liveSearchPh')}" autocomplete="off" enterkeyhint="search"><button class="btn cyan" data-act="lsearch">🔍</button></div>
       <div id="lsug" class="chipset" style="margin-top:8px"></div><h4>📈 ${t('dzCharts')}</h4><div id="lgen" class="chipset"></div><div id="lrec"></div><div id="lres" class="lres" style="margin-top:8px"></div><p class="small" style="margin-top:6px">${t('liveNote')}</p></div></div>
@@ -3646,7 +3734,7 @@ function wizShow(v){const st=P.step||1;document.querySelectorAll('.wpane').forEa
   if(wm){wm.hidden=st!==1||!s;if(s&&st===1){const few=NEED3.includes(s.mode)&&v.players&&v.players.filter(p=>p.online).length<3;wm.innerHTML=`<span>${modeEm(s.mode)}</span><div><b>${t('m_'+s.mode)} <i>⚙︎</i></b>${few?`<small class="w3">⚠️ ${t('best3',{m:t('m_'+s.mode)})}</small>`:`<small>${t('md_'+s.mode)}</small>`}</div>`}}
   if(pi)pi.hidden=st===1;
   if(!s)return;const e=document.getElementById('wsteps');if(!e)return;
-  const sum=[`${modeEm(s.mode)} ${t('m_'+s.mode)}`,`🎵 ${s.src==='live'?(v.live?esc(v.live.name):'—'):v.pool}`,`👥 ${v.players.length}`];
+  const sum=[`${modeEm(s.mode)} ${t('m_'+s.mode)}`,`${s.src==='fest'?festMeta(s.fest)[1]+' '+esc(festName(s)):'🎵 '}${s.src==='fest'?'':s.src==='live'?(v.live?esc(v.live.name):'—'):v.pool}`,`👥 ${v.players.length}`];
   e.innerHTML=[1,2,3].map(n=>`<button class="wst ${n===st?'on':''} ${n<st?'done':''}" data-act="wstep" data-v="${n}"><i>${n<st?'✓':n}</i><b>${t('wStep'+n)}</b><small>${sum[n-1]}</small></button>`).join('')}
 function setStep(n){P.step=Math.max(1,Math.min(3,n));wizShow(P.v);try{window.scrollTo(0,0)}catch(e){}send({t:'hstep',n:P.step})}
 function guestLobby(v){return `<div class="hero"><div class="em">${v.me.emoji}</div><h2>${t('inGame')}</h2><p>${t('waitLeader')}</p></div><div class="sec"><div id="lobsum"></div></div><div class="sec" id="secTour" hidden><h3>🎸 ${t('tourPickG')}</h3><p class="small">${t('tourPickTip')}</p><div id="stgen" class="chipset"></div><div id="stband" class="small"></div></div>
@@ -3814,8 +3902,18 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
     return W(`<div class="hero"><div class="em">${v.play==='coop'?(v.coopWon?'🏆':'💔'):w?w.emoji:'🏆'}</div><h2>${title}</h2></div>${rec}${v.tour&&v.tour.breakup?`<div class="tnews-ph lead"><small>📰 ${esc(v.tour.band)}</small><b>${esc(v.tour.breakup)}</b></div>`:''}<div id="rank"></div>${hfh}${FAV.all().length?`<div class="sec"><h3>❤️ ${t('favTonight')}</h3>${FAV.tonight().map(x=>FAV.row(x)).join('')||`<p class="small">${t('favTip')}</p>`}<button class="btn ghost" data-act="favs">❤️ ${t('favTitle')} (${FAV.all().length})</button></div>`:''}<h3>${t('awardsT')}</h3><div id="awl" style="display:flex;flex-direction:column;gap:8px"></div>${`<button class="btn big cyan" data-act="share">📤 ${t('share')}</button>`+sndBar()+nextBtn(t('again'))}`)}
   case 'error':return W(`<div class="hero"><div class="em">😵</div><h2>${t('oops')}</h2><p>${esc(v.msg)}</p></div>${H?`<button class="btn big" data-act="next">${t('tryAgain')}</button><button class="btn ghost big" data-act="lobby">${t('backStart')}</button>`:''}`);
   }return W('')}
-function localPool(s){if(s.src==='pack')return SONGS.filter(x=>[...s.pack].some(c=>x.tags.includes(c))).length;if(s.src==='live')return P.v&&P.v.live?P.v.live.n:0;return SONGS.filter(x=>[...x.tags].some(c=>s.genres.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year)))).length}
+function localPool(s){if(s.src==='fest')return festOf(s.fest,s.festYear).songs.length;if(s.src==='pack')return SONGS.filter(x=>[...s.pack].some(c=>x.tags.includes(c))).length;if(s.src==='live')return P.v&&P.v.live?P.v.live.n:0;return SONGS.filter(x=>[...x.tags].some(c=>s.genres.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year)))).length}
 const MODE_GROUPS=[['guess','🎯',['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','esc']],['film','🎬',['film','scene']],['party','🎉',['fake','herd','vibe','snd','who','potato']],['coop','🤝',['escape']],['long','🏆',['evening','tour','board','bingo','battle']]];
+/* festival kiezen op de telefoon: festival, jaar en de affiche */
+function festPicker(s,set){const s2=festFix(Object.assign({},s)),f=festMeta(s2.fest),on=s.src==='fest';
+  set('sfestb',on?`<button class="festban" data-act="festgo"><span>${f[1]}</span><div><b>${esc(f[2])} ${s2.festYear}</b><small>${t('festOnS')}</small></div><em>✎</em></button>`:`<button class="festban" data-act="festgo"><span>🎪</span><div><b>${t('festBanT')}</b><small>${t('festBanS')}</small></div><em>›</em></button>`);
+  if(!on)return set('sfest','');
+  const E=festOf(s2.fest,s2.festYear);
+  set('sfest',`<h4>${t('festPick')}</h4><div class="packgrid">${FESTS.filter(x=>FEST[x[0]]).map(x=>`<button class="pack ${s2.fest===x[0]?'on':''}" data-act="set" data-k="fest" data-v="${x[0]}"><span>${x[1]}</span><div>${esc(x[2])}<small>${esc(x[3])}</small></div></button>`).join('')}</div>
+    <h4>${t('festYear')}</h4><div class="chipset">${festYears(s2.fest).map(y=>`<button class="tg ${s2.festYear===y?'on':''}" data-act="set" data-k="festYear" data-v="${y}">${y}</button>`).join('')}<button class="tg" data-act="festrnd">🎲 ${t('festRnd')}</button></div>
+    ${['film','scene','esc'].includes(s.mode)?`<p class="small">⚠️ ${t('festOwn',{m:t('m_'+s.mode)})}</p>`:''}
+    <div class="faff" style="--fa:${f[4]};--fb:${f[5]}"><h3>${esc(f[2])} ${s2.festYear}</h3><p class="fp">🎤 ${t('festCount',{b:E.bands,n:E.songs.length})}</p>${E.stages.map(x=>`${x.name?`<h5>${esc(x.name)}</h5>`:'<h5>'+esc(f[3])+'</h5>'}<p class="fb">${x.bands.map(b=>b.on?`<s>${esc(b.n)}</s>`:`<u>${esc(b.n)}</u>`).join(' <i>·</i> ')}</p>`).join('')}<p class="fn">${E.stages.some(x=>x.bands.some(b=>!b.on))?t('festFade'):''} ${E.named?'':t('festThin')}</p></div>
+    <button class="btn ghost" data-act="src" data-v="mix" style="width:100%;margin-top:12px">✕ ${t('festOff')}</button>`)}
 function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const k=JSON.stringify(v.wishes||{})+v.myWish+LANG;if(wg.dataset.k!==k){wg.dataset.k=k;wg.innerHTML=MODES.map(([id,em])=>`<button class="tg ${v.myWish===id?'on':''}" data-act="wish" data-v="${id}">${em} ${t('m_'+id)}${v.wishes&&v.wishes[id]?' · '+v.wishes[id]:''}</button>`).join('')}}}const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};const s=v.settings;
   const teamsOn=(s?s.play:v.play)==='teams';const nT=s?s.teams:v.teams||2;
   const st=document.getElementById('secTeam');if(st)st.hidden=!teamsOn;
@@ -3842,8 +3940,9 @@ function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const 
   if(soloOnly)set('splay',`<p class="small" style="width:100%">🙋 ${t(s.mode==='who'?'whoSoloOnly':s.mode==='snd'?'sndSoloOnly':'potSoloOnly')}</p>`);else
   set('splay',['solo','teams','coop'].map(id=>`<button class="tg ${s.play===id?'on':''}" data-act="set" data-k="play" data-v="${id}" ${id==='coop'&&noCoop?'disabled':''}>${{solo:'🙋',teams:'👥',coop:'🤝'}[id]} ${t(id)}</button>`).join('')+(noCoop?`<p class="small" style="width:100%">${t('coopNA')}</p>`:s.play==='coop'?`<p class="small" style="width:100%">${t('coopTip')}</p>`:''));
   set('steams',s.play==='teams'&&!soloOnly&&!coopOnly?[2,3,4].map(n=>`<button class="tg ${s.teams===n?'on':''}" data-act="set" data-k="teams" data-v="${n}">${t('nTeams',{n})}</button>`).join('')+`<button class="tg" data-act="shuffle">🔀 ${t('shuffleTeams')}</button>`:'');
-  set('stabs',[['mix','🎚️ '+t('srcMix')],['pack','🎁 '+t('srcPack')],['live','🎧 '+t('srcLive')]].map(([id,l])=>`<button class="${s.src===id?'on':''}" data-act="src" data-v="${id}">${l}</button>`).join(''));
-  ['mix','pack','live'].forEach(id=>{const e=document.getElementById('p'+id);if(e)e.hidden=s.src!==id});
+  set('stabs',[['mix','🎚️ '+t('srcMix')],['pack','🎁 '+t('srcPack')],['fest','🎪 '+t('srcFest')],['live','🎧 '+t('srcLive')]].filter(x=>x[0]!=='fest'||FEST_OK).map(([id,l])=>`<button class="${s.src===id?'on':''}" data-act="src" data-v="${id}"><span>${l.split(' ')[0]}</span>${l.split(' ').slice(1).join(' ')}</button>`).join(''));{const e=document.getElementById('stabs');if(e)e.classList.add('t4')}
+  if(FEST_OK)festPicker(s,set);
+  ['mix','pack','fest','live'].forEach(id=>{const e=document.getElementById('p'+id);if(e)e.hidden=s.src!==id});
   set('sgen',`<button class="tg all" data-act="gall" data-v="1">✔ ${t('allOn')}</button><button class="tg all" data-act="gall" data-v="0">✖ ${t('allOff')}</button>`+GENRES.map(k=>`<button class="tg ${s.genres.includes(k)?'on':''}" data-act="g" data-v="${k}">${t('g_'+k)}</button>`).join(''));
   set('sdec',`<button class="tg all" data-act="dall" data-v="1">✔ ${t('allOn')}</button><button class="tg all" data-act="dall" data-v="0">✖ ${t('allOff')}</button>`+DECADES.map(d=>`<button class="tg ${s.decades.includes(d)?'on':''}" data-act="d" data-v="${d}">${decLabel(d)}</button>`).join(''));
   set('spack',PACK_GROUPS.map(([g,ids])=>`<h4 class="packh">${t(g)}</h4>`+ids.map(id=>[id,(PACKS.find(p=>p[0]===id)||[])[1]]).map(([id,em])=>`<button class="pack ${s.pack===id?'on':''}" data-act="set" data-k="pack" data-v="${id}"><span>${em}</span><div>${t('pk_'+id)}<small>${t('pkd_'+id)} · ${packCount(id)}</small></div></button>`).join('')).join(''));
@@ -3962,9 +4061,11 @@ function phoneClick(e){keepAwake();const b=e.target.closest&&e.target.closest('[
   case 'rescue':send({t:'rescue'});b.disabled=true;return;
   case 'team':send({t:'team',team:b.dataset.v});v.me.team=b.dataset.v;phUpdate(v);return;
   case 'shuffle':send({t:'shuffle'});return;
-  case 'set':{if(!v||!v.settings)return;const s=S();const k=b.dataset.k;const raw=b.dataset.v;s[k]=/^\d+$/.test(raw)?+raw:raw;if(s.play==='coop'&&!COOP_OK.includes(s.mode))s.play='solo';if(k==='mode'&&raw==='bingo'&&s.time>30)s.time=20;if(k==='mode'&&raw!=='bingo'&&s.time<20)s.time=30;pushSettings(s);return}
+  case 'set':{if(!v||!v.settings)return;const s=S();const k=b.dataset.k;const raw=b.dataset.v;s[k]=/^\d+$/.test(raw)?+raw:raw;if(k==='fest')festFix(s);if(s.play==='coop'&&!COOP_OK.includes(s.mode))s.play='solo';if(k==='mode'&&raw==='bingo'&&s.time>30)s.time=20;if(k==='mode'&&raw!=='bingo'&&s.time<20)s.time=30;pushSettings(s);return}
   case 'ev':{if(!v||!v.settings)return;const s=S();const e=new Set(s.evModes);e.has(b.dataset.v)?e.delete(b.dataset.v):e.add(b.dataset.v);s.evModes=EV_MODES.filter(x=>e.has(x));pushSettings(s);return}
   case 'evall':{if(!v||!v.settings)return;const s=S();s.evModes=b.dataset.v==='1'?EV_MODES.slice():[];pushSettings(s);return}
+  case 'festgo':{if(!v||!v.settings)return;const s=S();if(s.src!=='fest'){s.src='fest';festFix(s);pushSettings(s)}setStep(2);return}
+  case 'festrnd':{if(!v||!v.settings)return;const s=S();const L=[];Object.keys(FEST).forEach(id=>festYears(id).forEach(y=>{if(!(id===s.fest&&y===s.festYear)&&festOf(id,y).songs.length>=30)L.push([id,y])}));const x=rnd(L);s.fest=x[0];s.festYear=x[1];pushSettings(s);return}
   case 'src':{if(!v||!v.settings)return;const s=S();s.src=b.dataset.v;pushSettings(s);return}
   case 'gall':{if(!v||!v.settings)return;const s=S();s.genres=b.dataset.v==='1'?GENRES.slice():[];pushSettings(s);return}
   case 'dall':{if(!v||!v.settings)return;const s=S();s.decades=b.dataset.v==='1'?DECADES.slice():[];pushSettings(s);return}
