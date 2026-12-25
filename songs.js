@@ -1957,6 +1957,7 @@ Nice Boys|Rose Tattoo|1978|r
 Last Caress|Misfits|1978|P
 Only You Can Rock Me|UFO|1978|r
 New York Groove|Ace Frehley|1978|r
+Rat Trap|The Boomtown Rats|1978|r
 A Message to You Rudy|The Specials|1979|i
 After the Love Has Gone|Earth, Wind & Fire|1979|s
 Ain't No Stoppin' Us Now|McFadden & Whitehead|1979|s
@@ -2101,6 +2102,7 @@ Moonraker|Shirley Bassey|1979|f|Moonraker
 On My Radio|The Selecter|1979|r
 Up the Junction|Squeeze|1979|r
 Cool for Cats|Squeeze|1979|r
+I Don't Like Mondays|The Boomtown Rats|1979|r
 'n Vriend|André Hazes|1980|n
 747 (Strangers in the Night)|Saxon|1980|mw
 9 to 5|Dolly Parton|1980|pfc|9 to 5
@@ -2245,6 +2247,7 @@ Pay to Cum|Bad Brains|1980|P
 Armed and Ready|Michael Schenker Group|1980|r
 Into the Arena|Michael Schenker Group|1980|r
 Kill the Poor|Dead Kennedys|1980|P
+Someone's Looking at You|The Boomtown Rats|1980|r
 32 jaar (Sinds 1 dag of 2)|Doe Maar|1981|n
 Ai No Corrida|Quincy Jones|1981|s
 Angel of the Morning|Juice Newton|1981|c
@@ -2884,6 +2887,7 @@ Heavy Metal Breakdown|Grave Digger|1984|m
 Eighties|Killing Joke|1984|r
 The Old Man Down the Road|John Fogerty|1984|r
 Die, Die My Darling|Misfits|1984|P
+Almost Paradise|Mike Reno & Ann Wilson|1984|pf
 (I'll Never Be) Maria Magdalena|Sandra|1985|p
 19|Paul Hardcastle|1985|do
 3e sexe|Indochine|1985|q
@@ -3204,6 +3208,7 @@ Curse the Gods|Destruction|1986|m
 We Gotta Know|Cro-Mags|1986|P
 Hard Times|Cro-Mags|1986|P
 I Against I|Bad Brains|1986|P
+(Empty) Tankard|Tankard|1986|mx
 (I've Had) The Time of My Life|Bill Medley & Jennifer Warnes|1987|f|Dirty Dancing
 Alone|Heart|1987|rw
 Always on My Mind|Pet Shop Boys|1987|p
@@ -3359,6 +3364,8 @@ In Union We Stand|Overkill|1987|m
 Fuck You|Overkill|1987|m
 Love Removal Machine|The Cult|1987|r
 Lil' Devil|The Cult|1987|r
+Me Against the World|Lizzy Borden|1987|m
+Killing Technology|Voivod|1987|m
 ...And Justice for All|Metallica|1988|mw
 A Groovy Kind of Love|Phil Collins|1988|pa
 A Little Respect|Erasure|1988|p
@@ -3530,6 +3537,7 @@ Fisherman's Blues|The Waterboys|1988|r
 Surf Nicaragua|Sacred Reich|1988|m
 I Hate Myself for Loving You|Joan Jett & the Blackhearts|1988|r
 Stigmata|Ministry|1988|m
+Conquistadores|Running Wild|1988|m
 Verliefd op Chris Lomme|De Kreuners|1989|nb
 18 and Life|Skid Row|1989|rwm
 Agent Orange|Sodom|1989|mw
@@ -3701,6 +3709,10 @@ Eye Know|De La Soul|1989|h
 Fire Woman|The Cult|1989|r
 Edie (Ciao Baby)|The Cult|1989|r
 Ausgebombt|Sodom|1989|m
+Dead, Jail or Rock 'n' Roll|Michael Monroe|1989|r
+Bad to the Bone|Running Wild|1989|m
+Just Like Heaven|Dinosaur Jr.|1989|i
+Waterfall|The Stone Roses|1989|i
 21st Century (Digital Boy)|Bad Religion|1990|Prw
 A Little Time|The Beautiful South|1990|p
 A Touch of Evil|Judas Priest|1990|mw
@@ -3868,6 +3880,7 @@ The American Way|Sacred Reich|1990|m
 Beg to Differ|Prong|1990|m
 Come Together|Primal Scream|1990|i
 Get the Funk Out|Extreme|1990|r
+Sick of You|GWAR|1990|mx
 (Everything I Do) I Do It for You|Bryan Adams|1991|pfarw|Robin Hood: Prince of Thieves
 2 Legit 2 Quit|MC Hammer|1991|h
 3 a.m. Eternal|The KLF|1991|d
@@ -4057,6 +4070,7 @@ A Roller Skating Jam Named Saturdays|De La Soul|1991|h
 Daddy, Brother, Lover, Little Boy|Mr. Big|1991|r
 Green-Tinted Sixties Mind|Mr. Big|1991|r
 Tommy the Cat|Primus|1991|r
+Little Big Horn|Running Wild|1991|m
 A Whole New World|Brad Kane & Lea Salonga|1992|fgaW|Aladdin
 A Whole New World|Peabo Bryson & Regina Belle|1992|Wfga|Aladdin
 Achy Breaky Heart|Billy Ray Cyrus|1992|pocx
@@ -4236,6 +4250,9 @@ Bob|NOFX|1992|P
 Chainsaw Charlie (Murders in the New Morgue)|W.A.S.P.|1992|m
 The Idol|W.A.S.P.|1992|m
 Just One Fix|Ministry|1992|m
+You're Invited (But Your Friend Can't Come)|Vince Neil|1992|m
+Neighbor|Ugly Kid Joe|1992|r
+Sugar Kane|Sonic Youth|1992|i
 (I Can't Help) Falling in Love with You|UB40|1993|l
 Again|Janet Jackson|1993|pa
 Ain't Nothing to It|Def Dames Dope|1993|hb
@@ -4405,6 +4422,7 @@ Matando Güeros|Brujeria|1993|m
 Set the World on Fire|Annihilator|1993|m
 Honey Bucket|Melvins|1993|r
 Buried Dreams|Carcass|1993|m
+The Truth|Clawfinger|1993|m
 5 Minutes Alone|Pantera|1994|m
 A Tout le Monde|Megadeth|1994|m
 All I Wanna Do|Sheryl Crow|1994|p
@@ -4576,6 +4594,11 @@ King of the Kill|Annihilator|1994|m
 Mother Head's Family Reunion|Richie Kotzen|1994|r
 Snap Your Fingers, Snap Your Neck|Prong|1994|m
 Don't Call Me White|NOFX|1994|P
+No Fronts|Dog Eat Dog|1994|h
+Who's the King|Dog Eat Dog|1994|h
+Tomorrow|Silverchair|1994|r
+Feel the Pain|Dinosaur Jr.|1994|i
+Love Spreads|The Stone Roses|1994|i
 7 Words|Deftones|1995|m
 A Cruel Angel's Thesis|Yoko Takahashi|1995|vG
 Ademnood|Linda, Roos & Jessica|1995|n
@@ -4742,6 +4765,9 @@ Juke Joint Jezebel|KMFDM|1995|m
 Survival of the Fittest|Mobb Deep|1995|h
 Future Breed Machine|Meshuggah|1995|m
 Wynona's Big Brown Beaver|Primus|1995|r
+Do What I Say|Clawfinger|1995|m
+Hey Man Nice Shot|Filter|1995|m
+Same Old Story|Pennywise|1995|P
 's Nachts na tweeën|Van Dik Hout|1996|n
 15 miljoen mensen|Fluitsma & Van Tijn|1996|n
 18 til I Die|Bryan Adams|1996|r
@@ -4898,6 +4924,8 @@ Popular|Nada Surf|1996|i
 Scooby Snacks|Fun Lovin' Criminals|1996|h
 The Fun Lovin' Criminal|Fun Lovin' Criminals|1996|h
 Speed of Light|Stratovarius|1996|m
+Higher Than the Sky|Rage|1996|m
+Isms|Dog Eat Dog|1996|h
 3AM|Matchbox Twenty|1997|r
 5,6,7,8|Steps|1997|pxy
 Als de dag van toen|Mama's Jasje|1997|nb
@@ -5036,6 +5064,9 @@ Dig Up Her Bones|Misfits|1997|P
 Megalomaniac|KMFDM|1997|m
 Not If You Were the Last Junkie on Earth|The Dandy Warhols|1997|i
 Come to Daddy|Aphex Twin|1997|d
+Sea of Lies|Symphony X|1997|m
+Society|Pennywise|1997|P
+Freak|Silverchair|1997|r
 ...Baby One More Time|Britney Spears|1998|p
 9 PM (Till I Come)|ATB|1998|du
 9PM (Till I Come)|ATB|1998|du
@@ -5199,6 +5230,8 @@ La Femme d'argent|Air|1998|d
 Pride (Times Are Changing)|Madball|1998|P
 Planets Collide|Crowbar|1998|m
 Love Unlimited|Fun Lovin' Criminals|1998|h
+Get It On|Turbonegro|1998|P
+Rabbit in Your Headlights|UNKLE & Thom Yorke|1998|i
 (sic)|Slipknot|1999|m
 (You Drive Me) Crazy|Britney Spears|1999|p
 All Star|Smash Mouth|1999|rfg|Shrek
@@ -5372,6 +5405,15 @@ Lit Up|Buckcherry|1999|r
 Saturday Night|Misfits|1999|P
 Windowlicker|Aphex Twin|1999|d
 Quiet Storm|Mobb Deep|1999|h
+Feasting on the Blood of the Insane|Six Feet Under|1999|m
+Victim of the Paranoid|Six Feet Under|1999|m
+Forever|Kamelot|1999|m
+Take a Picture|Filter|1999|r
+Brackish|Kittie|1999|m
+Charlotte|Kittie|1999|m
+Alright|Pennywise|1999|P
+Alien|Pennywise|1999|P
+Once Around the Block|Badly Drawn Boy|1999|i
 Adam's Song|blink-182|2000|rP
 Again|Lenny Kravitz|2000|r
 Aimer|Roméo & Juliette|2000|q
@@ -5762,6 +5804,11 @@ Unreal|SOiL|2001|m
 Amnésie internationale|Starflam|2001|hq
 Avril 14th|Aphex Twin|2001|d
 Loco|Fun Lovin' Criminals|2001|h
+Metal Is Forever|Primal Fear|2001|m
+Angel in Black|Primal Fear|2001|m
+Kleid aus Rosen|Subway to Sally|2001|m
+Straight to Hell|Rage|2001|mx
+Silver Screen (Shower Scene)|Felix da Housecat & Miss Kittin|2001|d
 A Dios le pido|Juanes|2002|l
 Aerials|System of a Down|2002|m
 All My Life|Foo Fighters|2002|ri
@@ -5938,6 +5985,14 @@ By the Grace of God|The Hellacopters|2002|r
 Inside of Love|Nada Surf|2002|i
 Again|Archive|2002|i
 MF from Hell|The Datsuns|2002|r
+Shut Your Mouth|Pain|2002|m
+Good for You|Above & Beyond|2002|d
+Heartbeats|The Knife|2002|d
+Southern Sun|Paul Oakenfold & Carla Werner|2002|d
+Starry Eyed Surprise|Paul Oakenfold & Shifty Shellshock|2002|d
+Ready Steady Go|Paul Oakenfold|2002|d
+Living in America|The Sounds|2002|i
+You Were Right|Badly Drawn Boy|2002|i
 21 Questions|50 Cent|2003|h
 Ab in den Süden|Buddy|2003|x
 Addicted|Simple Plan|2003|Pr
@@ -6098,6 +6153,10 @@ I Could Care Less|DevilDriver|2003|m
 Pure Imagination|Chimaira|2003|m
 We Used to Be Friends|The Dandy Warhols|2003|i
 Franco Un-American|NOFX|2003|P
+Us|Regina Spektor|2003|i
+Pass This On|The Knife|2003|d
+94 Hours|As I Lay Dying|2003|m
+Galang|M.I.A.|2003|h
 1, 2 Step|Ciara|2004|h
 1001 Arabian Nights|Ch!pz|2004|pyg
 1985|Bowling for Soup|2004|Pr
@@ -6287,6 +6346,11 @@ Decent Days and Nights|The Futureheads|2004|i
 Que Sera|Wax Tailor|2004|d
 Got It Twisted|Mobb Deep|2004|h
 Tessie|Dropkick Murphys|2004|P
+Beyond the Dark Sun|Wintersun|2004|m
+We Will Never Die|Die Apokalyptischen Reiter|2004|m
+Augen auf!|Oomph!|2004|m
+Mushaboom|Feist|2004|i
+22 Grand Job|The Rakes|2004|i
 Adagio for Strings|Tiësto|2005|d
 All About You|McFly|2005|pyP
 All These Things I Hate (Revolve Around Me)|Bullet for My Valentine|2005|m
@@ -6492,6 +6556,22 @@ Always Love|Nada Surf|2005|i
 Emily Kane|Art Brut|2005|i
 Can't Get Enough|Infadels|2005|i
 Abbesses|Birdy Nam Nam|2005|d
+Sieben|Subway to Sally|2005|m
+All My Friends Are Dead|Turbonegro|2005|P
+City of Satan|Turbonegro|2005|P
+March of Mephisto|Kamelot|2005|m
+The Haunting (Somewhere in Time)|Kamelot|2005|m
+Same Old Song|Pain|2005|m
+We're Not Gonna Fall|Hardcore Superstar|2005|m
+Mercy Me|Alkaline Trio|2005|P
+Through Struggle|As I Lay Dying|2005|m
+Road to Zion|Damian Marley & Nas|2005|h
+Everybody|Martin Solveig|2005|d
+Bucky Done Gun|M.I.A.|2005|h
+Let's Make Love and Listen to Death from Above|CSS|2005|i
+Alala|CSS|2005|i
+Got Love to Kill|Juliette and the Licks|2005|r
+I Turn My Camera On|Spoon|2005|i
 Laat de zon in je hart|Willy Sommers|2006|nbx
 '54, '74, '90, 2006|Sportfreunde Stiller|2006|jx
 A Beautiful Mine|RJD2|2006|v|Mad Men
@@ -6694,6 +6774,23 @@ Love Like Semtex|Infadels|2006|i
 Boulbi|Booba|2006|hq
 Garde la pêche|Booba|2006|hq
 Seeing Double at the Triple Rock|NOFX|2006|P
+Raise Your Fist|Angerfist|2006|d
+Fidelity|Regina Spektor|2006|i
+Samson|Regina Spektor|2006|i
+Silent Shout|The Knife|2006|d
+Moan|Trentemøller|2006|d
+Miss You|Trentemøller|2006|d
+Lazy Eye|Silversun Pickups|2006|i
+Calm Down Dearest|Jamie T|2006|i
+Sheila|Jamie T|2006|i
+Tony the Beat|The Sounds|2006|i
+Here (In Your Arms)|Hellogoodbye|2006|P
+Tamacun|Rodrigo y Gabriela|2006|i
+Ice Cream|New Young Pony Club|2006|i
+I'm Not Sorry|The Pigeon Detectives|2006|i
+Peace and Quiet|The Rifles|2006|i
+Burning|The Whitest Boy Alive|2006|i
+Golden Cage|The Whitest Boy Alive|2006|i
 1973|James Blunt|2007|p
 505|Arctic Monkeys|2007|ri
 About You Now|Sugababes|2007|py
@@ -6899,6 +6996,28 @@ Ouvrez les frontières|Tiken Jah Fakoly|2007|q
 You! Me! Dancing!|Los Campesinos!|2007|i
 Seize the Day|Wax Tailor & Charlotte Savary|2007|d
 The State of Massachusetts|Dropkick Murphys|2007|P
+Set the World on Fire (The Lie of Lies)|Symphony X|2007|m
+Becoming Insane|Infected Mushroom|2007|d
+1234|Feist|2007|i
+My Moon My Man|Feist|2007|i
+5 Years Time|Noah and the Whale|2007|i
+Momma Sed|Puscifer|2007|r
+What's Up, People?!|Maximum the Hormone|2007|m
+Composure|August Burns Red|2007|m
+Nothing Left|As I Lay Dying|2007|m
+Let Me Think About It|Ida Corr & Fedde Le Grand|2007|d
+Straight Lines|Silverchair|2007|r
+Atlas|Battles|2007|i
+The Underdog|Spoon|2007|i
+We Danced Together|The Rakes|2007|i
+Starz in Their Eyes|Just Jack|2007|p
+Men's Needs|The Cribs|2007|i
+Away from Here|The Enemy|2007|i
+We'll Live and Die in These Towns|The Enemy|2007|i
+Burn My Shadow|UNKLE & Ian Astbury|2007|i
+Take Her Back|The Pigeon Detectives|2007|i
+Same Jeans|The View|2007|i
+Mouthwash|Kate Nash|2007|p
 4 Minutes|Madonna & Justin Timberlake|2008|p
 40:1|Sabaton|2008|m
 A Milli|Lil Wayne|2008|h
@@ -7085,6 +7204,11 @@ Sorry|Buckcherry|2008|r
 Je collectionne des canards (vivants)|Ultra Vomit|2008|mxq
 See These Bones|Nada Surf|2008|i
 The Beginning of the Twist|The Futureheads|2008|i
+Labyrinth|Oomph!|2008|m
+L.E.S. Artistes|Santigold|2008|i
+Lights Out|Santigold|2008|i
+Little Bit|Lykke Li|2008|i
+Move for Me|Kaskade & deadmau5|2008|d
 1901|Phoenix|2009|i
 21 Guns|Green Day|2009|riP
 A Night Like This|Caro Emerald|2009|p
@@ -7265,6 +7389,15 @@ Good One Comin' On|Blackberry Smoke|2009|c
 Bullets|Archive|2009|i
 Controlling Crowds|Archive|2009|i
 The Parachute Ending|Birdy Nam Nam|2009|d
+Last Call for Alcohol|Hardcore Superstar|2009|m
+Who Can Say|The Horrors|2009|i
+Daniel|Bat for Lashes|2009|i
+Don't Upset the Rhythm (Go Baby Go)|Noisettes|2009|p
+Never Forget You|Noisettes|2009|p
+The Humbling River|Puscifer|2009|r
+Knas|Steve Angello|2009|d
+Sticks 'n' Stones|Jamie T|2009|i
+Good Girls Go Bad|Cobra Starship & Leighton Meester|2009|p
 A Warrior's Call|Volbeat|2010|m
 Airplanes|B.o.B|2010|h
 Alejandro|Lady Gaga|2010|p
@@ -7455,6 +7588,15 @@ Between the Lines|The Ghost Inside|2010|m
 Lemonade|CocoRosie|2010|i
 Woo Boost|Rusko|2010|d
 Sick Bubblegum|Rob Zombie|2010|m
+Geboren um zu leben|Unheilig|2010|p
+Innocence|Nero|2010|d
+I Can't Stop|Flux Pavilion|2010|d
+Rill Rill|Sleigh Bells|2010|i
+Stay|Hurts|2010|p
+Better Than Love|Hurts|2010|p
+Katy on a Mission|Katy B|2010|d
+Lights On|Katy B & Ms. Dynamite|2010|d
+Kickstarts|Example|2010|d
 Ai se eu te pego|Michel Teló|2011|lxzo
 All of the Lights|Kanye West|2011|h
 Atlas Hands|Benjamin Francis Leftwich|2011|i
@@ -7646,6 +7788,24 @@ The Look|Metronomy|2011|i
 The Bay|Metronomy|2011|i
 No Sleep|Wiz Khalifa|2011|h
 Going Out in Style|Dropkick Murphys|2011|P
+Thing Called Love|Above & Beyond & Richard Bedford|2011|d
+Dragonborn|Headhunterz|2011|d
+Promises|Nero|2011|d
+Guilt|Nero|2011|d
+Me and You|Nero|2011|d
+Still Life|The Horrors|2011|i
+Bass Cannon|Flux Pavilion|2011|d
+Come Closer|Miles Kane|2011|i
+Wildfire|SBTRKT & Little Dragon|2011|d
+L.I.F.E.G.O.E.S.O.N.|Noah and the Whale|2011|i
+No Diggity|Chet Faker|2011|i
+Pilgrim|Fink|2011|i
+I Know Places|Lykke Li|2011|i
+Medicine|Daughter|2011|i
+Changed the Way You Kiss Me|Example|2011|d
+Stay Awake|Example|2011|d
+So Much Love|Fedde Le Grand|2011|d
+What the Water Gave Me|Florence + the Machine|2011|i
 Adorn|Miguel|2012|h
 Altes Fieber|Die Toten Hosen|2012|xj
 Anastasia|Slash|2012|m
@@ -7852,6 +8012,19 @@ Engine 45|The Ghost Inside|2012|m
 On se connaît|Youssoupha & Ayna|2012|hq
 Bill Gates|Orelsan|2012|hq
 Demiurge|Meshuggah|2012|m
+Time|Wintersun|2012|m
+West Ruth Ave|The Night Flight Orchestra|2012|r
+Disparate Youth|Santigold|2012|i
+Wildest Moments|Jessie Ware|2012|s
+Laura|Bat for Lashes|2012|i
+Simone|De Kik|2012|n
+Verliefd op een plaatje|De Kik|2012|n
+Years|Alesso & Matthew Koma|2012|d
+Alive|Krewella|2012|d
+Kick Out the Epic Motherf**ker|Dada Life|2012|d
+Every Day|Eric Prydz|2012|d
+Bad Girls|M.I.A.|2012|h
+Mountain Sound|Of Monsters and Men|2012|i
 22|Taylor Swift|2013|p
 Ain't It Fun|Paramore|2013|rP
 Alcohol Is Free|Koza Mostra & Agathonas Iordanidis|2013|pe
@@ -8071,6 +8244,21 @@ Work|A$AP Ferg|2013|h
 Shabba|A$AP Ferg & A$AP Rocky|2013|h
 Says|Nils Frahm|2013|d
 Zoo|Kaaris|2013|hq
+Moonshine|Hardcore Superstar|2013|m
+All That Matters|Kölsch & Troels Abrahamsen|2013|d
+Fifteen|Blasterjaxx|2013|d
+Mystica|Blasterjaxx|2013|d
+Don't Forget Who You Are|Miles Kane|2013|i
+Drop the Game|Flume & Chet Faker|2013|d
+Pursuit|Gesaffelstein|2013|d
+Hate or Glory|Gesaffelstein|2013|d
+Miracle|Hurts|2013|p
+Under Control|Calvin Harris, Alesso & Hurts|2013|d
+If I Lose Myself (Alesso Remix)|OneRepublic|2013|d
+Live for the Night|Krewella|2013|d
+Atmosphere|Kaskade|2013|d
+City of Dreams|Dirty South & Alesso|2013|d
+Wasted Love|Steve Angello & Dougy|2013|d
 #Selfie|The Chainsmokers|2014|d
 A Sky Full of Stars|Coldplay|2014|pdi
 All About That Bass|Meghan Trainor|2014|p
@@ -8273,6 +8461,18 @@ Reservoir|Metronomy|2014|i
 Dorothy|Polo & Pan|2014|d
 Paper Trail$|Joey Bada$$|2014|h
 We Dem Boyz|Wiz Khalifa|2014|h
+Freaks|Timmy Trumpet & Savage|2014|d
+We're All We Need|Above & Beyond & Zoë Johnston|2014|d
+Say You Love Me|Jessie Ware|2014|s
+Gold|Chet Faker|2014|i
+Talk Is Cheap|Chet Faker|2014|i
+Looking Too Closely|Fink|2014|i
+Blank Space|I Prevail|2014|m
+No Rest for the Wicked|Lykke Li|2014|i
+gunshot|Lykke Li|2014|i
+Crying for No Reason|Katy B|2014|p
+Five Hours|Deorro|2014|d
+Zombie|Jamie T|2014|i
 10.000 luchtballonnen|K3|2015|nbgy
 Adventure of a Lifetime|Coldplay|2015|pi
 Ain't Nobody (Loves Me Better)|Felix Jaehn|2015|d
@@ -8478,6 +8678,14 @@ Afro Trap, Pt. 3 (Champions League)|MHD|2015|hq
 92i Veyron|Booba|2015|hq
 On verra|Nekfeu|2015|hq
 Ma dope|Nekfeu & Spri Noir|2015|hq
+Show Me Love|Sam Feldt & Kimberly Anne|2015|d
+Another Heart|Tremonti|2015|m
+Radical Change|Tremonti|2015|m
+Headlights|Robin Schulz & Ilsey|2015|d
+The Tribe|Vini Vici|2015|d
++1|Martin Solveig & Sam White|2015|d
+Opus|Eric Prydz|2015|d
+Generate|Eric Prydz|2015|d
 1944|Jamala|2016|pe
 24K Magic|Bruno Mars|2016|ps
 Ain't My Fault|Zara Larsson|2016|p
@@ -8677,6 +8885,17 @@ Virile|The Blaze|2016|d
 Tchoin|Kaaris|2016|hq
 Swang|Rae Sremmurd|2016|h
 Drag Me to Hell|Lord of the Lost|2016|m
+Oracle|Timmy Trumpet|2016|d
+Purple Noise|Boris Brejcha|2016|d
+Be Mine|Ofenbach|2016|d
+Summer on You|Sam Feldt & Lucas & Steve|2016|d
+UK|Dimension|2016|d
+i hate u, i love u|gnash & Olivia O'Brien|2016|p
+Devil Inside Me|Frank Carter & The Rattlesnakes|2016|P
+Free Tibet|Vini Vici & Hilight Tribe|2016|d
+This Girl|Kungs & Cookin' on 3 Burners|2016|d
+Don't You Know|Kungs & Jamie N Commons|2016|d
+Places|Martin Solveig & Ina Wroldsen|2016|d
 A Million Dreams|Ziv Zaifman, Hugh Jackman & Michelle Williams|2017|f|The Greatest Showman
 Alleen|Lil Kleine|2017|nh
 Amar pelos dois|Salvador Sobral|2017|pe
@@ -8857,6 +9076,19 @@ Salé|Niska|2017|hq
 Mosaïque solitaire|Damso|2017|hq
 Tout va bien|Orelsan|2017|hq
 La pluie|Orelsan & Stromae|2017|hq
+Gemini|The Night Flight Orchestra|2017|r
+Body|Loud Luxury & Brando|2017|d
+Grey|Kölsch|2017|d
+Katchi|Ofenbach & Nick Waterhouse|2017|d
+Up Till Dawn (On the Move)|Lucas & Steve|2017|d
+Cloud 9|Dimension|2017|d
+1-800-273-8255|Logic, Alessia Cara & Khalid|2017|h
+Voices|Motionless in White|2017|m
+Lullaby|Frank Carter & The Rattlesnakes|2017|P
+OK|Robin Schulz & James Blunt|2017|d
+Mama|Jonas Blue & William Singe|2017|d
+More Than Friends|James Hype & Kelli-Leigh|2017|d
+Let Me Go|Hailee Steinfeld, Alesso & Florida Georgia Line|2017|p
 2002|Anne-Marie|2018|p
 A Matter of Time|Sennek|2018|ebp
 All Out Life|Slipknot|2018|m
@@ -9027,6 +9259,14 @@ Trop beau|Lomepal|2018|hq
 Heaven|The Blaze|2018|d
 Queens|The Blaze|2018|d
 Smog|Damso|2018|hq
+In My Mind|Dynoro & Gigi D'Agostino|2018|d
+Throw Them to the Lions|Tremonti|2018|m
+Krigsgaldr|Heilung|2018|m
+Year of the Tiger|Myles Kennedy|2018|r
+Crowbar|Frank Carter & The Rattlesnakes|2018|P
+My Own Grave|As I Lay Dying|2018|m
+Rise|Jonas Blue & Jack & Jack|2018|d
+Can't Bring Me Down|Quintino|2018|d
 (I'm Gonna) Love Me Again|Elton John & Taron Egerton|2019|f|Rocketman
 10,000 Hours|Dan + Shay & Justin Bieber|2019|c
 7 Rings|Ariana Grande|2019|p
@@ -9194,6 +9434,14 @@ From Hell with Love|Beast in Black|2019|m
 Salted Caramel Ice Cream|Metronomy|2019|i
 Médicament|Niska & Booba|2019|hq
 On the Top|Jinjer|2019|m
+Gravity|Boris Brejcha & Laura Korinth|2019|d
+Post Malone|Sam Feldt & RANI|2019|d
+Homicide|Logic & Eminem|2019|h
+Another Life|Motionless in White|2019|m
+Bow Down|I Prevail|2019|m
+Hurricane|I Prevail|2019|m
+Norupo|Heilung|2019|m
+Lose Control|Meduza, Becky Hill & Goodboys|2019|d
 17 miljoen mensen|Davina Michelle & Snelle|2020|n
 34+35|Ariana Grande|2020|p
 A Hero's Death|Fontaines D.C.|2020|r
@@ -9340,6 +9588,12 @@ Sgadi Li Mi|Charlotte de Witte|2020|d
 Impossible|Nothing But Thieves|2020|i
 Demolisher|Slaughter to Prevail|2020|m
 Aftermath|The Ghost Inside|2020|m
+Paul Is Dead|Scooter & Timmy Trumpet|2020|d
+It Is What It Is|Vintage Culture & Elise LeGrow|2020|d
+Head Shoulders Knees & Toes|Ofenbach & Quarterhead|2020|d
+In Your Eyes|Robin Schulz & Alida|2020|d
+Alane|Robin Schulz & Wes|2020|d
+Juliet|Martin Solveig & Alma|2020|d
 1 op een miljoen|Metejoor & Babet|2021|nb
 10 Years|Daði og Gagnamagnið|2021|pe
 abcdefu|GAYLE|2021|pT
@@ -9501,6 +9755,10 @@ One Night in Tokyo|Beast in Black|2021|m
 Ani Kuni|Polo & Pan|2021|d
 L'odeur de l'essence|Orelsan|2021|hq
 Du propre|Orelsan|2021|hq
+Do It to It|Acraze & Cherish|2021|d
+Devotion|Dimension & Cameron Hayes|2021|d
+In Stride|Myles Kennedy|2021|r
+Tell It to My Heart|Meduza & Hozier|2021|d
 About Damn Time|Lizzo|2022|ps
 Afraid to Feel|LF System|2022|d
 Afterlife|Five Finger Death Punch|2022|m
@@ -9665,6 +9923,11 @@ De Langste Nacht|Goldband & Maan|2022|n
 Les dormantes|Zaho de Sagazan|2022|q
 In Ha Mood|Ice Spice|2022|h
 Munch (Feelin' U)|Ice Spice|2022|h
+Consciousness|Anyma & Chris Avantgarde|2022|d
+Eternity|Anyma & Chris Avantgarde|2022|d
+Free Yourself|Jessie Ware|2022|s
+Masterpiece|Motionless in White|2022|m
+Words|Alesso & Zara Larsson|2022|d
 (It Goes Like) Nanana|Peggy Gou|2023|dz
 Agora Hills|Doja Cat|2023|h
 Aqua Regia|Sleep Token|2023|m
@@ -9800,6 +10063,7 @@ Vultures of North|Orbit Culture|2023|m
 La symphonie des éclairs|Zaho de Sagazan|2023|q
 Tristesse|Zaho de Sagazan|2023|q
 Rise|Extreme|2023|r
+Syren|Anyma & Rebūke|2023|d
 30 for 30|SZA & Kendrick Lamar|2024|h
 360|Charli xcx|2024|pd
 A Bar Song (Tipsy)|Shaboozey|2024|pxc
@@ -9924,6 +10188,7 @@ All You Children|Jamie xx & The Avalanches|2024|d
 Favourite|Fontaines D.C.|2024|i
 God Fearing Man|Imminence|2024|m
 Idle Hands|Kerry King|2024|m
+Finsterwacht|Saltatio Mortis & Blind Guardian|2024|m
 12 to 12|sombr|2025|pi
 Abracadabra|Lady Gaga|2025|pd
 Als het weer zomer wordt|Gert Verhulst & James Cooke|2025|nbxz
