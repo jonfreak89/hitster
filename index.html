@@ -1664,12 +1664,12 @@ practiceLbl:"Practice round",practiceOn:"Practice round first",practiceTip:"The 
 hmTime:"Time per round",hmRounds:"Number of rounds",hmPlayers:"Manage players",hmStop:"Stop now and show results",hmStopSure:"Sure? Tap again",hmNewName:"New name"}};
 Object.assign(I18N.nl,I18N_ADD16.nl);Object.assign(I18N.vl,I18N_ADD16.nl,I18N_ADD16.vl);Object.assign(I18N.en,I18N_ADD16.en);
 /* ---------- festival ---------- */
-const I18N_FEST={nl:{srcFest:"Festival",festBanT:"Speel op een festival",festBanS:"Kies Graspop, Werchter, Pukkelpop… en een jaar",festOnS:"Kies nu je spelvorm. Alles speelt op dit festival.",festPick:"Welk festival?",festYear:"Welk jaar?",festRnd:"Verras me",
-festCount:"{b} bands en {n} nummers in het spel",festFade:"Lichte namen staan op de affiche, maar hebben nog geen nummers in het spel.",festThin:"Van dit jaar heb ik enkel de grote namen, zonder podia.",festThinS:"Van dit jaar heb ik enkel de grote namen.",festOff:"Van het festival gaan",
+const I18N_FEST={nl:{srcFest:"Festival",festBanT:"Speel op een festival",festBanS:"Graspop, Werchter, Tomorrowland… kies een jaar",festOnS:"Kies nu je spelvorm. Alles speelt op dit festival.",festPick:"Welk festival?",festYear:"Welk jaar?",festRnd:"Verras me",
+festCount:"{b} bands en {n} nummers in het spel",festFade:"Lichte namen staan op de affiche, maar hebben nog geen nummers in het spel.",festThin:"Van dit jaar heb ik enkel de grote namen, zonder podia.",festThinS:"Op welk podium ze stonden, weet ik van dit jaar niet.",festOff:"Van het festival gaan",
 festOwn:"{m} gebruikt eigen nummers. Kies een andere spelvorm voor festivalmuziek.",festAt:"Speelde op: {s}",festBill:"Stond op de affiche",festSub:"Welkom op {f}!",festEnd:"Jullie {f}: {b} bands gezien, {n} nummers gehoord",festBands:"{b} bands"},
 vl:{festOnS:"Kies nu uw spelvorm. Alles speelt op dit festival.",festRnd:"Verras mij"},
-en:{srcFest:"Festival",festBanT:"Play at a festival",festBanS:"Pick Graspop, Werchter, Pukkelpop… and a year",festOnS:"Now pick your game mode. Everything plays at this festival.",festPick:"Which festival?",festYear:"Which year?",festRnd:"Surprise me",
-festCount:"{b} bands and {n} songs in the game",festFade:"Faded names were on the bill but have no songs in the game yet.",festThin:"For this year I only have the big names, without stages.",festThinS:"For this year I only have the big names.",festOff:"Leave the festival",
+en:{srcFest:"Festival",festBanT:"Play at a festival",festBanS:"Graspop, Werchter, Tomorrowland… pick a year",festOnS:"Now pick your game mode. Everything plays at this festival.",festPick:"Which festival?",festYear:"Which year?",festRnd:"Surprise me",
+festCount:"{b} bands and {n} songs in the game",festFade:"Faded names were on the bill but have no songs in the game yet.",festThin:"For this year I only have the big names, without stages.",festThinS:"I don't know which stage they played this year.",festOff:"Leave the festival",
 festOwn:"{m} uses its own songs. Pick another mode for festival music.",festAt:"Played on: {s}",festBill:"Was on the bill",festSub:"Welcome to {f}!",festEnd:"Your {f}: saw {b} bands, heard {n} songs",festBands:"{b} bands"}};
 Object.assign(I18N.nl,I18N_FEST.nl);Object.assign(I18N.vl,I18N_FEST.nl,I18N_FEST.vl);Object.assign(I18N.en,I18N_FEST.en);
 
@@ -1720,7 +1720,7 @@ const toks=s=>norm(s).split(' ').filter(Boolean);
 const overlap=(a,b)=>{const A=toks(a),B=new Set(toks(b));return A.length?A.filter(x=>B.has(x)).length/A.length:0};
 const firstArtist=a=>String(a||'').split(/ & | and | feat\.? | ft\.? | x |, /i)[0];
 /* ---------- festivals (affiches in festivals.js) ---------- */
-const FESTS=[['gmm','🤘','Graspop','Dessel','#c81e3a','#f59e0b'],['rw','🎸','Rock Werchter','Werchter','#0b7fb8','#eab308'],['pkp','🎪','Pukkelpop','Kiewit, Hasselt','#d6246e','#f97316'],['dl','🔥','Download','Donington, Engeland','#b91c1c','#6d28d9'],['woa','🐂','Wacken','Wacken, Duitsland','#a16207','#dc2626'],['pp','🌷','Pinkpop','Landgraaf, Nederland','#db2777','#7c3aed']];
+const FESTS=[['gmm','🤘','Graspop','Dessel','#c81e3a','#f59e0b'],['rw','🎸','Rock Werchter','Werchter','#0b7fb8','#eab308'],['pkp','🎪','Pukkelpop','Kiewit, Hasselt','#d6246e','#f97316'],['dl','🔥','Download','Donington, Engeland','#b91c1c','#6d28d9'],['woa','🐂','Wacken','Wacken, Duitsland','#a16207','#dc2626'],['pp','🌷','Pinkpop','Landgraaf, Nederland','#db2777','#7c3aed'],['tml','🦋','Tomorrowland','Boom','#7c3aed','#0891b2'],['gl','🎡','Glastonbury','Pilton, Engeland','#15803d','#ca8a04'],['ra','🏁','Rock am Ring','Eifel, Duitsland','#c2410c','#1d4ed8'],['ll','🌅','Lowlands','Biddinghuizen, Nederland','#0d9488','#ea580c']];
 const FEST={};if(typeof FEST_RAW!=='undefined')FEST_RAW.trim().split('\n').forEach(l=>{const [id,y,...st]=l.split('|');(FEST[id]=FEST[id]||{})[+y]=st.map(x=>{const i=x.indexOf('=');return {name:x.slice(0,i),bands:x.slice(i+1).split(';').filter(Boolean).map(b=>{const [n,m]=b.split('~');return {n,m:actNorm(m||n)}})}})});
 const FEST_OK=Object.keys(FEST).length>0;
 function actNorm(a){return norm(a).replace(/^the /,'')}
@@ -1732,7 +1732,7 @@ function festFix(s){if(!FEST[s.fest])s.fest='gmm';const ys=festYears(s.fest);if(
 let ACTS=null;const FESTC={};
 /* alles over één editie: podia, bands die meespelen en hun nummers (enkel wat toen al uit was) */
 function festOf(id,y){const k=id+y;if(FESTC[k])return FESTC[k];
-  if(!ACTS){ACTS=new Map();SONGS.forEach(q=>{new Set([q.artist,...q.artist.split(/ & | feat\.? | x |, /i)].map(actNorm)).forEach(a=>{if(!ACTS.has(a))ACTS.set(a,[]);ACTS.get(a).push(q)})})}
+  if(!ACTS){ACTS=new Map();SONGS.forEach(q=>{new Set([q.artist,...q.artist.split(/ & | feat\.? | x |, /i),...(/Dimitri Vegas & Like Mike/.test(q.artist)?['Dimitri Vegas & Like Mike']:[])].map(actNorm)).forEach(a=>{if(!ACTS.has(a))ACTS.set(a,[]);ACTS.get(a).push(q)})})}
   const E={stages:[],songs:[],act:new Map(),bands:0,named:true};
   ((FEST[id]||{})[y]||[]).forEach((st,si)=>{if(!st.name)E.named=false;const o={name:st.name,bands:st.bands.map((b,bi)=>{const L=(ACTS.get(b.m)||[]).filter(q=>q.year<=y);let n=0;L.forEach(q=>{if(!E.act.has(q.key)){E.act.set(q.key,{band:b.n,stage:st.name,w:(bi<3?4:bi<7?3:2)*(si?1:1.3)});E.songs.push(q)}n++});if(n)E.bands++;return {n:b.n,on:n>0}})};E.stages.push(o)});
   return FESTC[k]=E}
@@ -3912,7 +3912,7 @@ function festPicker(s,set){const s2=festFix(Object.assign({},s)),f=festMeta(s2.f
   set('sfest',`<h4>${t('festPick')}</h4><div class="packgrid">${FESTS.filter(x=>FEST[x[0]]).map(x=>`<button class="pack ${s2.fest===x[0]?'on':''}" data-act="set" data-k="fest" data-v="${x[0]}"><span>${x[1]}</span><div>${esc(x[2])}<small>${esc(x[3])}</small></div></button>`).join('')}</div>
     <h4>${t('festYear')}</h4><div class="chipset">${festYears(s2.fest).map(y=>`<button class="tg ${s2.festYear===y?'on':''}" data-act="set" data-k="festYear" data-v="${y}">${y}</button>`).join('')}<button class="tg" data-act="festrnd">🎲 ${t('festRnd')}</button></div>
     ${['film','scene','esc'].includes(s.mode)?`<p class="small">⚠️ ${t('festOwn',{m:t('m_'+s.mode)})}</p>`:''}
-    <div class="faff" style="--fa:${f[4]};--fb:${f[5]}"><h3>${esc(f[2])} ${s2.festYear}</h3><p class="fp">🎤 ${t('festCount',{b:E.bands,n:E.songs.length})}</p>${E.stages.map(x=>`${x.name?`<h5>${esc(x.name)}</h5>`:'<h5>'+esc(f[3])+'</h5>'}<p class="fb">${x.bands.map(b=>b.on?`<s>${esc(b.n)}</s>`:`<u>${esc(b.n)}</u>`).join(' <i>·</i> ')}</p>`).join('')}<p class="fn">${E.stages.some(x=>x.bands.some(b=>!b.on))?t('festFade'):''} ${E.named?'':t('festThin')}</p></div>
+    <div class="faff" style="--fa:${f[4]};--fb:${f[5]}"><h3>${esc(f[2])} ${s2.festYear}</h3><p class="fp">🎤 ${t('festCount',{b:E.bands,n:E.songs.length})}</p>${E.stages.map(x=>`${x.name?`<h5>${esc(x.name)}</h5>`:'<h5>'+esc(f[3])+'</h5>'}<p class="fb">${x.bands.map(b=>b.on?`<s>${esc(b.n)}</s>`:`<u>${esc(b.n)}</u>`).join(' <i>·</i> ')}</p>`).join('')}<p class="fn">${E.stages.some(x=>x.bands.some(b=>!b.on))?t('festFade'):''} ${E.named?'':t(E.stages[0]&&E.stages[0].bands.length>15?'festThinS':'festThin')}</p></div>
     <button class="btn ghost" data-act="src" data-v="mix" style="width:100%;margin-top:12px">✕ ${t('festOff')}</button>`)}
 function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const k=JSON.stringify(v.wishes||{})+v.myWish+LANG;if(wg.dataset.k!==k){wg.dataset.k=k;wg.innerHTML=MODES.map(([id,em])=>`<button class="tg ${v.myWish===id?'on':''}" data-act="wish" data-v="${id}">${em} ${t('m_'+id)}${v.wishes&&v.wishes[id]?' · '+v.wishes[id]:''}</button>`).join('')}}}const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};const s=v.settings;
   const teamsOn=(s?s.play:v.play)==='teams';const nT=s?s.teams:v.teams||2;
