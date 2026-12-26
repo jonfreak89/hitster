@@ -27,6 +27,7 @@
 <script src="songs.js"></script>
 <script src="festivals.js"></script>
 <script src="muziek.js"></script>
+<script src="zalen.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -904,10 +905,22 @@ body.fest #fest{opacity:1}
 #fest .s3{background:radial-gradient(.3vh .3vh at 12% 18%,#fff,transparent),radial-gradient(.25vh .25vh at 31% 9%,#fff,transparent),radial-gradient(.3vh .3vh at 58% 14%,#fff,transparent),radial-gradient(.25vh .25vh at 76% 7%,#fff,transparent),radial-gradient(.3vh .3vh at 90% 22%,#fff,transparent),linear-gradient(180deg,#05061a 0,#141033 60%,#2b1240 100%)}
 #fest[data-sky="0"] .s0,#fest[data-sky="1"] .s1,#fest[data-sky="2"] .s2,#fest[data-sky="3"] .s3{opacity:1}
 #fest .flags{position:absolute;left:0;right:0;top:0;height:5vh;background:conic-gradient(from 330deg at 50% 100%,var(--fa) 60deg,transparent 0) 0 0/8vh 5vh repeat-x,conic-gradient(from 330deg at 50% 100%,var(--fb) 60deg,transparent 0) 4vh 0/8vh 3.6vh repeat-x;opacity:.55}
-#fest .crowd{position:absolute;left:-4vw;right:-4vw;bottom:-1vh;height:15vh;background-repeat:repeat-x;background-size:auto 100%;background-position:0 100%;opacity:.8;animation:fhop 1.1s ease-in-out infinite alternate}
-#fest .crowd.b{bottom:2vh;height:12vh;opacity:.4;background-position:9vh 100%;animation-duration:1.4s;animation-delay:-.5s}
+#zaal{position:fixed;left:0;right:0;bottom:0;height:32.5vw;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s}body.zaal #zaal{opacity:1}body.zaal.fest #fest{opacity:0}
+#zaal .zb{position:absolute;inset:0;background:center bottom/100% 100% no-repeat;opacity:0;transition:opacity 1s;-webkit-mask-image:linear-gradient(transparent,#000 36%);mask-image:linear-gradient(transparent,#000 36%)}#zaal .zb.on{opacity:.8}
+#zaal::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(6,3,16,.62))}
+#zaal .crowd,#fest .crowd{position:absolute;left:-4vw;right:-4vw;bottom:-1vh;height:15vh;background-repeat:repeat-x;background-size:auto 100%;background-position:0 100%;opacity:.8;animation:fhop 1.1s ease-in-out infinite alternate}
+#zaal .crowd{bottom:-3vh;height:12vh;z-index:1}#zaal .crowd.b,#fest .crowd.b{bottom:2vh;height:12vh;opacity:.4;background-position:9vh 100%;animation-duration:1.4s;animation-delay:-.5s}
 @keyframes fhop{to{transform:translateY(1.1vh)}}
-@media (prefers-reduced-motion:reduce){#fest .crowd{animation:none}}
+@media (prefers-reduced-motion:reduce){#fest .crowd,#zaal .crowd{animation:none}}
+body.zaal .ask,body.zaal .hint,body.zaal .rv-side h2,body.zaal .sub{text-shadow:0 .2vh 1.6vh #07030f,0 0 .5vh #07030f}body.zaal .ask{color:#fff}
+.zaalpill{background:linear-gradient(110deg,var(--fa),color-mix(in srgb,var(--fb) 60%,#120818))!important;color:#fff!important}
+/* festivaldag */
+.fday .center{margin-top:1vh}.fdg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin:2vh 0}.fdg.n1{grid-template-columns:1fr;padding:0 12vw}
+.fdc{position:relative;border-radius:3vh;overflow:hidden;border:.6vh solid rgba(255,255,255,.18);transition:transform .6s,opacity .6s,filter .6s;min-height:0}.fdc svg{position:absolute;inset:0;width:100%;height:100%}
+.fdc.win{border-color:var(--yel);transform:scale(1.03);box-shadow:0 0 6vh rgba(255,210,63,.4)}.fdc.los{opacity:.4;filter:grayscale(.8);transform:scale(.95)}
+.fdn{position:absolute;left:0;right:0;bottom:0;padding:9vh 3vh 2.2vh;background:linear-gradient(transparent,rgba(8,3,16,.92));text-align:center}.fdn b{display:block;font:900 4.6vh/1.05 var(--hd);color:#ffe2a6}
+.fdv{position:absolute;top:2vh;right:2vh;display:flex;gap:1vh;flex-wrap:wrap;justify-content:flex-end;max-width:70%}.fdv i{font-style:normal;font-size:4vh;width:6.4vh;height:6.4vh;border-radius:50%;background:var(--c);display:grid;place-items:center;border:.4vh solid #fff;animation:fdp .35s}@keyframes fdp{from{transform:scale(.3)}}body.pz .fdbar i{animation-play-state:paused}
+.fdbar{height:1.2vh;border-radius:9vh;background:rgba(255,255,255,.15);overflow:hidden}.fdbar i{display:block;height:100%;background:var(--yel);transform-origin:0 50%;animation:fdb linear forwards}@keyframes fdb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .festpill{overflow:hidden;text-overflow:ellipsis;min-width:0;background:linear-gradient(90deg,var(--fa,#e11d48),var(--fb,#f59e0b));color:#fff;border:0;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .rv-card .fstg{margin-top:1vh;font:800 2vh var(--bd);color:#8a2be2}
 .poster{width:min(86vw,150vh);max-height:66vh;box-sizing:border-box;padding:2.6vh 3vh;border-radius:2vh;background:linear-gradient(160deg,color-mix(in srgb,var(--fa) 82%,#000),color-mix(in srgb,var(--fa) 30%,#0b0618) 55%,color-mix(in srgb,var(--fb) 60%,#120812));box-shadow:0 3vh 9vh rgba(0,0,0,.6),inset 0 0 0 .5vh rgba(255,255,255,.16);color:#fff;text-align:center;overflow:hidden;animation:pop .7s 1.4s cubic-bezier(.3,1.4,.5,1) both}
@@ -940,6 +953,7 @@ body.fest #fest{opacity:1}
 <div id="bg"><i></i><i></i><i></i></div>
 <div id="era"><div class="ed"></div><div class="el"></div></div>
 <div id="fest"><div class="sky s0"></div><div class="sky s1"></div><div class="sky s2"></div><div class="sky s3"></div><div class="flags"></div><div class="crowd b"></div><div class="crowd"></div></div>
+<div id="zaal"><div class="zb"></div><div class="zb"></div><div class="crowd b"></div><div class="crowd"></div></div>
 <div id="lights"><b></b><b></b><b></b><b></b><u></u></div>
 <div id="banner"></div>
 <div id="app"></div>
@@ -1674,6 +1688,9 @@ vl:{festOnS:"Kies nu uw spelvorm. Alles speelt op dit festival.",festRnd:"Verras
 en:{srcFest:"Festival",festBanT:"Play at a festival",festBanS:"Graspop, Werchter, Tomorrowland… pick a year",festOnS:"Now pick your game mode. Everything plays at this festival.",festPick:"Which festival?",festYear:"Which year?",festRnd:"Surprise me",
 festCount:"{b} bands and {n} songs in the game",festFade:"Faded names were on the bill but have no songs in the game yet.",festThin:"For this year I only have the big names, without stages.",festThinS:"I don't know which stage they played this year.",festOff:"Leave the festival",
 festOwn:"{m} uses its own songs. Pick another mode for festival music.",festAt:"Played on: {s}",festBill:"Was on the bill",festSub:"Welcome to {f}!",festEnd:"Your {f}: saw {b} bands, heard {n} songs",festBands:"{b} bands",festAlso:"Also on the bill"}};
+Object.assign(I18N.nl,{pzSet:"Instellingen",pzBack:"↩ Terug naar het pauzemenu",pzStop:"Jullie gaan naar de eindstand.",pzHint:"👑 gaat verder op de telefoon, of druk op OK",endT:"Afgelopen!",endAgain:"Nog een keer",endOther:"Andere spelvorm kiezen",lobT:"Klaar om te spelen?",lobGo:"Start het spel",lobNone:"nog geen spelers",closeW:"Sluiten",homeW:"Naar jonb.be",homeKeep:"Dit spel stopt dan.",m_fday:"Festivaldag",md_fday:"Twee bands spelen tegelijk: stem naar welk podium je gaat. Je eindigt bij de headliner, voor dubbele punten.",rules_fday:"🎪 Twee bands spelen op hetzelfde moment. Stem op je telefoon waar jullie heen gaan<br>🎵 Bij dat podium krijg je een vraag over een nummer van die band<br>⭐ De dag eindigt bij de headliner: <b>dubbele punten</b>",fdT:"Waar gaan we heen?",fdS:"Ze spelen tegelijk. Stem op je telefoon!",fdPh:"Tik op de band die jij wil zien",fdGo:"Op naar {b}!",fdWait:"Gestemd! Je mag nog wisselen.",fdHead:"De headliner",fdHeadS:"Laatste optreden van de dag · dubbele punten",fdN:"Optreden {i} van {n}",fdSay:"{a}, of {b}?",fdSrc:"Een festivaldag speel je altijd op een festival."});
+Object.assign(I18N.vl||{},{rules_fday:"🎪 Twee bands spelen op hetzelfde moment. Stem op uw gsm waar ge heen gaat<br>🎵 Bij dat podium krijgt ge een vraag over een nummer van die band<br>⭐ De dag eindigt bij de headliner: <b>dubbele punten</b>",fdS:"Ze spelen tegelijk. Stem op uw gsm!",fdPh:"Tik op de band die gij wilt zien",fdWait:"Gestemd! Ge moogt nog wisselen."});
+Object.assign(I18N.en,{pzSet:"Settings",pzBack:"↩ Back to the pause menu",pzStop:"You go to the final scores.",pzHint:"👑 resumes on the phone, or press OK",endT:"Finished!",endAgain:"Play again",endOther:"Pick another mode",lobT:"Ready to play?",lobGo:"Start the game",lobNone:"no players yet",closeW:"Close",homeW:"To jonb.be",homeKeep:"This game will end.",m_fday:"Festival day",md_fday:"Two bands play at the same time: vote which stage you go to. The day ends with the headliner, for double points.",rules_fday:"🎪 Two bands play at the same time. Vote on your phone where to go<br>🎵 At that stage you get a question about a song by that band<br>⭐ The day ends with the headliner: <b>double points</b>",fdT:"Where to next?",fdS:"They play at the same time. Vote on your phone!",fdPh:"Tap the band you want to see",fdGo:"Off to {b}!",fdWait:"Voted! You can still switch.",fdHead:"The headliner",fdHeadS:"Last show of the day · double points",fdN:"Show {i} of {n}",fdSay:"{a}, or {b}?",fdSrc:"A festival day is always played at a festival."});
 Object.assign(I18N.nl,I18N_FEST.nl);Object.assign(I18N.vl,I18N_FEST.nl,I18N_FEST.vl);Object.assign(I18N.en,I18N_FEST.en);
 
 /* =========================================================
@@ -1682,7 +1699,7 @@ Object.assign(I18N.nl,I18N_FEST.nl);Object.assign(I18N.vl,I18N_FEST.nl,I18N_FEST
    Verbinding: PeerJS (WebRTC), gratis openbare koppelserver
    ========================================================= */
 const PREFIX='draaitafel-v2-';
-const MODES=[['evening','🎪'],['hitster','🃏'],['year','📅'],['hl','↕️'],['buzz','🔔'],['chip','🐿️'],['snip','✂️'],['fake','🎭'],['herd','🐑'],['vibe','🎚️'],['cover','🖼️'],['order','🔢'],['type','⌨️'],['tm','⏳'],['film','🎞️'],['esc','🎤'],['scene','🍿'],['snd','🎭'],['who','🙋'],['potato','💣'],['tour','🚌'],['escape','🔐'],['battle','🥊'],['bingo','🎱'],['board','🎲']];
+const MODES=[['evening','🎪'],['hitster','🃏'],['year','📅'],['hl','↕️'],['buzz','🔔'],['chip','🐿️'],['snip','✂️'],['fake','🎭'],['herd','🐑'],['vibe','🎚️'],['cover','🖼️'],['order','🔢'],['type','⌨️'],['tm','⏳'],['film','🎞️'],['esc','🎤'],['scene','🍿'],['snd','🎭'],['who','🙋'],['potato','💣'],['tour','🚌'],['escape','🔐'],['battle','🥊'],['bingo','🎱'],['board','🎲'],['fday','🎪']];
 const BOARD_MODES=['year','hl','chip','buzz','herd','fake','cover','order','type','tm','film','scene','esc'];
 const EV_MODES=['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','film','scene','esc','fake','herd','vibe','battle'];
 const COOP_OK=['hitster','year','hl','chip','snip','vibe','cover','order','type','tm','film','scene','esc','escape'];
@@ -1747,11 +1764,12 @@ const genCode=()=>Array.from({length:4},()=>rnd(CH)).join('');
 /* ---------- modus-helpers ---------- */
 const isEvening=()=>T.settings.mode==='evening'||T.settings.mode==='tour';
 const isBoard=()=>T.settings.mode==='board';
-const curMode=()=>isEvening()?((T.ev&&T.ev.list[Math.max(0,T.ev.idx)])||'year'):isBoard()?((T.board&&(T.phase==='board'&&T.board.nextMode||T.board.mode))||'year'):T.settings.mode;
+const isDay=()=>T.settings.mode==='fday';
+const curMode=()=>isEvening()?((T.ev&&T.ev.list[Math.max(0,T.ev.idx)])||'year'):isBoard()?((T.board&&(T.phase==='board'&&T.board.nextMode||T.board.mode))||'year'):isDay()?((T.fd&&T.fd.mode)||'year'):T.settings.mode;
 const cardMode=()=>curMode()==='hitster'&&!isEvening();
 function segRounds(){if(isBoard())return 9999;const cm=curMode();if(cm==='battle')return (T.battle?T.battle.size:T.settings.battleSize)-1;return T.settings.mode==='tour'?3:isEvening()?T.settings.evRounds:T.settings.rounds}
-const livesOn=()=>!isBoard()&&T.settings.play==='coop'||!isBoard()&&(T.settings.lives>0&&LIVES_OK.includes(curMode()));
-function mult(){const s=T.settings;if(isTour()&&T.ev&&T.ev.idx===T.ev.list.length-1&&T.phase!=='tournews')return 2;if(!s.double||isBoard())return 1;const cm=curMode();if(cm==='bingo'||cardMode())return 1;if(isEvening()&&T.ev&&T.ev.idx<T.ev.list.length-1)return 1;return (segRounds()-T.segRound)<s.double?2:1}
+const livesOn=()=>!isBoard()&&T.settings.play==='coop'||!isBoard()&&!isDay()&&(T.settings.lives>0&&LIVES_OK.includes(curMode()));
+function mult(){const s=T.settings;if(isTour()&&T.ev&&T.ev.idx===T.ev.list.length-1&&T.phase!=='tournews')return 2;if(isDay())return T.segRound>=segRounds()?2:1;if(!s.double||isBoard())return 1;const cm=curMode();if(cm==='bingo'||cardMode())return 1;if(isEvening()&&T.ev&&T.ev.idx<T.ev.list.length-1)return 1;return (segRounds()-T.segRound)<s.double?2:1}
 function needYear(){return ['hitster','year','hl'].includes(curMode())}
 function roundTime(){const s=T.settings,cm=curMode();if(cm==='fake')return s.time+20;if(cm==='herd')return Math.max(45,s.time+28);if(cm==='chip')return Math.max(20,s.time);if(cm==='snip')return SNIP_TOTAL;if(cm==='type')return Math.max(30,s.time);if(cm==='order')return Math.max(45,s.time+20);return s.time}
 
@@ -1849,12 +1867,12 @@ async function buildDeck(n){const out=[],spare=[];let tries=0,net=0;
     if(net>=6&&!out.length&&!spare.length)throw new Error('net')}
   spare.sort((a,b)=>(b.rank||0)-(a.rank||0));while(out.length<n&&spare.length)out.push(spare.shift());
   return out}
-function makeQ(song,type){const all=pool().length>=8?pool():SONGS;
+function makeQ(song,type,own){const all=pool().length>=8?pool():SONGS;
   const label=s=>type==='both'?s.title+' — '+s.artist:s[type];
   const correct=label(song);const seen=new Set([norm(type==='artist'?song.artist:song.title)]);
   const near=song.year?shuffle(all.filter(s=>s.key!==song.key&&s.year&&Math.abs(s.year-song.year)<=12)):[];
   const opts=[correct];
-  for(const s of near.concat(shuffle(all),shuffle(SONGS))){if(opts.length>=4)break;if(s.key===song.key)continue;const k=norm(type==='artist'?s.artist:s.title);if(!k||seen.has(k))continue;seen.add(k);opts.push(label(s))}
+  for(const s of (own?shuffle(own):[]).concat(near,shuffle(all),shuffle(SONGS))){if(opts.length>=4)break;if(s.key===song.key)continue;const k=norm(type==='artist'?s.artist:s.title);if(!k||seen.has(k))continue;seen.add(k);opts.push(label(s))}
   return {type,options:shuffle(opts),answer:correct}}
 const pubSong=s=>s?{title:s.title,artist:s.artist,year:s.year,cover:s.cover||null}:null;
 
@@ -1902,7 +1920,7 @@ async function startGame(){
   if(needsTwo&&[...T.players.values()].filter(p=>p.online).length<2){T.liveStatus=t('needTwo');sync();return}
   store.set('dt_settings',Object.assign({},s,{src:s.src==='live'?'mix':s.src}));
   clearTimeout(T.qTimer);T.pre=null;T.paused=null;T.board=null;T.practice=null;T.practiceDone=false;T.used.clear();T.round=0;T.segRound=0;T.sinceQuick=0;T.anchor=null;T.cur=null;T.awards=null;T.coopWon=null;T.record=null;T.bingo=null;T.battle=null;T.buzz=null;T.buzzWin=null;T.liveStatus='';T.ratings=new Map();T.hitflop=null;
-  T.players.forEach(p=>{p.st=newStats()});T.wishes=new Map();T.log=[];T.lead=null;T.susTill=0;T.holdTill=0;banQ=[];
+  T.fd=null;T.players.forEach(p=>{p.st=newStats()});T.wishes=new Map();T.log=[];T.lead=null;T.susTill=0;T.holdTill=0;banQ=[];
   buildUnits();sfx('start');crowd('clap');
   if(showOn()&&T.unlocked){T.tour=null;T.ev=null;T.snd=null;T.esc=null;T.pot=null;T.phase='loading';T.opening=true;sync();setTimeout(()=>{if(T.opening)crowd('drum')},300);setTimeout(()=>{if(T.opening){crowd('cheer');speak(s.src==='fest'?t('festSub',{f:festName(s)}):t('openSub'))}},2100);sched(openDone,openMs());return}
   startShow();
@@ -1927,7 +1945,7 @@ async function startSegment(){clearTimeout(T.qTimer);if(T.settings.mode==='escap
     if(!a)return fail(t('errNone'));T.anchor=a;sync();speak(t('sayHLstart',{y:a.year}));await wait(4000);if(T.phase==='deal')nextRound();return}
   if(cm==='bingo')return startBingo();
   if(cm==='battle')return startBattle();
-  if(T.settings.practice&&!T.practiceDone&&!isEvening()&&!isBoard()&&PRACTICE_OK.includes(cm))practiceStart();
+  if(T.settings.practice&&!T.practiceDone&&!isEvening()&&!isBoard()&&!isDay()&&PRACTICE_OK.includes(cm))practiceStart();
   nextRound();
 }
 const PRACTICE_OK=['hitster','year','hl','buzz','chip','snip','fake','herd','cover','order','type','tm','film','scene','esc'];
@@ -1938,7 +1956,7 @@ function practiceEnd(){const R=T.practice;T.practice=null;if(!R)return;T.units.f
   try{toast('🧪 '+t('practiceOver'))}catch(e){}speak(t('practiceOver'))}
 async function dealCard(u){const s=T.settings.src==='live'?await getPlayableSong(true):drawSong();if(s)u.timeline=[card(s)]}
 async function nextRound(){
-  clearTimeout(T.qTimer);const s=T.settings,cm=curMode();
+  clearTimeout(T.qTimer);if(isDay()&&!(T.fd&&T.fd.go))return dayPick();const s=T.settings,cm=curMode();
   if(cm==='hl'&&T.cur&&T.cur.year)T.anchor=T.cur;
   if(cardMode()&&s.quick&&T.sinceQuick>=s.quick){T.sinceQuick=0;return startQuick()}
   T.sinceQuick++;T.round++;T.segRound++;T.phase='loading';audio.pause();resetRate();
@@ -1951,7 +1969,7 @@ async function nextRound(){
     if(cm==='tm')return await startTmRound();
     if(cm==='scene')return await startSceneRound();
     if(cm==='snd')return await startSndRound();
-    let song=pre?await pre.p:null;if(!song)song=await getPlayableSong(needYear(),cm==='film'?srcPool():cm==='esc'?escPool():undefined);
+    let song=isDay()?await T.fd.pre:pre?await pre.p:null;if(isDay()&&song)T.used.add(song.key);if(!song)song=await getPlayableSong(needYear(),cm==='film'?srcPool():cm==='esc'?escPool():undefined);
     if(cm==='esc'&&song&&!song.cc)song=await getPlayableSong(false,escPool());
     if(cm==='film'&&song&&!song.src)song=await getPlayableSong(false,srcPool());
     if(cm==='cover'&&song&&!song.cover){const s2=await getPlayableSong(false);if(s2&&s2.cover)song=s2}
@@ -1968,6 +1986,7 @@ async function nextRound(){
   else if(cm==='esc')T.bonusQ=makeEscQ(song);
   else if(cm==='who')T.who={q:whoPrompt(),votes:new Map()};
   else T.bonusQ=null;
+  if(isDay()){if(T.bonusQ)T.bonusQ=makeQ(song,'title',T.fd.opts[T.fd.win].L);T.fd.go=false}
   if(cm==='fake')T.fake={sub:'write',opts:null,votes:new Map()};
   T.phase='round';T.roundStart=now();T.deadline=T.roundStart+roundTime()*1000;T.lastSec=-1;
   if(cm==='cover'||cm==='snip'){playTok++;songNorm=normOf(song.key);audio._play=false;audio._off=0;fadeTok++;audio.pause();resetRate();try{audio.src=song.preview}catch(e){}setVol(1)}else playAudio(song.preview,0);markPlayed(song);
@@ -2012,7 +2031,18 @@ function festLine(c){const a=festAct(c);return a?`<div class="fstg">🎪 ${a.sta
 /* de affiche op tv */
 function posterHTML(){const s=T.settings,f=festMeta(s.fest),E=festOf(s.fest,s.festYear);const st=E.stages.filter(x=>x.bands.length);const rest=st.length-1;const lim=[st.length>1?11:19,rest>3?5:7];
   return `<div class="poster" style="--fa:${f[4]};--fb:${f[5]};--pc:${Math.min(4,Math.max(1,rest))}"><h1 class="pt" style="animation:none">${esc(f[2])} ${s.festYear}</h1><div class="pwhere">📍 ${esc(f[3])}</div><div class="pcols">${st.slice(0,5).map((x,i)=>{const L=x.bands.slice(0,lim[i?1:0]).map(b=>`<s>${esc(b.n)}</s>`);return `<div class="st ${i?'':'main'}" style="animation-delay:${(1.9+i*.35).toFixed(2)}s">${x.name?`<h4>${esc(x.name)}</h4>`:i?`<h4>${t('festAlso')}</h4>`:''}<p><span class="h1">${L.slice(0,i?1:3).join(' <i>·</i> ')}</span>${L.slice(i?1:3).join(' <i>·</i> ')}</p></div>`}).join('')}</div></div>`}
-function eraSet(){festScene();const e=document.getElementById('era');if(!e)return;const y=T.phase==='reveal'&&T.settings.src!=='fest'&&T.cur&&T.cur.year,on=!!(showOn()&&y&&!(T.susTill&&now()<T.susTill));
+/* de zaal: hoort er één plek bij de gekozen muziek (metal, strand, jaren 80…), dan sta je daar. Tekeningen: zalen.js */
+const GEN_VEN={p:'stadion',r:'rock',d:'club',x:'fuif',h:'hiphop',m:'metal',n:'fuif',b:'fuif',f:'bios',v:'bios'};
+function zaalId(){if(typeof PACK_VEN==='undefined'||!showOn()||['boot','error'].includes(T.phase))return '';const s=T.settings;if(['board','escape'].includes(s.mode))return '';
+  if(inGame()&&T.phase!=='end'){const m=curMode();if(m==='film'||m==='scene')return 'bios';if(m==='esc')return 'arena'}
+  if(s.src==='fest'||s.src==='live')return '';if(s.mode==='tour'){const g=tourCityGenre();return g?GEN_VEN[g]||'':''}
+  if(s.src==='pack')return PACK_VEN[s.pack]||'';if(s.genres.length===1)return GEN_VEN[s.genres[0]]||'';return s.decades.length===1?PACK_VEN['d'+String(s.decades[0]).slice(2)]||'':''}
+let zaalNu='';
+function zaalSet(){const e=document.getElementById('zaal');if(!e)return;const id=zaalId();if(id===zaalNu)return;zaalNu=id;document.body.classList.toggle('zaal',!!id);if(!id)return;
+  if(!e.dataset.c){e.dataset.c=1;e.querySelectorAll('.crowd').forEach(x=>x.style.backgroundImage=CROWD)}
+  const [a,b]=e.querySelectorAll('.zb'),on=a.classList.contains('on')?b:a,off=on===a?b:a;off.classList.remove('on');try{on.style.backgroundImage=venBg(id);on.classList.add('on')}catch(x){}}
+const zaalPill=()=>zaalNu&&LANG!=='en'&&VEN[zaalNu]?`<div class="pill zaalpill" style="--fa:${VEN[zaalNu][3]};--fb:${VEN[zaalNu][4]}">${VEN[zaalNu][0]} ${VEN[zaalNu][1]}</div>`:'';
+function eraSet(){festScene();zaalSet();const e=document.getElementById('era');if(!e)return;const y=T.phase==='reveal'&&T.settings.src!=='fest'&&!zaalNu&&T.cur&&T.cur.year,on=!!(showOn()&&y&&!(T.susTill&&now()<T.susTill));
   if(on){const d=Math.max(1950,Math.min(2020,decade(y)));if(e.dataset.d!==String(d)){e.dataset.d=d;e.querySelector('.el').textContent=t('era',{d:d<2000?String(d).slice(2):d})}}
   document.body.classList.toggle('era',on)}
 /* het jaartal rolt eerst; de uitslag (tv én telefoons) komt als het stilstaat */
@@ -2245,6 +2275,41 @@ function bingoMark(p,i){const B=T.bingo,u=unitOf(p);if(!B||!u||T.phase!=='bingo'
   else{B.lock.set(u.id,now()+5000);credit(p.id,false);sfx('wrong')}
   sync()}
 
+/* ================= FESTIVALDAG =================
+   Twee bands tegelijk, de tafel stemt naar welk podium iedereen gaat, en de dag eindigt bij de headliner (dubbele punten).
+   De rondes zelf zijn gewone spelvormen (jaartal, kortste fragment, chipmunk, platenhoes) met een nummer van die band. */
+function dayBands(){const s=T.settings,E=festOf(s.fest,s.festYear),b=repBlocked(),M=new Map();E.songs.forEach(q=>{if(b.has(q.key))return;const a=E.act.get(q.key);if(!M.has(a.band))M.set(a.band,{band:a.band,stage:a.stage||'',w:a.w,L:[]});M.get(a.band).L.push(q)});
+  let L=[...M.values()];const f=L.filter(x=>x.L.length>1);if(f.length>=4)L=f;return L}
+async function daySong(L){let fb=null,net=0;const c=shuffle(L.filter(q=>!T.used.has(q.key))),pm=playedMap();c.sort((a,b)=>(pm[a.key]?1:0)-(pm[b.key]?1:0));
+  for(const q of (c.length?c:shuffle(L)).slice(0,8)){let d;try{d=await resolveTrack(q)}catch(e){if(++net>=3)throw e;continue}
+    if(!d||!d.preview)continue;const m=Object.assign(mergeSong(q,d),{rank:d.rank});if(famous(d))return m;if(!fb||(d.rank||0)>(fb.rank||0))fb=m}return fb}
+function dayDraw(L,not){const c=L.filter(x=>!not.includes(x));let x=Math.random()*c.reduce((a,o)=>a+o.w,0);for(const o of c){x-=o.w;if(x<=0)return o}return c[c.length-1]}
+function dayPick(){const s=T.settings,n=segRounds(),i=T.segRound+1;let F=T.fd;
+  if(!F){const B=dayBands();if(!B.length)return fail(t('errNone'));const mx=Math.max(...B.map(x=>x.w));const top=B.filter(x=>x.w===mx&&x.L.length>=3);F=T.fd={B,head:rnd(top.length?top:B),used:new Set(),mode:'year',last:''}}
+  const head=i>=n||F.B.length<3;F.go=false;F.win=-1;F.votes=new Map();
+  if(head){F.sub='head';F.opts=[F.head]}
+  else{let L=F.B.filter(x=>x!==F.head&&!F.used.has(x.band));if(L.length<2){F.used.clear();L=F.B.filter(x=>x!==F.head)}
+    const a=dayDraw(L,[]);const o=L.filter(x=>x.stage!==a.stage);const b=dayDraw(o.length?o:L,[a]);F.sub='vote';F.opts=shuffle([a,b]);F.opts.forEach(x=>F.used.add(x.band))}
+  F.pres=F.opts.map(x=>daySong(x.L).catch(()=>null));
+  T.phase='fdpick';T.cur=null;T.pre=null;T.buzz=null;audio.pause();resetRate();T.units.forEach(u=>{u.ans=null;u.res=null});sfx(head?'double':'whoosh');if(head)crowd('cheer');
+  const ms=head?5200:15000;T.deadline=now()+ms;sync();speak(head?t('fdHead')+': '+F.head.band+'!':t('fdSay',{a:F.opts[0].band,b:F.opts[1].band}));sched(dayDone,ms)}
+function dayDone(){const F=T.fd;if(!F||T.phase!=='fdpick')return;clearTimeout(T.qTimer);
+  if(F.sub==='go'){F.go=true;return nextRound()}
+  const c=[0,0];F.votes.forEach(i=>c[i]++);F.win=F.sub==='head'?0:c[0]===c[1]?(Math.random()<.5?0:1):c[0]>c[1]?0:1;const o=F.opts[F.win];F.pre=F.pres[F.win];
+  const M=o.L.length>=4?['year','snip','chip','cover']:['year'];F.mode=rnd(M.filter(x=>x!==F.last).length?M.filter(x=>x!==F.last):M);F.last=F.mode;
+  if(F.sub==='head'){F.go=true;return nextRound()}
+  F.sub='go';sfx('start');crowd('clap');sync();speak(t('fdGo',{b:o.band}));sched(dayDone,2600)}
+/* een podium met de bandnaam op het grote scherm */
+function stageSVG(o,a,b,q){let h='';try{h=DR.fest(a,b,q)}catch(e){return ''}h=h.replace(/dsk/g,'dsk'+Math.abs([...o.band].reduce((x,c)=>x*31+c.charCodeAt(0)|0,7)));const w=o.band;return `<svg viewBox="70 0 260 130" preserveAspectRatio="xMidYMax slice">${h}<text x="200" y="${66}" text-anchor="middle" font-family="var(--hd)" font-weight="900" fill="#12040c" font-size="${Math.max(7,Math.min(18,190/Math.max(1,w.length)))}">${esc(w)}</text></svg>`}
+function dayScreen(){const F=T.fd,s=T.settings,f=festMeta(s.fest),n=segRounds(),i=T.segRound+1,q=n>1?(i-1)/(n-1):1,sk=q<.25?0:q<.5?1:q<.8?2:3;
+  const who=k=>[...F.votes].filter(e=>e[1]===k).map(e=>T.players.get(e[0])).filter(Boolean).map(p=>`<i style="--c:${p.color}">${p.emoji}</i>`).join('');
+  const card=(o,k)=>`<div class="fdc ${F.sub==='go'?(F.win===k?'win':'los'):''} ${F.sub==='head'?'head':''}">${stageSVG(o,k?f[5]:f[4],k?f[4]:f[5],F.sub==='head'?3:sk)}<div class="fdn"><b>📍 ${esc(o.stage||f[2])}</b></div><div class="fdv">${who(k)}</div></div>`;
+  const ttl=F.sub==='head'?t('fdHead'):F.sub==='go'?t('fdGo',{b:esc(F.opts[F.win].band)}):t('fdT');
+  return `<div class="tv col fday"><header class="tvtop"><div class="pill">🎪 ${t('m_fday')}</div>${festPill()}${F.sub==='head'?'<div class="pill x2">×2</div>':''}<div class="goal">${t('fdN',{i,n})}</div></header>
+    <div class="center"><h1 class="wintitle">${ttl}</h1><div class="sub">${F.sub==='head'?t('fdHeadS'):F.sub==='go'?'&nbsp;':t('fdS')}</div></div><div class="fdg n${F.opts.length}">${F.opts.map(card).join('')}</div>${F.sub==='vote'?`<div class="fdbar"><i style="animation-duration:15s;animation-delay:-${Math.max(0,15-(T.deadline-now())/1000).toFixed(1)}s"></i></div>`:''}</div>`}
+function dayPhone(v,nextBtn){const F=v.fd;if(!F)return '';if(F.sub==='head')return `<div class="hero"><div class="em">🎆</div><p>${t('fdHead')} · ×2</p><h2>${esc(F.opts[0].band)}</h2><p>📍 ${esc(F.opts[0].stage||'')}</p></div>`;
+  if(F.sub==='go')return `<div class="hero"><div class="em">🎪</div><h2>${t('fdGo',{b:esc(F.opts[F.win].band)})}</h2><p>📍 ${esc(F.opts[F.win].stage||'')}</p></div>`;
+  return `<div class="hero"><p>${t('fdN',{i:F.i,n:F.n})}</p><h2>${t('fdT')}</h2><p>${F.mine==null?t('fdPh'):t('fdWait')}</p></div><div class="opts">${F.opts.map((o,i)=>`<button class="opt o${i} ${F.mine===i?'picked':F.mine!=null?'dim':''}" data-act="fdv" data-v="${i}"><span class="ltr">${'🎤🎸'.match(/./gu)[i]}</span><span>${esc(o.band)}<small>📍 ${esc(o.stage||'')}</small></span></button>`).join('')}</div>${v.me.host?nextBtn(t('next')):''}`}
 /* ---------- na de ronde ---------- */
 function afterRound(){if(T.practice){practiceEnd();return nextRound()}const s=T.settings,us=[...T.units.values()],cm=curMode();
   if(!us.length)return endGame();
@@ -2259,6 +2324,7 @@ function hostNext(){
   if(T.phase==='reveal'||T.phase==='quickend')return afterRound();
   if(T.phase==='segintro'||T.phase==='howto')return startSegment();
   if(T.phase==='tourband'||T.phase==='tournews')return tourAdvance();
+  if(T.phase==='fdpick')return dayDone();
   if(T.phase==='bingo'&&T.bingo){const B=T.bingo;if(B.sub==='win')return endGame();if(B.sub==='show')return bingoNext();return bingoShow()}
   if(T.phase==='battle'&&T.battle){const B=T.battle;if(B.sub==='predict')return startDuel();if(B.sub==='duel')return duelResult();if(B.sub==='res')return battleAdvance();if(B.sub==='champ')return battleDone()}
   if(T.phase==='board'&&T.board){const B=T.board;if(B.sub==='intro'||B.sub==='idle')return boardTurn();return}
@@ -2280,11 +2346,11 @@ function endGame(){
   const w=ranking()[0],say=()=>{if(T.phase!=='end')return;DJ('dj_end',{n:w?uName(w):''});
   speak(s.play==='coop'?(T.coopWon?t('coopWin'):t('coopLose')):w?t('sayWin',{n:uName(w)}):'')};if(cere)setTimeout(say,5200);else say();
 }
-function toLobby(){clearTimeout(T.qTimer);T.opening=false;T.holdTill=0;T.susTill=0;banQ=[];T.pre=null;T.paused=null;T.board=null;T.tour=null;T.pot=null;T.phase='lobby';T.msg='';audio.pause();resetRate();T.bingo=null;T.battle=null;T.buzz=null;T.ev=null;
+function toLobby(){clearTimeout(T.qTimer);T.opening=false;T.holdTill=0;T.susTill=0;banQ=[];T.pre=null;T.paused=null;T.board=null;T.tour=null;T.pot=null;T.fd=null;T.phase='lobby';T.msg='';audio.pause();resetRate();T.bingo=null;T.battle=null;T.buzz=null;T.ev=null;
   for(const [id,p] of T.players){if(!p.online)T.players.delete(id)}
   T.units=new Map();fixHost();sync()}
 function canSkip(auto){return T.phase==='round'&&!T.buzz&&!(auto&&T.paused)&&!['herd','vibe','order','tm','scene','snd'].concat(auto?['who','escape']:[]).includes(curMode())}
-function skipRound(){T.round--;T.segRound--;T.sinceQuick=Math.max(0,T.sinceQuick-1);T.cur=null;nextRound()}
+function skipRound(){if(isDay()&&T.fd){T.fd.go=true;T.fd.pre=daySong(T.fd.opts[T.fd.win].L).catch(()=>null)}T.round--;T.segRound--;T.sinceQuick=Math.max(0,T.sinceQuick-1);T.cur=null;nextRound()}
 function fail(m){T.phase='error';T.msg=m;audio.pause();sync()}
 
 /* ---------- prijzen, hit & flop, eregalerij ---------- */
@@ -2319,10 +2385,11 @@ const hofTop=()=>Object.values(store.get('dt_hof',{})).sort((a,b)=>b.w-a.w||b.g-
 
 /* ---------- instellingen & live ---------- */
 function applySettings(n){if(!n||typeof n!=='object')return;const s=T.settings;
-  if(MODES.some(m=>m[0]===n.mode))s.mode=n.mode;
+  if(MODES.some(m=>m[0]===n.mode)&&(n.mode!=='fday'||FEST_OK)){if(n.mode!=='fday'&&s.mode==='fday'&&s.srcWas&&!n.src){s.src=s.srcWas;s.srcWas=''}s.mode=n.mode}
   if(['solo','teams','coop'].includes(n.play))s.play=n.play;
   if([2,3,4].includes(+n.teams))s.teams=+n.teams;
   if(['mix','pack','live'].includes(n.src)||(n.src==='fest'&&FEST_OK))s.src=n.src;
+  if(s.mode==='fday'&&s.src!=='fest'){s.srcWas=s.src==='live'?'mix':s.src;s.src='fest';festFix(s)}   /* een festivaldag speel je op een festival */
   if(n.fest||n.festYear){if(FEST[n.fest])s.fest=n.fest;if(+n.festYear)s.festYear=+n.festYear;if(FEST_OK)festFix(s)}
   if(Array.isArray(n.genres))s.genres=n.genres.filter(x=>GENRES.includes(x));
   if(Array.isArray(n.decades))s.decades=n.decades.map(Number).filter(x=>DECADES.includes(x));
@@ -2417,7 +2484,7 @@ function onMsg(conn,m,fp){
   }
   const p=fp||[...T.players.values()].find(x=>x.conn===conn);if(!p)return;
   if(m.t==='draft'){const u0=unitOf(p);if(u0){const d=m.m;u0.draft=(T.phase==='round'&&!u0.out&&d&&typeof d==='object'&&['place','year','order','vguess','fake','guess'].includes(d.t))?{m:d,by:p.id}:null}return}
-  if(T.paused&&!['react','rate','pause','lobby','vol'].includes(m.t))return;
+  if(T.paused&&!['react','rate','pause','lobby','vol','stopnow','live','pedit','kick','mkhost'].includes(m.t))return;
   const u=unitOf(p),cm=curMode(),tnow=now(),R=T.phase==='round'&&u&&!u.out;
   const A=()=>u.ans||(u.ans={});
   switch(m.t){
@@ -2453,6 +2520,7 @@ function onMsg(conn,m,fp){
     case 'vpick':if(T.phase==='round'&&cm==='vibe'&&T.vibe&&T.vibe.sub==='pick'&&T.vibe.dj===p.id&&Number.isInteger(m.i))vibePick(m.i);return;
     case 'vguess':if(R&&cm==='vibe'&&T.vibe&&T.vibe.sub==='guess'&&p.id!==T.vibe.dj&&vibeEligible(u)){const a=A();const pos=+m.pos;if(a.pos==null&&pos>=0&&pos<=100){a.pos=Math.round(pos);a.by=p.id;a.t=tnow-T.roundStart;sync()}}return;
     case 'bpick':if(T.phase==='battle'&&T.battle&&T.battle.sub==='predict'&&u&&!u.out&&!T.battle.preds.has(u.id)&&Number.isInteger(m.i)&&m.i>=0&&m.i<T.battle.size){T.battle.preds.set(u.id,{i:m.i,by:p.id});sync()}return;
+    case 'fdv':if(T.phase==='fdpick'&&T.fd&&T.fd.sub==='vote'&&p.unit&&(m.i===0||m.i===1)){T.fd.votes.set(p.id,m.i);sfx('stamp');sync();const on=[...T.players.values()].filter(q=>q.online&&q.unit);if(on.every(q=>T.fd.votes.has(q.id)))sched(dayDone,900)}return;
     case 'bvote':if(T.phase==='battle'&&T.battle&&T.battle.sub==='duel'&&u&&!u.out&&!T.battle.votes.has(u.id)&&(m.side===0||m.side===1)){T.battle.votes.set(u.id,{side:m.side,by:p.id,t:tnow-T.battle.startedAt});sync()}return;
     case 'buzz':doBuzz(p);return;
     case 'bans':if(T.buzz&&T.buzz.by===p.id&&T.bonusQ.options.includes(m.choice))resolveBuzz(m.choice);return;
@@ -2527,6 +2595,7 @@ function view(p){const s=T.settings,u=unitOf(p),cm=curMode();
   if(!inGame()){const w={};T.wishes.forEach((m,pid)=>{if(T.players.has(pid))w[m]=(w[m]||0)+1});v.wishes=w;v.myWish=T.wishes.get(p.id)||null}
   const rem=Math.max(0,T.deadline-(T.paused?T.paused.at:now()));
   if(T.phase==='deal'){if(T.anchor)v.anchor=pubSong(T.anchor)}
+  if(T.phase==='fdpick'&&T.fd){const F=T.fd;v.fd={sub:F.sub,win:F.win,mine:F.votes.has(p.id)?F.votes.get(p.id):null,opts:F.opts.map(o=>({band:o.band,stage:o.stage})),i:T.segRound+1,n:segRounds()}}
   if(T.phase==='round'&&u){const a=u.ans||{};v.remaining=T.buzz?Math.max(0,T.deadline-T.buzz.at):rem;
     v.ans={slot:a.slot,bonus:a.bonus,year:a.year,dir:a.dir,choice:a.choice,fake:a.fake,pos:a.pos,order:a.order||null,byName:pName(a.by||a.bby)};
     if(cm==='cover'||cm==='film')v.q={options:T.bonusQ.options};
@@ -2593,7 +2662,7 @@ function tick(){
 
 /* ---------- planning, pauze & vooraf laden ---------- */
 function sched(fn,ms){clearTimeout(T.qTimer);T.qFn=fn;T.qAt=now()+ms;T.qTimer=setTimeout(()=>{T.qFn=null;fn()},ms)}
-const pausable=()=>['round','reveal','quick','bingo','battle','segintro','howto','board','quickend','escape','potato','tourband','tournews'].includes(T.phase);
+const pausable=()=>['round','reveal','quick','bingo','battle','segintro','howto','board','quickend','escape','potato','tourband','tournews','fdpick'].includes(T.phase);
 function togglePause(){
   if(T.paused){const P=T.paused,d=now()-P.at;T.paused=null;
     T.deadline+=d;T.roundStart+=d;if(T.buzz){T.buzz.at+=d;T.buzz.until+=d}if(T.herd)T.herd.nextAt+=d;if(T.ord)T.ord.nextAt+=d;if(T.tm)T.tm.nextAt+=d;if(T.scn)T.scn.nextAt+=d;if(T.esc){T.esc.endAt+=d;T.esc.nextAt+=d;if(T.esc.solvedAt)T.esc.solvedAt+=d;if(T.esc.endShowAt)T.esc.endShowAt+=d}if(T.snd&&T.snd.nextAt)T.snd.nextAt+=d;if(T.pot){const Q=T.pot;Q.boomAt+=d;Q.lockUntil+=d;Q.pickUntil+=d;if(Q.showUntil)Q.showUntil+=d}if(T.tour&&T.tour.until)T.tour.until+=d;
@@ -2607,7 +2676,7 @@ function togglePause(){
 function takePre(cm){const P=T.pre;T.pre=null;return P&&P.mode===cm?P:null}
 function preloadAudio(r){try{(Array.isArray(r)?r:[r]).filter(Boolean).slice(0,2).forEach(s=>{const a=new Audio();a.preload='auto';a.src=s.preview})}catch(e){}}
 function prefetch(){T.pre=null;const s=T.settings;const cm=isBoard()?(T.board&&T.board.nextMode):curMode();
-  if(!cm||['bingo','battle'].includes(cm))return;
+  if(!cm||isDay()||['bingo','battle'].includes(cm))return;
   if(!isBoard()&&T.segRound>=segRounds())return;
   if(cardMode()&&s.quick&&T.sinceQuick>=s.quick)return;
   if(['tm','scene','snd'].includes(cm))return;
@@ -3048,7 +3117,7 @@ function tvHead(extra=''){const s=T.settings,cm=curMode();
   const left=cardMode()?`🃏 ${t('round',{n:T.segRound})}`:`${modeEm(cm)} ${t('m_'+cm)}`;
   const goal=isBoard()?t('boardGoal',{n:T.settings.boardLen}):cardMode()?t('firstTo',{n:s.target}):cm==='bingo'?t('bingoGoal'):cm==='battle'?stageName():t('roundsOf',{n:T.segRound,m:segRounds()});
   const x2=mult()>1?'<div class="pill x2">×2</div>':'';
-  return `<header class="tvtop">${evLabel()}<div class="pill">${left}</div>${festPill()}${x2}<div class="goal">${goal}</div>${s.play==='coop'?'<div class="lives" id="lives"></div>':''}${extra}</header>`}
+  return `<header class="tvtop">${evLabel()}<div class="pill">${left}</div>${festPill()}${zaalPill()}${x2}<div class="goal">${goal}</div>${s.play==='coop'?'<div class="lives" id="lives"></div>':''}${extra}</header>`}
 function srcLabel(){const s=T.settings;if(s.src==='live')return T.live?'🎧 <b>'+esc(T.live.name)+'</b>':'🎧 '+t('liveNone');
   if(s.src==='fest'){const f=festMeta(s.fest),E=festOf(s.fest,s.festYear);return f[1]+' <b>'+esc(f[2])+' '+s.festYear+'</b> · '+t('festBands',{b:E.bands})}
   if(s.src==='pack'){const p=PACKS.find(x=>x[0]===s.pack)||PACKS[0];return p[1]+' <b>'+t('pk_'+p[0])+'</b>'}
@@ -3172,6 +3241,7 @@ function tvScreen(){const s=T.settings;
     <div class="qrbox"><div id="qr"></div><div style="min-width:0"><div class="lbl">${t('scanOrGo')}</div><div class="url">${esc(shortUrl())}</div><div class="lbl">${t('code')}</div><div class="code">${T.code}</div></div></div>
     <div class="rules" id="rules"></div></div>
     <div class="lob-right"><h2>${t('players')} <span id="pcount"></span></h2><div id="tvPlayers"></div><div id="setSum" class="setsum"></div><div id="hof" class="hofbox"></div><div class="hint" id="lhint">${t('leaderHint')}<br><small>${t('remoteHint')}</small></div></div></div>`;
+  case 'fdpick':return dayScreen();
   case 'howto':{const cm=T.settings.mode;return `<div class="tv col"><div class="big-center"><div class="sub">${t('howtoT')}</div><div class="segem">${modeEm(cm)}</div><h1 class="wintitle">${t('m_'+cm)}</h1><div class="rules segrules">${t('rules_'+cm)}</div><div class="howbar"><i style="animation-duration:12s"></i></div><div class="hint">${t('howtoHint')}</div></div></div>`}
   case 'segintro':{if(T.tour)return tourCityScreen();const cm=curMode();const last=T.ev.idx===T.ev.list.length-1;return `<div class="tv col"><div class="big-center"><div class="sub">🎪 ${t('partN',{i:T.ev.idx+1,n:T.ev.list.length})}</div><div class="segem">${modeEm(cm)}</div><h1 class="wintitle">${t('m_'+cm)}</h1><div class="rules segrules">${t('rules_'+cm)}</div>${last&&s.double?`<div class="pill x2 big">×2 ${t('doublePts')}</div>`:''}<div id="scores" class="scores panel"></div></div></div>`}
   case 'deal':if(curMode()==='hl'&&T.anchor){const a=T.anchor;return `<div class="tv col">${tvHead()}<div class="big-center"><div class="sub">${t('startCard')}</div><div class="anchor-tv" style="--c:${decCol(a.year)}"><div class="lb">${t('prevSong')}</div><div class="y">${a.year}</div><div class="t">${esc(a.title)}</div><div class="a">${esc(a.artist)}</div></div><div class="sub">${t('hlExplain')}</div></div></div>`}
@@ -3244,7 +3314,7 @@ function renderTV(){if(MODE!=='tv')return;LANG=T.settings.lang;const app=$('#app
   if(!T.unlocked){if(T.probing)return;if(tvKey!=='unlock'+LANG){tvKey='unlock'+LANG;app.innerHTML=unlockHTML();const b=$('#unlockBtn');if(b&&b.focus)b.focus()}return}
   const cm=curMode();
   lights();eraSet();
-  const key=[T.phase,!!T.opening,T.round,T.segRound,T.ev?T.ev.idx:'',T.quick?T.quick.i+T.quick.sub:'',T.bingo?T.bingo.i+T.bingo.sub:'',T.buzz?T.buzz.by:'',T.fake?T.fake.sub:'',T.herd?T.herd.playing:'',T.vibe?T.vibe.sub:'',
+  const key=[T.phase,!!T.opening,T.fd&&T.phase==='fdpick'?T.fd.sub+[...T.fd.votes].join():'',T.round,T.segRound,T.ev?T.ev.idx:'',T.quick?T.quick.i+T.quick.sub:'',T.bingo?T.bingo.i+T.bingo.sub:'',T.buzz?T.buzz.by:'',T.fake?T.fake.sub:'',T.herd?T.herd.playing:'',T.vibe?T.vibe.sub:'',
     T.battle?T.battle.sub+T.battle.duel+T.battle.side:'',T.board?T.board.sub+T.board.turn+(T.board.msg?T.board.msg.txt:''):'',T.esc&&T.phase==='escape'?T.esc.i+T.esc.sub+T.esc.wrong.length+(T.esc.done?'d':'')+T.esc.playing+(T.esc.hint?JSON.stringify(T.esc.hint):''):'',T.who&&cm==='who'?T.who.votes.size:'',!!T.practice,T.pot?[T.pot.sub,T.pot.holder,T.pot.qi,T.pot.wrong.length,T.pot.bombs,[...T.pot.lives.values()].join('')].join(','):'',T.snd&&cm==='snd'?T.snd.sub+T.snd.subs.size+'v'+T.snd.votes.size+'/'+T.snd.playing+(T.snd.order?T.snd.order.length:''):'',T.scn?T.scn.playing+'/'+T.scn.heard:'',T.ord?T.ord.playing:'',T.tm?T.tm.i:'',T.settings.mode,cm,T.settings.play,LANG,['error','boot'].includes(T.phase)?T.msg:'',T.phase==='deal'&&T.anchor?'a':''].join('|');
   if(key!==tvKey){tvKey=key;let h;try{h=tvScreen()}catch(e){console.warn('tvScreen',e);tvKey='';h=`<div class="tv col"><div class="big-center">${vinylHTML('♪',true,'5s')}</div></div>`}if(T.practice&&['round','reveal','loading','deal'].includes(T.phase))h=`<div class="pracban">🧪 ${t('practiceBan')}</div>`+h;app.innerHTML=h;afterTV()}
   tvUpdate()}
@@ -3288,6 +3358,15 @@ function peerUp(code){if(T.code!==code||!window.Peer||(T.peer&&!T.peer.destroyed
     else if(['network','server-error','socket-error','socket-closed'].includes(e.type)){if(T.phase==='boot'){T.msg=t('retrying');renderTV()}setTimeout(()=>{if(!peer.destroyed&&!peer.open){try{peer.reconnect()}catch(x){}}},3000)}
   });
 }
+/* afstandsbediening, in alle spellen van jonb.be hetzelfde: OK = volgende of het pauzemenu, terug = pauzemenu, ⏯ of P = pauze aan en uit */
+const TV_NEXT=['reveal','quickend','segintro','howto','board','tourband','tournews','fdpick','error'];
+function tvOk(){if(!T.unlocked){unlock();return}if(T.paused){togglePause();return}if(T.opening||TV_NEXT.includes(T.phase)){hostNext();return}tvMenu(false)}
+function tvMenu(back){const J=window.JONB,home=J.homeItem();home.label=t('homeW');home.note='';const cl={emoji:'✕',label:t('closeW')};if(!T.unlocked)return J.confirmHome();
+  if(['lobby','boot','error'].includes(T.phase)){const n=[...T.players.values()].filter(p=>p.online).length;return J.menu({title:t('lobT'),sub:n?`${modeEm(T.settings.mode)} ${t('m_'+T.settings.mode)}`:'',items:[{emoji:'▶️',label:t('lobGo'),note:n?'':t('lobNone'),disabled:!n,act:()=>{if(T.phase==='error')toLobby();startGame()}},home,cl],focus:back?1:0})}
+  if(T.phase==='end')return J.menu({title:t('endT'),items:[{emoji:'🔁',label:t('endAgain'),act:()=>startGame()},{emoji:'🎛️',label:t('endOther'),act:()=>toLobby()},home,cl],focus:back?2:0});
+  if(!T.paused){if(!pausable())return J.confirmHome();togglePause()}
+  const on=()=>{if(T.paused)togglePause()},then=f=>()=>{on();f()};
+  J.pauze({lang:LANG==='en'?'en':'nl',resume:on,next:TV_NEXT.includes(T.phase)?then(hostNext):null,skip:canSkip()?{label:t('skipSong'),act:then(skipRound)}:null,stop:{act:()=>{clearTimeout(T.qTimer);T.paused=null;audio.pause();endGame()},sure:t('pzStop')},home:{act:J.leave,sure:t('homeKeep')}})}
 function tvInit(){
   document.body.classList.add('is-tv');
   /* op een liggend scherm (TV, laptop): meteen door naar de lobby als geluid mag; een telefoon die hier belandt krijgt de oude vraag */
@@ -3298,10 +3377,10 @@ function tvInit(){
   ['corner','cwarn','welcome'].forEach(id=>{if(!document.getElementById(id)||!document.getElementById(id).parentNode){}});
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-act="unlock"]'))unlock()});
   /* jonb.be: terug-toets (of OK in een lege lobby) vraagt of je terug wil naar het menu */
-  if(window.JONB)try{JONB.init({id:'music',font:true,text:(T.settings.lang||LANG)==='en'?{hint:'▲ ▼ choose · OK confirm · ↩ close',homeTitle:'Back to the menu?',homeSub:'You leave this game and go back to jonb.be.',homeGo:'To the menu',homeStay:'Stay here'}:{}})}catch(e){}
+  if(window.JONB)try{JONB.init({id:'music',font:true,onBack:()=>tvMenu(true),onOk:()=>tvOk(),onPause:e=>{if(!T.unlocked)return unlock();if(e&&e.key==='MediaPlay'&&!T.paused||e&&e.key==='MediaPause'&&T.paused)return;togglePause()},text:(T.settings.lang||LANG)==='en'?{hint:'▲ ▼ choose · OK confirm · ↩ close',homeTitle:'Back to the menu?',homeSub:'You leave this game and go back to jonb.be.',homeGo:'To the menu',homeStay:'Stay here'}:{}})}catch(e){}
   document.addEventListener('keydown',e=>{const k=e.key;
     if(!T.unlocked){if(k==='Enter'||k===' '||k==='MediaPlayPause'||k==='Select'){e.preventDefault();unlock()}return}
-    if(k==='p'||k==='P'||k==='MediaPlayPause'||k==='Pause'||k==='MediaPause'||k==='MediaPlay'){if(k==='MediaPlay'&&!T.paused)return;if(k==='MediaPause'&&T.paused)return;e.preventDefault();togglePause();return}
+    if(!window.JONB&&(k==='p'||k==='P'||k==='MediaPlayPause'||k==='Pause'||k==='MediaPause'||k==='MediaPlay')){if(k==='MediaPlay'&&!T.paused)return;if(k==='MediaPause'&&T.paused)return;e.preventDefault();togglePause();return}
     const ok=k==='Enter'||k==='Select'||k==='n'||k==='N'||k==='MediaTrackNext'||k==='MediaFastForward';
     if(T.paused){if(k==='Enter'||k==='Select'){e.preventDefault();togglePause()}return}
     if(T.phase==='lobby'){
@@ -3309,7 +3388,7 @@ function tvInit(){
       if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();const th=THEMES.map(x=>x[0]);const i=th.indexOf(T.settings.theme);applySettings({theme:th[(i+(k==='ArrowDown'?1:-1)+th.length)%th.length]});tvKey='';sync();renderTV();return}
       if(ok&&[...T.players.values()].some(p=>p.online)){e.preventDefault();startGame();return}
       if((k==='Enter'||k==='Select')&&window.JONB){e.preventDefault();JONB.confirmHome()}return}
-    if(ok&&['reveal','quickend','end','segintro','howto','board','tourband','tournews'].includes(T.phase)){e.preventDefault();hostNext()}});
+    if(ok&&['reveal','quickend','end','segintro','howto','board','tourband','tournews','fdpick'].includes(T.phase)){e.preventDefault();hostNext()}});
   setInterval(tick,250);
   /* PeerJS laadt op de achtergrond; tot het er is (of als het nooit komt) loopt alles via de omweg */
   window.addEventListener('dt-lib-peer',()=>{if(window.Peer&&T.code)peerUp(T.code)});
@@ -3354,7 +3433,7 @@ function updPawns(){const B=T.board;const L=BL;if(!B||!L||L.len!==B.len)return;c
     el.style.transform=`translate3d(${x.toFixed(2)}vh,${y.toFixed(2)}vh,${(L.sz*.13).toFixed(2)}vh)`;const a=B.anim.get(u.id);el.classList&&el.classList.toggle('moving',!!a&&a.cur!==a.to)})});
   const bc=document.getElementById('bchips');if(bc)bc.innerHTML=[...T.units.values()].sort((a,b)=>(b.pos||0)-(a.pos||0)).map(u=>{const mv=(B.moved||[]).find(m=>m.id===u.id);const st=mv&&mv.st&&B.sub!=='intro'?`<b class="${mv.st>0?'ok':'bad'}">${mv.st>0?'+':''}${mv.st}${u.boosted?' ⚡':''}</b>`:'';
     return `<div class="chip done" style="--c:${u.color}">${u.emoji} ${esc(uName(u))} · 📍${(u.pos||0)+1} ${st}${u.boost?' ⚡':''}</div>`}).join('')}
-function updPause(){const o=document.getElementById('pauseov');if(!o)return;const on=!!T.paused&&T.unlocked;if(on&&o.hidden)o.innerHTML=`<div class="pausebox"><div class="pz">⏸</div><h1 class="wintitle">${t('pauseT')}</h1><div class="sub">${t('pauseSub')}</div></div>`;o.hidden=!on}
+function updPause(){const o=document.getElementById('pauseov');if(!o)return;const on=!!T.paused&&T.unlocked;document.body.classList.toggle('pz',!!on);if(on&&o.hidden)o.innerHTML=`<div class="pausebox"><div class="pz">⏸</div><h1 class="wintitle">${t('pauseT')}</h1><div class="sub">${t('pauseSub')}</div><p>${t('pzHint')}</p></div>`;o.hidden=!on;if(!on&&window.JONB)JONB.pauzeSync(false)}
 
 /* ---------- DJ Plaat: de presentator ---------- */
 let djT=null,djLast=0,djTip=0;
@@ -3502,7 +3581,7 @@ function phKey(v){const a=v.ans||{};let k=[v.phase,v.round,v.me.host,v.lang,v.mo
   if(v.phase==='round'&&v.who)k+='|w'+v.who.my;
   if(v.pot){const Q=v.pot;k+='|pot'+Q.sub+Q.holder+Q.qi+Q.wrong.length+(Q.lock>0)+Q.lives.map(x=>x.n).join('')}
   if(v.tour&&['tourband','tournews','segintro'].includes(v.phase))k+='|t'+v.tour.idx;
-  if(v.practice)k+='|pr';
+  if(v.practice)k+='|pr';if(v.fd)k+='|fd'+v.fd.sub+v.fd.mine+v.fd.i;
   if(v.phase==='round'){const m=v.mode;
     if(m==='hitster')k+='|'+(a.slot==null?'place':a.bonus==null?'bonus':'done');
     else if(m==='year')k+='|'+(a.year==null?'pick':'done');
@@ -3602,11 +3681,11 @@ function guestLobby(v){return `<div class="hero"><div class="em">${v.me.emoji}</
 const sndBar=()=>`<div class="sec sndsec"><h3>🎺 ${t('sndLbl')}</h3><div class="sndbar">${[['horn','📯'],['drum','🥁'],['clap','👏'],['aww','😮']].map(([k,e])=>`<button data-act="snd" data-v="${k}">${e}</button>`).join('')}</div></div>`;
 function topBar(v){const me=v.me,u=v.unit;if(!u)return `<div class="ptop" style="--c:${me.color}"><span class="me">${me.emoji} ${esc(me.name)}${me.host?' 👑':''}</span><span style="flex:1"></span>${FAV.btn()}</div>`;
   const right=v.baseMode==='board'?`<span class="cn">📍 <b id="ppos">${(u.pos||0)+1}</b>/${v.boardLen}${u.boost?' ⚡':''}</span>`:v.cardMode?`<span class="cn">🃏 <b id="pcards">${u.timeline.length}</b>/${v.target}</span><span class="cn">🪙 <b id="pcoins">${u.coins}</b></span>`:`<span class="cn">⭐ <b id="pscore">${u.score}</b></span>`;
-  const pz=me.host&&['round','reveal','quick','bingo','battle','segintro','board','quickend','escape','howto','potato','tourband','tournews'].includes(v.phase)?`<button class="pzbtn" data-act="pause">⏸</button>`:'';
+  const pz=me.host&&['round','reveal','quick','bingo','battle','segintro','board','quickend','escape','howto','potato','tourband','tournews','fdpick'].includes(v.phase)?`<button class="jb-pz" data-act="pause" aria-label="${t('pauseBtn')}"></button>`:'';
   const lives=v.lives?`<span class="cn" id="plives">${u.out?'💀':'❤️'.repeat(Math.max(0,u.lives))}</span>`:'';
   const x2=v.mult>1?'<span class="cn x2s">×2</span>':'';
   const who=u.team||v.play==='coop'?`${u.emoji} ${esc(u.name)} <small>· ${me.emoji} ${esc(me.name)}${me.host?' 👑':''}</small>`:`${me.emoji} ${esc(me.name)}${me.host?' 👑':''}`;
-  return `<div class="ptop" style="--c:${u.color}"><span class="me">${who}</span>${x2}${lives}${right}${pz}${FAV.btn()}</div>`}
+  return `<div class="ptop" style="--c:${u.color}"><span class="me">${who}</span>${x2}${lives}${right}${FAV.btn()}${pz}</div>`}
 function roundPhone(v){const H=v.me.host,u=v.unit,a=v.ans||{},m=v.mode,me=v.me;
   const teamNote=v.play!=='solo'?`<div class="note">${t('teamTip')}</div>`:'';
   const byNote=n=>n&&n!==me.name?`<div class="note">${t('teamChose',{n:esc(n)})}</div>`:'';
@@ -3707,6 +3786,7 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
   case 'potato':return W(potPhone(v));
   case 'tourband':return W(tourBandPhone(v));
   case 'tournews':return W(tourNewsPhone(v));
+  case 'fdpick':return W(dayPhone(v,nextBtn));
   case 'howto':return W(`<div class="hero"><div class="em">${modeEm(v.baseMode)}</div><p>${t('howtoT')}</p><h2>${t('m_'+v.baseMode)}</h2></div><div class="sec"><p>${t('rules_'+v.baseMode)}</p></div>${H?`<button class="btn big" data-act="next" style="margin-top:auto">▶ ${t('howtoGo')}</button>`:`<p class="center small">${t('howtoWait')}</p>`}`);
   case 'segintro':if(v.tour)return W(tourCityPhone(v));return W(`<div class="hero"><div class="em">${modeEm(v.mode)}</div><p>🎪 ${t('partN',{i:v.ev.i+1,n:v.ev.n})}</p><h2>${t('m_'+v.mode)}</h2></div><div class="sec"><p>${t('md_'+v.mode)}</p></div>${H?`<button class="btn big" data-act="next" style="margin-top:auto">${t('startPart')}</button>`:''}`);
   case 'deal':if(v.anchor)return W(`<div class="hero"><div class="em">↕️</div><h2>${t('startCard')}</h2><p>${t('hlExplain')}</p></div><div class="tcard big" style="--c:${decCol(v.anchor.year)}"><b>${v.anchor.year}</b><span>${esc(v.anchor.title)}<br><small>${esc(v.anchor.artist)}</small></span></div>`);
@@ -3763,7 +3843,7 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
   case 'error':return W(`<div class="hero"><div class="em">😵</div><h2>${t('oops')}</h2><p>${esc(v.msg)}</p></div>${H?`<button class="btn big" data-act="next">${t('tryAgain')}</button><button class="btn ghost big" data-act="lobby">${t('backStart')}</button>`:''}`);
   }return W('')}
 function localPool(s){if(s.src==='fest')return festOf(s.fest,s.festYear).songs.length;if(s.src==='pack')return SONGS.filter(x=>[...s.pack].some(c=>x.tags.includes(c))).length;if(s.src==='live')return P.v&&P.v.live?P.v.live.n:0;return SONGS.filter(x=>[...x.tags].some(c=>s.genres.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year)))).length}
-const MODE_GROUPS=[['guess','🎯',['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','esc']],['film','🎬',['film','scene']],['party','🎉',['fake','herd','vibe','snd','who','potato']],['coop','🤝',['escape']],['long','🏆',['evening','tour','board','bingo','battle']]];
+const MODE_GROUPS=[['guess','🎯',['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','esc']],['film','🎬',['film','scene']],['party','🎉',['fake','herd','vibe','snd','who','potato']],['coop','🤝',['escape']],['long','🏆',['evening','fday','tour','board','bingo','battle']]];
 /* festival kiezen op de telefoon: festival, jaar en de affiche */
 function festPicker(s,set){const s2=festFix(Object.assign({},s)),f=festMeta(s2.fest),on=s.src==='fest';
   set('sfestb',on?`<button class="festban" data-act="festgo"><span>${f[1]}</span><div><b>${esc(f[2])} ${s2.festYear}</b><small>${t('festOnS')}</small></div><em>✎</em></button>`:`<button class="festban" data-act="festgo"><span>🎪</span><div><b>${t('festBanT')}</b><small>${t('festBanS')}</small></div><em>›</em></button>`);
@@ -3818,9 +3898,9 @@ function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const 
   else if(m==='battle')rules=`<h4>${t('battleSizeLbl')}</h4><div class="chipset">${chips('battleSize',[8,16],n=>t('battleN',{n}))}</div>`;
   else if(m!=='evening'&&m!=='board')rules=`<h4>${t('roundsLbl')}</h4><div class="chipset">${chips('rounds',[5,10,15,20],n=>t('roundsN',{n}))}</div>`;
   rules+=`<h4>${t('timeLbl')}</h4><div class="chipset">${chips('time',m==='bingo'?[15,20,30]:[20,30,45],n=>t('timeN',{n}))}</div>`;
-  const livesAble=s.play!=='coop'&&!['board','snd','who','escape','potato','tour'].includes(m)&&(m==='evening'||LIVES_OK.includes(m));
+  const livesAble=s.play!=='coop'&&!['board','fday','snd','who','escape','potato','tour'].includes(m)&&(m==='evening'||LIVES_OK.includes(m));
   if(livesAble)rules+=`<h4>💀 ${t('lastStanding')}</h4><div class="chipset">${chips('lives',[0,3],n=>n?t('livesN',{n}):t('off'))}</div>`;
-  const dblAble=!['bingo','hitster','board','snd','who','escape','potato','tour'].includes(m);
+  const dblAble=!['fday','bingo','hitster','board','snd','who','escape','potato','tour'].includes(m);
   if(['hitster','year','hl','buzz','chip','fake','herd','cover','order','type','tm','film','scene','esc'].includes(m))rules+=`<h4>🧪 ${t('practiceLbl')}</h4><div class="chipset"><button class="tg ${s.practice?'on':''}" data-act="ptog">${s.practice?'✔ '+t('practiceOn'):t('off')}</button></div><p class="small">${t('practiceTip')}</p>`;
   if(dblAble)rules+=`<h4>×2 ${t('doublePts')}</h4><div class="chipset">${chips('double',[0,1,3],n=>n===0?t('off'):n===1?t('dblLast'):t('dblLast3'))}</div>`;
   set('srules',rules+(livesAble&&s.lives?`<p class="small">${t('livesTip')}</p>`:'')+(dblAble&&s.double?`<p class="small">${t(m==='evening'?'dblTipEv':'dblTip')}</p>`:''));
@@ -3885,6 +3965,7 @@ function phoneClick(e){keepAwake();const b=e.target.closest&&e.target.closest('[
   case 'bonus':case 'quick':case 'bans':case 'chip':send({t:a,choice:b.dataset.v});lockOpts(b);return;
   case 'fvote':case 'herd':case 'vpick':case 'bpick':send({t:a,i:+b.dataset.v});lockOpts(b);return;
   case 'bvote':send({t:'bvote',side:+b.dataset.v});lockOpts(b);return;
+  case 'fdv':send({t:'fdv',i:+b.dataset.v});return;
   case 'wish':send({t:'wish',mode:v&&v.myWish===b.dataset.v?null:b.dataset.v});return;
   case 'snd':send({t:'snd',k:b.dataset.v});b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),300);return;
   case 'vol':send({t:'vol',d:+b.dataset.v});return;
@@ -3942,7 +4023,8 @@ function phoneClick(e){keepAwake();const b=e.target.closest&&e.target.closest('[
   case 'wmode':{const e=document.getElementById('sminfo');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth',block:'center'});return}
   case 'wstep':setStep(+b.dataset.v);return;
   case 'start':if(v&&!v.tvReady){const w=document.getElementById('tvwarn');if(w)w.innerHTML=`<div class="lost">${t('pressTvFirst')}</div>`}send({t:'start'});b.disabled=true;setTimeout(()=>{b.disabled=false},3000);return;
-  case 'pause':send({t:'pause'});return;
+  case 'pause':P.pzSet=false;send({t:'pause'});return;
+  case 'pzback':P.pzSet=false;if(P.v)updPausePhone(P.v);return;
   case 'share':shareResults(v);return;
   case 'unkick':P.kicked=false;renderPhone();return;
   case 'resetHeard':send({t:'resetHeard'});return;
@@ -3958,7 +4040,7 @@ function phoneClick(e){keepAwake();const b=e.target.closest&&e.target.closest('[
   case 'pota':{if(!v||!v.pot)return;send({t:'pot',a:b.dataset.v,i:v.pot.qi});lockOpts(b);buzz(30);return}
   case 'potto':send({t:'potto',id:b.dataset.v});document.querySelectorAll('[data-act="potto"]').forEach(x=>x.disabled=true);return;
   case 'repsend':send({t:'report',why:b.dataset.v});repOv(null);return;
-  case 'repclose':repOv(null);return;
+  case 'repclose':repOv(null);if(P.v&&P.v.paused)updPausePhone(P.v);return;
   case 'replist':P.reps=null;repOv(`<div class="em">🚩</div><p>…</p>`);send({t:'reps'});return;
   case 'repshare':{const L=P.reps||[];const tx=t('repMailT')+'\n\n'+repText(L);if(navigator.share){navigator.share({title:'Draaitafel',text:tx}).catch(()=>{})}else repCopy(tx);return}
   case 'repgit':{const L=P.reps||[];let body=t('repGitBody')+'\n\n'+repText(L);if(body.length>6000)body=body.slice(0,6000)+'\n…';window.open('https://github.com/jonfreak89/hitster/issues/new?title='+encodeURIComponent(t('repMailT')+' ('+L.length+')')+'&body='+encodeURIComponent(body),'_blank');return}
@@ -3972,6 +4054,7 @@ function phoneClick(e){keepAwake();const b=e.target.closest&&e.target.closest('[
 function phoneInit(){
   applyTheme('neon');
   document.addEventListener('click',phoneClick);
+  if(window.JONB){JONB.style();JONB.terug(phoneBack)}
   document.addEventListener('input',e=>{const id=e.target.id;if(id==='jname')P.name=e.target.value;if(id==='jcode'){e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');P.code=e.target.value}if(id==='tyin'){const x=e.target.value.trim();draft(x?{t:'guess',text:x}:null)}if(id==='fakein'){const x=e.target.value.trim();draft(x?{t:'fake',text:x}:null)}if(id==='yrange')setYear(+e.target.value);if(id==='vrange')setVpos(+e.target.value)});
   document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const id=e.target.id;if(!P.joined&&(id==='jname'||id==='jcode'))doJoin();if(id==='lq'){send({t:'lsearch',q:e.target.value});e.target.blur()}if(id==='tyin'){const tx=e.target.value.trim();if(tx)send({t:'guess',text:tx});return}if(id==='fakein'){const b=document.querySelector('[data-act="fsend"]');if(b)phoneClick({target:b})}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&P.joined){wake();if(!P.conn||!P.conn.open){setLost(true);retry(200)}}});
@@ -3997,12 +4080,22 @@ function boardPhone(v){const B=v.board||{};const H=v.me.host;const nb=H&&(B.sub=
   const msg=B.msg?`<div class="evcard"><span>${B.msg.em}</span><b>${esc(B.msg.txt)}</b></div>`:'';
   const nxt=B.next&&(B.sub==='intro'||B.sub==='idle')?`<div class="sec"><p>${t('nextChallenge')}</p><h3>${modeEm(B.next)} ${t('m_'+B.next)}</h3><p class="small">${t('md_'+B.next)}</p></div>`:'';
   return `<div class="hero"><div class="em">🎲</div><h2>${t('lookBoard')}</h2><p>${t('yourPos2',{p:(B.pos||0)+1,n:B.len})}</p></div>${B.sub!=='intro'?st:`<p class="center">${t('boardIntro')}</p>`}${B.boost?`<div class="note">⚡ ${t('boostOn')}</div>`:''}${msg}${nxt}${nb}`}
-function updPausePhone(v){const o=document.getElementById('pauseovp');if(!o)return;const on=!!v.paused;const k=on+'|'+v.me.host+LANG+v.vol+JSON.stringify(v.hs||{})+(P.stopArm?1:0);if(o.dataset.k!==k){o.dataset.k=k;o.innerHTML=on?`<div class="lostbox"><div class="em">⏸</div><b>${t('pauseT')}</b><p>${t('pauseSub')}</p>${v.me.host?`<div class="volrow"><button class="tg" data-act="vol" data-v="-1">🔉 −</button><b>${'▮'.repeat(v.vol||5)}${'▯'.repeat(5-(v.vol||5))}</b><button class="tg" data-act="vol" data-v="1">🔊 +</button></div><button class="btn big" data-act="pause">${t('resume')}</button>${hostMenu(v)}`:''}</div>`:''}o.hidden=!on}
+/* pauze op de telefoon: het menu van jonb.js, hetzelfde als in de Quiz en Escape. Instellingen (tijd, rondes, volume) staan in een eigen venster. */
+function updPausePhone(v){const o=document.getElementById('pauseovp');if(!o)return;const on=!!v.paused,J=window.JONB;if(!on)P.pzSet=false;const set=on&&v.me.host&&(P.pzSet||!J);
+  const k=set+LANG+v.vol+JSON.stringify(v.hs||{});if(o.dataset.k!==k){o.dataset.k=k;o.innerHTML=set?`<div class="lostbox"><h2>🎚️ ${t('pzSet')}</h2><div class="volrow"><button class="tg" data-act="vol" data-v="-1">🔉 −</button><b>${'▮'.repeat(v.vol||5)}${'▯'.repeat(5-(v.vol||5))}</b><button class="tg" data-act="vol" data-v="1">🔊 +</button></div>${hostMenu(v)}<button class="btn big" data-act="${J?'pzback':'pause'}">${J?t('pzBack'):t('resume')}</button></div>`:''}o.hidden=!set;
+  if(!J)return;const lg=LANG==='en'?'en':'nl';if(!v.me.host)return J.pauzeGast(on,lg);if(set)return;const rp=document.getElementById('repov');if(on&&rp&&!rp.hidden)return;
+  const go=m=>()=>{send({t:'pause'});send(m)},ph=v.phase,nx=['reveal','quickend','segintro','howto','tourband','tournews','fdpick','board'].includes(ph);
+  J.pauzeSync(on,()=>({phone:true,lang:lg,resume:()=>send({t:'pause'}),next:nx?go({t:'next'}):null,skip:ph==='round'?{label:t('skipSong'),act:go({t:'skip'})}:null,
+    players:{hold:true,act:()=>hmPlayers(P.v)},settings:{hold:true,act:()=>{P.pzSet=true;updPausePhone(P.v)}},stop:{act:()=>send({t:'stopnow'}),sure:t('pzStop')}}))}
+/* terug-knop van de telefoon: venster dicht, een stap terug, pauze, of vragen of je weg wil */
+function phoneBack(){const v=P.v,rp=document.getElementById('repov');if(rp&&!rp.hidden){repOv(null);if(v)updPausePhone(v);return}if(P.pzSet){P.pzSet=false;updPausePhone(v);return}
+  if(v&&v.me&&v.me.host){if(v.phase==='lobby'){if(P.step>1)return setStep(P.step-1)}else if(v.phase!=='end'&&v.phase!=='boot'){send({t:'pause'});return}}
+  if(window.JONB)JONB.verlaat(LANG==='en'?'en':'nl')}
 function hostMenu(v){const h=v.hs;if(!h)return '';const m=h.mode;const ch=(k,vals,cur,lbl)=>`<div class="chipset">${vals.map(x=>`<button class="tg ${String(cur)===String(x)?'on':''}" data-act="live" data-k="${k}" data-v="${x}">${lbl?lbl(x):x}</button>`).join('')}</div>`;
   const roundsOk=!['evening','tour','board','bingo','battle','escape','potato','hitster'].includes(m);const evOk=m==='evening';const spiceOk=['snd','who','tour'].includes(m);
   return `<div class="hostmenu"><h4>⏱️ ${t('hmTime')}</h4>${ch('time',[15,20,30,45],h.time,x=>x+' s')}${roundsOk?`<h4>🔢 ${t('hmRounds')}</h4>${ch('rounds',[5,10,15,20],h.rounds)}`:''}${evOk?`<h4>🔢 ${t('hmRounds')}</h4>${ch('evRounds',[3,4,5],h.evRounds)}`:''}
   ${spiceOk?`<h4>🌶️ ${t('spiceLbl')}</h4>${ch('spice',['family','stout','zwart'],h.spice,x=>t('spice_'+x))}`:''}
-  <button class="btn ghost" data-act="hmplayers">👥 ${t('hmPlayers')}</button><button class="btn ghost ${P.stopArm?'armed':''}" data-act="stopnow">🏁 ${P.stopArm?t('hmStopSure'):t('hmStop')}</button></div>`}
+  </div>`}
 function hmPlayers(v){const L=(v.players||[]);repOv(`<h2>👥 ${t('hmPlayers')}</h2><div style="width:100%">${L.map(p=>`<div class="prow2"><span class="e">${p.emoji}</span><span class="n">${esc(p.name)}${p.host?' 👑':''}${p.online?'':' 📵'}</span>
   <button class="tg" data-act="pren" data-v="${p.id}">✏️</button><button class="tg" data-act="pemo" data-v="${p.id}">🔄</button>${p.id===v.me.id?'':`<button class="tg kick ${P.kickArm===p.id?'armed':''}" data-act="pkick2" data-v="${p.id}">${P.kickArm===p.id?t('kickSure'):'✖'}</button>`}</div>`).join('')}</div><button class="btn big" data-act="repclose" style="width:100%">${t('repClose')}</button>`)}
 function shareResults(v){try{const W=1080,Hh=1350;const c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');if(!x)return;
