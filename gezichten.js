@@ -134,16 +134,13 @@ gothel|Mother Knows Best|Donna Murphy|2010
 ariel|Part of Your World|Jodi Benson|1989
 ariel|Part of Your World|Halle Bailey|2023
 ursula|Poor Unfortunate Souls|Pat Carroll|1989
-ursula|Poor Unfortunate Souls|Melissa McCarthy|2023
 sebastian|Under the Sea|Samuel E. Wright|1989
 sebastian|Kiss the Girl|Samuel E. Wright|1989
 sebastian|Under the Sea|Daveed Diggs|2023
 belle|Belle|Paige O'Hara|1991
-belle|Belle (Reprise)|Paige O'Hara|1991
 belle|How Does a Moment Last Forever (Montmartre)|Emma Watson|2017
 beest|Evermore|Dan Stevens|2017
-gaston|The Mob Song|Richard White|1991
-lumiere|Be Our Guest|Jerry Orbach|1991
+gaston|The Mob Song|Luke Evans|2017
 lumiere|Be Our Guest|Ewan McGregor|2017
 potts|Beauty and the Beast|Angela Lansbury|1991
 potts|Beauty and the Beast|Emma Thompson|2017
@@ -198,14 +195,13 @@ giselle|Happy Working Song|Amy Adams|2007
 jack|What's This?|Danny Elfman|1993
 jack|Jack's Lament|Danny Elfman|1993
 sally|Sally's Song|Catherine O'Hara|1993
-oogie|Oogie Boogie's Song|Ken Page|1993
+oogie|Oogie Boogie's Song|Ed Ivory|1993
 poppins|A Spoonful of Sugar|Julie Andrews|1964
 poppins|Feed the Birds (Tuppence a Bag)|Julie Andrews|1964
 poppins|Stay Awake|Julie Andrews|1964
 poppins|The Place Where Lost Things Go|Emily Blunt|2018
 bert|Chim Chim Cher-ee|Dick Van Dyke|1964
 elphaba|Defying Gravity|Idina Menzel|2003
-elphaba|The Wizard and I|Idina Menzel|2003
 elphaba|No Good Deed|Idina Menzel|2003
 elphaba|The Wizard and I|Cynthia Erivo|2024
 elphaba|I'm Not That Girl|Cynthia Erivo|2024
@@ -225,8 +221,7 @@ jessica|Why Don't You Do Right?|Amy Irving|1988
 rumi|Golden|HUNTR/X|2025
 sandy|Hopelessly Devoted to You|Olivia Newton-John|1978
 vanellope|A Place Called Slaughter Race|Sarah Silverman|2018
-cheshire|'Twas Brillig|Sterling Holloway|1951
-winifred|I Put a Spell on You|Bette Midler|1993
+winifred|One Way or Another (Hocus Pocus 2 Version)|Bette Midler|2022
 emily|Tears to Shed|Helena Bonham Carter|2005
 beetlejuice|The Whole "Being Dead" Thing|Alex Brightman|2019
 joker|For Once in My Life|Joaquin Phoenix|2024
@@ -239,16 +234,18 @@ cats|Memory|Elaine Paige|1981
 cats|Memory|Jennifer Hudson|2019
 bowser|Peaches|Jack Black|2023
 spongebob|Ripped Pants|SpongeBob SquarePants|1999
-spongebob|The Best Day Ever|SpongeBob SquarePants|2006
-spongebob|The F.U.N. Song|SpongeBob SquarePants|2001
+spongebob|The Best Day Ever|SpongeBob|2006
+spongebob|Goofy Goober Rock|SpongeBob SquarePants|2004
+patrick|Under My Rock|Patrick|2006
+spongebob|F.U.N. Song|SpongeBob|2001
 kermit|Rainbow Connection|Kermit|1979
 kermit|Bein' Green|Kermit|1970
 piggy|Never Before, Never Again|Miss Piggy|1979
 ken|I'm Just Ken|Ryan Gosling|2023
 grinch|You're a Mean One Mr. Grinch|Jim Carrey|2000
 vogel|If I Only Had a Brain|Ray Bolger|1939
-marceline|I'm Just Your Problem|Olivia Olson|2011
-marceline|Everything Stays|Olivia Olson|2015
+marceline|I'm Just Your Problem|Adventure Time|2011
+marceline|Everything Stays|Adventure Time|2015
 minion|I Swear|The Minions|2013
 minion|Y.M.C.A.|The Minions|2013
 minion|Another Irish Drinking Song|The Minions|2013
@@ -260,22 +257,16 @@ glinda|Thank Goodness|Kristin Chenoweth|2003
 sneeuwwitje|I'm Wishing|Adriana Caselotti|1937
 assepoester|Sing Sweet Nightingale|Ilene Woods|1950
 assepoester|A Dream Is a Wish Your Heart Makes|Lily James|2015
-aladdin|Proud of Your Boy|Clay Aiken|2004
 frank|I Can Make You a Man|Tim Curry|1975
-phantom|The Point of No Return|Gerard Butler|2004
 poppins|A Cover Is Not the Book|Emily Blunt|2018
 poppins|Can You Imagine That?|Emily Blunt|2018
-plop|Kabouter Plop|Kabouter Plop|1998
 plop|Kabouterdans|Kabouter Plop|2000
-plop|Kaboutertje|Kabouter Plop|1999
 plop|Lalala|Kabouter Plop|1999
 piet|Piet Piraat|Piet Piraat|2001
-piet|Piraten potpourri|Piet Piraat|2003
 mindy|Mega Mindy|Mega Mindy|2006
 mindy|Mega Mindy Tijd|Mega Mindy|2007
 samson|Samsonrock|Samson & Gert|1991
 samson|Alles is op|Samson & Gert|1994
-samson|De leeuw is los|Samson & Gert|1995
 samson|Wij zijn bij de brandweer|Samson & Gert|1992
 samson|Als je bang bent|Samson & Gert|1996
 samson|Mexico|Samson & Gert|1997
