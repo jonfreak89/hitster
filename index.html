@@ -28,6 +28,7 @@
 <script src="festivals.js"></script>
 <script src="muziek.js"></script>
 <script src="zalen.js"></script>
+<script src="gezichten.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -640,6 +641,28 @@ details.look summary{cursor:pointer;font-weight:800;font-size:1.05rem;list-style
 .covframe img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);animation:unblur 30s linear forwards}
 @keyframes unblur{0%{filter:blur(7vh) saturate(1.6)}60%{filter:blur(2.2vh) saturate(1.2)}100%{filter:blur(.5vh)}}
 .covq .fopts{flex:0 1 46%}
+/* wie zingt dit? */
+.fcgrid{display:grid;grid-template-columns:repeat(var(--k),1fr);gap:1.6vh;width:100%;justify-content:center}
+.fcgrid.r2{--h:27vh;max-width:150vh}.fcgrid.r1{--h:40vh;max-width:calc(var(--k)*30vh)}.fcgrid.rv{--h:13.5vh;gap:.9vh;margin:.8vh 0}
+.fctile{position:relative;height:calc(var(--h)*var(--z,1));border-radius:1.8vh;overflow:hidden;background:#1b1030;border:.35vh solid rgba(255,255,255,.22);animation:pop .45s both;transition:opacity .5s,transform .5s,filter .5s}
+.fctile img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.fcn{position:absolute;left:.8vh;top:.8vh;min-width:4.6vh;height:4.6vh;border-radius:1.2vh;background:var(--yel);color:#201000;font:900 2.8vh/4.6vh var(--hd);text-align:center}
+.fctile b{position:absolute;left:0;right:0;bottom:0;padding:3vh .8vh 2.1vh;font:800 2.1vh/1.1 var(--bd);text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.fctile i{position:absolute;right:.5vh;bottom:.3vh;left:.5vh;font:500 1.15vh/1.2 var(--bd);text-align:right;color:rgba(255,255,255,.8);text-shadow:0 0 .4vh #000,0 0 .4vh #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fctile.gone{opacity:.1;filter:grayscale(1);transform:scale(.86);animation:none}
+.fcgrid.rv .fctile{animation:none;border-width:.25vh}.fcgrid.rv .fcn{min-width:2.8vh;height:2.8vh;font-size:1.7vh;line-height:2.8vh;border-radius:.8vh;left:.4vh;top:.4vh}.fcgrid.rv .fctile b{font-size:1.7vh;padding:2vh .4vh .7vh}.fcgrid.rv .fctile i{display:none}
+.fcgrid.rv .dim{opacity:.62}.fcgrid.rv .win{border-color:#3ee08f;box-shadow:0 0 2vh #3ee08f}
+.fcov img{object-position:50% 18%}
+.fcph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fcph:has(>:nth-child(6):last-child),.fcph:has(>:nth-child(8):last-child){grid-template-columns:repeat(2,1fr)}
+.fcb{position:relative;padding:0;border:3px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden;aspect-ratio:1/1.12;background:#1b1030;transition:opacity .3s,transform .15s}
+.fcph:has(>:nth-child(8):last-child) .fcb{aspect-ratio:1/.76}
+.fcb:active{transform:scale(.95)}.fcb img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;pointer-events:none}
+.fcb span{position:absolute;left:5px;top:5px;min-width:26px;height:26px;border-radius:8px;background:var(--yel);color:#201000;font:900 15px/26px var(--hd);text-align:center}
+.fcb b{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;font:800 12px/1.15 var(--bd);color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.fcb.gone{opacity:.12;filter:grayscale(1)}.fcph.done .fcb{opacity:.35}.fcph.done .picked{opacity:1;border-color:#fff}
+.fcwas{display:flex;gap:12px;align-items:center;justify-content:center}.fcwas img{width:86px;height:100px;border-radius:12px;object-fit:cover;object-position:50% 18%}.fcwas b{font:800 1.1rem var(--hd)}.fcwas small{display:block;color:var(--mute);margin-top:3px}.fcwas small b{font:700 1em var(--bd)}
+.fcall{background:rgba(255,255,255,.06);border-radius:14px;padding:12px}.fcall summary{font-weight:800;cursor:pointer}.fcrow{display:flex;gap:10px;align-items:center;margin-top:9px}.fcrow img{width:44px;height:52px;border-radius:8px;object-fit:cover;object-position:50% 18%;flex:none}.fcrow div{flex:1;min-width:0;text-align:left}.fcrow small{display:block;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fcrow a{color:inherit}.fcrow .btn{width:auto;padding:8px 12px;flex:none}
 .stile.hid{opacity:.45}.stile.hid b{font-size:5vh}
 .tmmax{display:inline-block;margin-left:1.5vh;padding:.4vh 1.6vh;border-radius:99px;background:#ffd23f;color:#201000;font-size:.7em;font-weight:800}
 .olist{display:flex;flex-direction:column;gap:1vh;margin:1.5vh 0}
@@ -1680,6 +1703,19 @@ newVersion:"A new version is available. Reload the page when the game is over.",
 practiceLbl:"Practice round",practiceOn:"Practice round first",practiceTip:"The first round doesn't count, so everyone learns the buttons.",practiceBan:"Practice round · doesn't count",practiceOver:"That was the practice round! Now it's for real.",
 hmTime:"Time per round",hmRounds:"Number of rounds",hmPlayers:"Manage players",hmStop:"Stop now and show results",hmStopSure:"Sure? Tap again",hmNewName:"New name"}};
 Object.assign(I18N.nl,I18N_ADD16.nl);Object.assign(I18N.vl,I18N_ADD16.nl,I18N_ADD16.vl);Object.assign(I18N.en,I18N_ADD16.en);
+/* ---------- wie zingt dit? ---------- */
+const I18N_FACE={nl:{m_face:"Wie zingt dit?",md_face:"Je hoort een liedje en ziet tot 10 foto's. Tik op wie het zingt: een personage uit een film of een artiest.",
+rules_face:"📸 Er speelt een liedje en je ziet een rij foto's.<br>👆 Tik op je telefoon op de foto van wie het zingt.<br>⏳ Halverwege valt de helft van de foute foto's weg. Wie eerder kiest, krijgt meer punten.",
+faceAskF:"Welk personage zingt dit?",faceAskA:"Wie zingt dit?",faceSub:"Tik op de juiste foto op je telefoon. Halverwege vallen er {n} weg.",faceSubGone:"{n} foto's zijn weg. Nu nog 1 of 2 punten.",faceTip:"Hoe sneller juist, hoe meer punten.",faceTipGone:"Een deel is weg. Nu nog 1 of 2 punten.",
+faceWhoLbl:"Welke foto's?",face_film:"Personages uit films",face_art:"Artiesten",face_mix:"Door elkaar",faceTip_film:"Elsa tussen de andere prinsessen, Scar tussen de schurken. Met eigen liedjes. De foto's zijn echte mensen in kostuum.",faceTip_art:"Artiesten uit dezelfde stijl en tijd, uit de muziek die je kiest. Als het kan met een foto uit de jaren van het liedje.",faceTip_mix:"De ene keer een personage, de andere keer een artiest.",
+faceNLbl:"Hoeveel foto's?",faceNmLbl:"Namen onder de foto's",facePhoto:"Foto {n}",faceYou:"Jij koos {n}",faceAll:"📸 Wie stond er op de foto's?",faceBad:"Foto klopt niet",faceBadTip:"Klopt een foto niet? Tik op 🚩, dan komt hij niet meer terug.",faceBadPh:"Die foto komt niet meer terug",faceBadOk:"Foto van {n} komt niet meer terug",faceErr:"Ik vind nu geen foto's. Kijk het internet na en probeer opnieuw."},
+vl:{},
+en:{m_face:"Who's singing?",md_face:"You hear a song and see up to 10 photos. Tap who sings it: a movie character or an artist.",
+rules_face:"📸 A song plays and you see a row of photos.<br>👆 On your phone, tap the photo of whoever sings it.<br>⏳ Halfway through, half of the wrong photos drop out. Choose earlier for more points.",
+faceAskF:"Which character sings this?",faceAskA:"Who sings this?",faceSub:"Tap the right photo on your phone. Halfway, {n} drop out.",faceSubGone:"{n} photos are gone. Only 1 or 2 points left.",faceTip:"The faster you're right, the more points.",faceTipGone:"Some are gone. Only 1 or 2 points left.",
+faceWhoLbl:"Which photos?",face_film:"Movie characters",face_art:"Artists",face_mix:"Mixed",faceTip_film:"Elsa among the other princesses, Scar among the villains. Uses its own songs. The photos are real people in costume.",faceTip_art:"Artists from the same style and time, from the music you pick. With a photo from around the song's year when there is one.",faceTip_mix:"Sometimes a character, sometimes an artist.",
+faceNLbl:"How many photos?",faceNmLbl:"Names under the photos",facePhoto:"Photo {n}",faceYou:"You chose {n}",faceAll:"📸 Who was in the photos?",faceBad:"Wrong photo",faceBadTip:"Wrong photo? Tap 🚩 and it won't come back.",faceBadPh:"That photo won't come back",faceBadOk:"The photo of {n} won't come back",faceErr:"I can't find photos right now. Check the internet and try again."}};
+Object.assign(I18N.nl,I18N_FACE.nl);Object.assign(I18N.vl,I18N_FACE.nl,I18N_FACE.vl);Object.assign(I18N.en,I18N_FACE.en);
 /* ---------- festival ---------- */
 const I18N_FEST={nl:{srcFest:"Festival",festBanT:"Speel op een festival",festBanS:"Graspop, Werchter, Tomorrowland… kies een jaar",festOnS:"Kies nu je spelvorm. Alles speelt op dit festival.",festPick:"Welk festival?",festYear:"Welk jaar?",festRnd:"Verras me",
 festCount:"{b} bands en {n} nummers in het spel",festFade:"Lichte namen staan op de affiche, maar hebben nog geen nummers in het spel.",festThin:"Van dit jaar heb ik enkel de grote namen, zonder podia.",festThinS:"Op welk podium ze stonden, weet ik van dit jaar niet.",festOff:"Van het festival gaan",
@@ -1699,11 +1735,11 @@ Object.assign(I18N.nl,I18N_FEST.nl);Object.assign(I18N.vl,I18N_FEST.nl,I18N_FEST
    Verbinding: PeerJS (WebRTC), gratis openbare koppelserver
    ========================================================= */
 const PREFIX='draaitafel-v2-';
-const MODES=[['evening','🎪'],['hitster','🃏'],['year','📅'],['hl','↕️'],['buzz','🔔'],['chip','🐿️'],['snip','✂️'],['fake','🎭'],['herd','🐑'],['vibe','🎚️'],['cover','🖼️'],['order','🔢'],['type','⌨️'],['tm','⏳'],['film','🎞️'],['esc','🎤'],['scene','🍿'],['snd','🎭'],['who','🙋'],['potato','💣'],['tour','🚌'],['escape','🔐'],['battle','🥊'],['bingo','🎱'],['board','🎲'],['fday','🎪']];
-const BOARD_MODES=['year','hl','chip','buzz','herd','fake','cover','order','type','tm','film','scene','esc'];
-const EV_MODES=['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','film','scene','esc','fake','herd','vibe','battle'];
-const COOP_OK=['hitster','year','hl','chip','snip','vibe','cover','order','type','tm','film','scene','esc','escape'];
-const LIVES_OK=['hitster','year','hl','buzz','chip','snip','fake','herd','vibe','cover','order','type','tm','film','scene','esc'];
+const MODES=[['evening','🎪'],['hitster','🃏'],['year','📅'],['hl','↕️'],['buzz','🔔'],['chip','🐿️'],['snip','✂️'],['fake','🎭'],['herd','🐑'],['vibe','🎚️'],['cover','🖼️'],['order','🔢'],['type','⌨️'],['tm','⏳'],['film','🎞️'],['esc','🎤'],['face','📸'],['scene','🍿'],['snd','🎭'],['who','🙋'],['potato','💣'],['tour','🚌'],['escape','🔐'],['battle','🥊'],['bingo','🎱'],['board','🎲'],['fday','🎪']];
+const BOARD_MODES=['year','hl','chip','buzz','herd','fake','cover','order','type','tm','film','scene','esc','face'];
+const EV_MODES=['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','film','scene','esc','face','fake','herd','vibe','battle'];
+const COOP_OK=['hitster','year','hl','chip','snip','vibe','cover','order','type','tm','film','scene','esc','face','escape'];
+const LIVES_OK=['hitster','year','hl','buzz','chip','snip','fake','herd','vibe','cover','order','type','tm','film','scene','esc','face'];
 /* spelvormen die pas leuk zijn (of pas kunnen) vanaf 3 spelers */
 const NEED3=['snd','who','herd','fake','battle'];
 /* Kortste fragment: zo lang duurt elk fragment (seconden), de stilte ertussen en de tijd na het laatste */
@@ -1740,7 +1776,7 @@ const MODE=(params.has('r')||params.has('join'))?'phone':'tv';
    ========================================================= */
 const T={code:null,peer:null,players:new Map(),units:new Map(),phase:'boot',msg:'',unlocked:false,joinUrl:'',
   settings:{mode:'hitster',play:'solo',teams:2,src:'mix',genres:GENRES.filter(g=>!'mvqc'.includes(g)),decades:DECADES.slice(),pack:'t',fest:'gmm',festYear:2008,target:10,rounds:10,time:30,quick:4,bingo:4,
-    theme:'neon',lang:defLang(),voice:true,crowd:true,show:true,lives:0,double:0,evModes:['year','herd','fake','chip','battle'],evRounds:3,battleSize:8,fame:'mix',boardLen:30,boardModes:['year','hl','chip','buzz','herd','fake','cover','order','type','tm'],textSize:'M',mascot:true,vol:5,spice:'family',sndVar:'jury',sndMe:false,escMin:6},
+    theme:'neon',lang:defLang(),voice:true,crowd:true,show:true,lives:0,double:0,evModes:['year','herd','fake','chip','battle'],evRounds:3,battleSize:8,fame:'mix',boardLen:30,boardModes:['year','hl','chip','buzz','herd','fake','cover','order','type','tm'],textSize:'M',mascot:true,vol:5,spice:'family',sndVar:'jury',sndMe:false,face:'mix',faceN:10,faceNm:false,escMin:6},
   live:null,liveStatus:'',liveResults:null,used:new Set(),round:0,segRound:0,sinceQuick:0,cur:null,roundStart:0,deadline:0,bonusQ:null,quick:null,qTimer:null,
   anchor:null,buzz:null,buzzWin:null,board:null,pre:null,paused:null,qFn:null,qAt:0,locked:new Set(),bingo:null,fake:null,herd:null,vibe:null,chip:null,snip:null,ord:null,tm:null,battle:null,ev:null,
   awards:null,coopWon:null,record:null,ratings:new Map(),hitflop:null,vol:1,lastSec:-1,explained:new Set(),wishes:new Map()};
@@ -1948,7 +1984,7 @@ async function startSegment(){clearTimeout(T.qTimer);if(T.settings.mode==='escap
   if(T.settings.practice&&!T.practiceDone&&!isEvening()&&!isBoard()&&!isDay()&&PRACTICE_OK.includes(cm))practiceStart();
   nextRound();
 }
-const PRACTICE_OK=['hitster','year','hl','buzz','chip','snip','fake','herd','cover','order','type','tm','film','scene','esc'];
+const PRACTICE_OK=['hitster','year','hl','buzz','chip','snip','fake','herd','cover','order','type','tm','film','scene','esc','face'];
 function practiceStart(){T.practiceDone=true;const snapU=new Map();T.units.forEach(u=>snapU.set(u.id,JSON.parse(JSON.stringify({score:u.score,lives:u.lives,out:u.out,streak:u.streak,coins:u.coins,timeline:u.timeline,sheep:u.sheep}))));
   const snapP=new Map();T.players.forEach(p=>snapP.set(p.id,JSON.parse(JSON.stringify(p.st))));T.practice={snapU,snapP}}
 function practiceEnd(){const R=T.practice;T.practice=null;if(!R)return;T.units.forEach(u=>{const o=R.snapU.get(u.id);if(o)Object.assign(u,o);else{u.score=0}});
@@ -1960,7 +1996,7 @@ async function nextRound(){
   if(cm==='hl'&&T.cur&&T.cur.year)T.anchor=T.cur;
   if(cardMode()&&s.quick&&T.sinceQuick>=s.quick){T.sinceQuick=0;return startQuick()}
   T.sinceQuick++;T.round++;T.segRound++;T.phase='loading';audio.pause();resetRate();
-  T.buzz=null;T.buzzWin=null;T.locked=new Set();T.fake=null;T.herd=null;T.vibe=null;T.chip=null;T.snip=null;T.ord=null;T.tm=null;T.scn=null;T.units.forEach(u=>{u.ans=null;u.res=null;u.draft=null;u.fakeErr=false;u._s0=u.score});
+  T.buzz=null;T.buzzWin=null;T.locked=new Set();T.fake=null;T.herd=null;T.vibe=null;T.chip=null;T.snip=null;T.ord=null;T.tm=null;T.scn=null;T.face=null;T.units.forEach(u=>{u.ans=null;u.res=null;u.draft=null;u.fakeErr=false;u._s0=u.score});
   const pre=takePre(cm);if(!(pre&&pre.done))sync();
   try{
     if(cm==='herd')return await startHerdRound(pre);
@@ -1969,14 +2005,15 @@ async function nextRound(){
     if(cm==='tm')return await startTmRound();
     if(cm==='scene')return await startSceneRound();
     if(cm==='snd')return await startSndRound();
-    let song=isDay()?await T.fd.pre:pre?await pre.p:null;if(isDay()&&song)T.used.add(song.key);if(!song)song=await getPlayableSong(needYear(),cm==='film'?srcPool():cm==='esc'?escPool():undefined);
+    let F=null;if(cm==='face'){F=(pre&&await pre.p)||(await takeFaceWarm())||(await faceRound());if(T.phase!=='loading')return;if(!F)return fail(t('faceErr'))}
+    let song=F?F.song:isDay()?await T.fd.pre:pre?await pre.p:null;if(isDay()&&song)T.used.add(song.key);if(!song)song=await getPlayableSong(needYear(),cm==='film'?srcPool():cm==='esc'?escPool():undefined);
     if(cm==='esc'&&song&&!song.cc)song=await getPlayableSong(false,escPool());
     if(cm==='film'&&song&&!song.src)song=await getPlayableSong(false,srcPool());
     if(cm==='cover'&&song&&!song.cover){const s2=await getPlayableSong(false);if(s2&&s2.cover)song=s2}
     if(T.phase!=='loading')return;
     if(!song)return fail(t('errNone'));
-    T.cur=song;
-  }catch(e){return fail(t('errDeezer'))}
+    T.cur=song;if(F)T.face=Object.assign(F,{gone:[],drop:faceDrop(F)});
+  }catch(e){return fail(t(cm==='face'?'faceErr':'errDeezer'))}
   const song=T.cur;
   if(cm==='hitster'){const type=/[fv]/.test(song.tags||'')?'title':(Math.random()<.5?'title':'artist');T.bonusQ=makeQ(song,type)}
   else if(cm==='buzz')T.bonusQ=makeQ(song,'both');
@@ -1984,6 +2021,7 @@ async function nextRound(){
   else if(cm==='cover')T.bonusQ=makeQ(song,'both');
   else if(cm==='film')T.bonusQ=makeSrcQ(song);
   else if(cm==='esc')T.bonusQ=makeEscQ(song);
+  else if(cm==='face')T.bonusQ={type:'face',options:T.face.options,answer:T.face.answer};
   else if(cm==='who')T.who={q:whoPrompt(),votes:new Map()};
   else T.bonusQ=null;
   if(isDay()){if(T.bonusQ)T.bonusQ=makeQ(song,'title',T.fd.opts[T.fd.win].L);T.fd.go=false}
@@ -1994,6 +2032,13 @@ async function nextRound(){
   if(cm==='snip')T.snip={i:-1,playing:false,done:false,nextAt:now()+1800,tok:0};
   sync();announceRound();
 }
+/* Wie zingt dit?: foto's en liedje samen opzoeken (gezichten.js). In de lobby staat de eerste ronde al klaar. */
+const faceRound=()=>{const s=T.settings;return makeFace({kind:s.face||'mix',n:s.faceN||10,pool:pool(),fest:s.src==='fest',get:L=>getPlayableSong(false,L)})};
+const faceSig=()=>{const s=T.settings;return JSON.stringify([s.face,s.faceN,s.src,s.pack,s.fest,s.festYear,s.genres,s.decades,s.fame,LANG])};
+let faceW=null,faceWT=0;
+function faceWarm(){if(MODE!=='tv'||(faceW&&faceW.k===faceSig()))return;clearTimeout(faceWT);faceWT=setTimeout(()=>{if(T.phase!=='lobby'||T.settings.mode!=='face')return;const k=faceSig();if(faceW&&faceW.k===k)return;const j=faceW={k,p:faceRound().then(r=>{if(r)preloadAudio(r.song);else if(faceW===j)faceW=null;return r}).catch(()=>{if(faceW===j)faceW=null;return null})}},700)}
+async function takeFaceWarm(){const w=faceW;faceW=null;return w&&w.k===faceSig()?w.p:null}
+function faceTick(){const F=T.face;if(!F||F.gone.length||!F.drop.length||now()<T.roundStart+roundTime()*500)return;F.gone=F.drop;sfx('double');sync()}
 /* vragen en schalen niet herhalen tot ze allemaal geweest zijn (onthouden op de tv, ook voor een volgende avond) */
 function pickFresh(kind,n){const k='dt_used_'+kind;let used=store.get(k,[]);if(!Array.isArray(used))used=[];used=used.filter(i=>i<n);if(used.length>=n)used=[];
   const free=[];for(let i=0;i<n;i++)if(!used.includes(i))free.push(i);const i=free[Math.floor(Math.random()*free.length)];used.push(i);store.set(k,used);return i}
@@ -2025,7 +2070,7 @@ function festScene(){const e=document.getElementById('fest');if(!e)return;const 
   let q=0;if(T.phase==='end')q=1;else if(!['lobby','boot','error'].includes(T.phase)&&!T.opening){const m=segRounds();q=m>1&&m<100?(T.segRound-1)/(m-1):Math.min(1,(T.log||[]).length/12)}
   e.dataset.sky=q<.25?0:q<.5?1:q<.75?2:3}
 const festAct=c=>T.settings.src==='fest'&&c?festOf(T.settings.fest,T.settings.festYear).act.get(c.key):null;
-const FEST_MULTI=['order','herd','tm','scene','snd','who','film','esc','bingo','battle','vibe'];
+const FEST_MULTI=['order','herd','tm','scene','snd','who','film','esc','face','bingo','battle','vibe'];
 function festPill(){const s=T.settings;if(s.src!=='fest'||['film','scene','esc'].includes(curMode()))return '';const a=['round','reveal'].includes(T.phase)&&!FEST_MULTI.includes(curMode())?festAct(T.cur):null;const f=festMeta(s.fest);return `<div class="pill festpill" style="--fa:${f[4]};--fb:${f[5]}">${f[1]} ${esc(f[2])} ${s.festYear}${a&&a.stage?' · '+esc(a.stage):''}</div>`}
 function festLine(c){const a=festAct(c);return a?`<div class="fstg">🎪 ${a.stage?t('festAt',{s:esc(a.stage)}):t('festBill')}</div>`:''}
 /* de affiche op tv */
@@ -2034,7 +2079,7 @@ function posterHTML(){const s=T.settings,f=festMeta(s.fest),E=festOf(s.fest,s.fe
 /* de zaal: hoort er één plek bij de gekozen muziek (metal, strand, jaren 80…), dan sta je daar. Tekeningen: zalen.js */
 const GEN_VEN={p:'stadion',r:'rock',d:'club',x:'fuif',h:'hiphop',m:'metal',n:'fuif',b:'fuif',f:'bios',v:'bios'};
 function zaalId(){if(typeof PACK_VEN==='undefined'||!showOn()||['boot','error'].includes(T.phase))return '';const s=T.settings;if(['board','escape'].includes(s.mode))return '';
-  if(inGame()&&T.phase!=='end'){const m=curMode();if(m==='film'||m==='scene')return 'bios';if(m==='esc')return 'arena'}
+  if(inGame()&&T.phase!=='end'){const m=curMode();if(m==='film'||m==='scene')return 'bios';if(m==='esc')return 'arena';if(m==='face'&&T.face&&T.face.kind==='film')return 'bios'}
   if(s.src==='fest'||s.src==='live')return '';if(s.mode==='tour'){const g=tourCityGenre();return g?GEN_VEN[g]||'':''}
   if(s.src==='pack')return PACK_VEN[s.pack]||'';if(s.genres.length===1)return GEN_VEN[s.genres[0]]||'';return s.decades.length===1?PACK_VEN['d'+String(s.decades[0]).slice(2)]||'':''}
 let zaalNu='';
@@ -2084,7 +2129,7 @@ function unitDone(u){const cm=curMode(),a=u.ans;
   if(cm==='herd')return !!(T.herd&&T.herd.votes.has(u.id));
   if(cm==='vibe'){if(!T.vibe||T.vibe.sub!=='guess')return false;if(!vibeEligible(u))return true;return !!(a&&a.pos!=null)}
   if(!a)return false;
-  if(cm==='hitster')return a.slot!=null&&a.bonus!=null;if(cm==='year')return a.year!=null;if(cm==='hl')return !!a.dir;if(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film'||cm==='scene'||cm==='esc')return a.choice!=null;if(cm==='snd')return false;if(cm==='who')return !!(T.who&&T.who.votes.has(u.id));if(cm==='type')return !!(a.gotT&&a.gotA);if(cm==='order')return !!a.order;if(cm==='tm')return a.year!=null;return false}
+  if(cm==='hitster')return a.slot!=null&&a.bonus!=null;if(cm==='year')return a.year!=null;if(cm==='hl')return !!a.dir;if(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film'||cm==='scene'||cm==='esc'||cm==='face')return a.choice!=null;if(cm==='snd')return false;if(cm==='who')return !!(T.who&&T.who.votes.has(u.id));if(cm==='type')return !!(a.gotT&&a.gotA);if(cm==='order')return !!a.order;if(cm==='tm')return a.year!=null;return false}
 function reveal(){
   if(T.applying)return;
   /* gekozen maar niet bevestigd? Dan telt de keuze toch. */
@@ -2122,12 +2167,12 @@ function reveal(){
     T.units.forEach(u=>{if(u.out){u.res=null;return}const a=u.ans||{};const base=(a.gotT?3:0)+(a.gotA?2:0)+(u===fastU?1:0);
       if(!base){u.res={none:!a.tries,pts:0,gotT:false,gotA:false,tries:a.tries||0};loseLife(u);if(a.by)credit(a.by,false);return}
       const pts=addPts(u,base);anyOk=true;u.res={gotT:!!a.gotT,gotA:!!a.gotA,pts,tries:a.tries||0,fastest:u===fastU};credit(a.byT||a.byA,true,{ms:a.tT||a.tA,year:song.year})});
-  }else if(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film'||cm==='esc'){const tot=roundTime()*1000;
+  }else if(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film'||cm==='esc'||cm==='face'){const tot=roundTime()*1000;
     const escOrder=cm==='esc'?[...T.units.values()].filter(u=>!u.out&&u.ans&&u.ans.choice===T.bonusQ.answer).sort((x,y)=>x.ans.t-y.ans.t):[];
     T.units.forEach(u=>{if(u.out){u.res=null;return}const a=u.ans;if(!a||a.choice==null){u.res={none:true,pts:0};loseLife(u);return}
       const ok=a.choice===T.bonusQ.answer;let pts=0,douze=null;
       if(ok&&cm==='esc'){douze=ESC_PTS[escOrder.indexOf(u)]||1;pts=addPts(u,isEvening()||isBoard()?Math.max(1,Math.round(douze/2.4)):douze);anyOk=true}
-      else if(ok){pts=addPts(u,cm==='snip'?Math.max(1,SNIP.length-(a.st||0)):Math.max(1,Math.ceil(5*(1-a.t/tot))));anyOk=true}else loseLife(u);
+      else if(ok){pts=addPts(u,cm==='face'&&a.late?Math.max(1,Math.min(2,Math.ceil(5*(1-a.t/tot)))):cm==='snip'?Math.max(1,SNIP.length-(a.st||0)):Math.max(1,Math.ceil(5*(1-a.t/tot))));anyOk=true}else loseLife(u);
       u.res={ok,pts,choice:a.choice,douze};credit(a.by,ok,{ms:a.t,year:song.year})});
   }else if(cm==='buzz'){anyOk=!!T.buzzWin}
   T.units.forEach(u=>{if(u.lives<0)u.lives=0});
@@ -2420,8 +2465,9 @@ function applySettings(n){if(!n||typeof n!=='object')return;const s=T.settings;
   if(typeof n.practice==='boolean')s.practice=n.practice;
   if([1,2,3].includes(+n.potLives))s.potLives=+n.potLives;if(['s','m','l'].includes(n.potFuse))s.potFuse=n.potFuse;if([4,6,8].includes(+n.tourLen))s.tourLen=+n.tourLen;
   if(typeof n.sndMe==='boolean')s.sndMe=n.sndMe;
+  if(['mix','film','art'].includes(n.face))s.face=n.face;if([6,8,10].includes(+n.faceN))s.faceN=+n.faceN;if(typeof n.faceNm==='boolean')s.faceNm=n.faceNm;
   if([1,2,3,4,5].includes(+n.vol)){s.vol=+n.vol;setVol(T.vol)}
-  sanitize();applyTheme(s.theme);applyZoom()}
+  sanitize();applyTheme(s.theme);applyZoom();if(s.mode==='face'&&T.phase==='lobby')faceWarm()}
 async function liveSearch(q){q=String(q||'').trim().slice(0,100);if(!q)return;
   const m=q.match(/playlist\/(\d+)/)||q.match(/^(\d{4,})$/);if(m)return liveLoad(m[1]);const ma=q.match(/artist\/(\d+)/);if(ma)return liveLoad('a'+ma[1]);
   T.liveStatus=t('liveSearching');T.liveResults=null;sync();
@@ -2513,6 +2559,8 @@ function onMsg(conn,m,fp){
     case 'sredraw':if(T.phase==='round'&&cm==='snd'&&T.snd&&T.snd.sub==='pick'&&!T.snd.subs.has(p.id)&&!T.snd.redrawn.has(p.id)){T.snd.redrawn.add(p.id);T.snd.hands.set(p.id,sndDeal(SND_HAND));sync()}return;
     case 'sjudge':if(T.phase==='round'&&cm==='snd'&&T.snd){const i=+m.i;if(Number.isInteger(i))sndVote(p,i)}return;
     case 'chip':if(R&&(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film'||cm==='esc')){const a=A();if(a.choice==null&&T.bonusQ.options.includes(m.choice)){a.choice=m.choice;a.by=p.id;a.t=tnow-T.roundStart;if(cm==='snip')a.st=T.snip?Math.max(0,T.snip.i):0;sync()}}return;
+    case 'face':if(R&&cm==='face'&&T.face){const a=A(),i=+m.i;if(a.choice==null&&T.face.faces[i]&&!T.face.gone.includes(i)){a.choice=T.face.faces[i].n;a.by=p.id;a.t=tnow-T.roundStart;a.late=T.face.gone.length>0;sync()}}return;
+    case 'facebad':if(T.face&&T.phase==='reveal'&&T.face.faces[+m.i]){faceReport(T.face.faces[+m.i].u);try{toast('🚩 '+t('faceBadOk',{n:T.face.faces[+m.i].n}))}catch(e){}}return;
     case 'fake':if(R&&cm==='fake'&&T.fake&&T.fake.sub==='write'){const a=A();const tx=String(m.text||'').replace(/\s+/g,' ').trim().slice(0,40);if(a.fake||!tx)return;
       if(norm(tx)===norm(T.cur.title)||overlap(T.cur.title,tx)>=.8){u.fakeErr=true;sync();return}a.fake=tx;a.by=p.id;u.fakeErr=false;sync()}return;
     case 'fvote':if(R&&cm==='fake'&&T.fake&&T.fake.sub==='vote'&&!T.fake.votes.has(u.id)){const o=T.fake.opts[m.i];if(o&&!o.authors.includes(u.id)){T.fake.votes.set(u.id,{i:m.i,by:p.id,t:tnow-T.roundStart});sync()}}return;
@@ -2600,6 +2648,7 @@ function view(p){const s=T.settings,u=unitOf(p),cm=curMode();
     v.ans={slot:a.slot,bonus:a.bonus,year:a.year,dir:a.dir,choice:a.choice,fake:a.fake,pos:a.pos,order:a.order||null,byName:pName(a.by||a.bby)};
     if(cm==='cover'||cm==='film')v.q={options:T.bonusQ.options};
     if(cm==='esc')v.q={options:T.bonusQ.options,type:T.bonusQ.type,artist:T.phase==='round'?null:null};
+    if(cm==='face'&&T.face){const F=T.face;v.face={kind:F.kind,gone:F.gone,L:F.faces.map(f=>({u:f.u,n:s.faceNm?f.n:''}))}}
     if(cm==='scene'&&T.scn)v.scn={src:T.scn.name,n:T.scn.songs.length,playing:T.scn.playing,heard:T.scn.heard};
     if(cm==='type')v.typ={gotT:!!a.gotT,gotA:!!a.gotA,last:a.last||null,tries:a.tries||0};
     if(cm==='order'&&T.ord)v.ord={songs:T.ord.songs.map(x=>({title:x.title,artist:x.artist})),playing:T.ord.playing};
@@ -2620,6 +2669,7 @@ function view(p){const s=T.settings,u=unitOf(p),cm=curMode();
     if(cm==='buzz'){const w=T.units.get(T.buzzWin);v.buzzWin=w?{name:uName(w),emoji:w.emoji,me:w.id===u.id}:null}
     if(cm==='chip'||cm==='snip'||cm==='fake'||cm==='cover')v.answer=c.title;
     if(cm==='film')v.answer=srcName(c);
+    if(cm==='face'&&T.face){const F=T.face;v.answer=F.answer;v.face={kind:F.kind,me:F.me,L:F.faces.map(f=>({u:f.u,n:f.n,s:f.sub,b:faceBy(f),p:f.p}))}}
     if(cm==='esc'&&c){v.answer=T.bonusQ.answer;v.escInfo={country:escCountry(c.cc),year:c.year,win:c.win}}
     if(cm==='scene'&&T.scn)v.scn={src:T.scn.name,songs:T.scn.songs.map(pubSong),target:T.scn.target};
     if(cm==='order'&&T.ord)v.ord={songs:T.ord.songs.map(pubSong),correct:T.ord.correct};
@@ -2646,7 +2696,7 @@ function tick(){
     if(cm==='buzz'){if(T.buzz){if(tn>=T.buzz.until)resolveBuzz(null)}else{const on=activeUnits();if(tn>=T.deadline||(on.length&&on.every(x=>T.locked.has(x.id))))reveal()}}
     else if(cm==='vibe'&&T.vibe&&T.vibe.sub==='pick'){if(tn>=T.deadline)vibePick(-1)}
     else if(cm==='snd')sndTick();
-    else{if(cm==='herd')herdTick();if(cm==='snip')snipTick();if(cm==='order')ordTick();if(cm==='tm')tmTick();if(cm==='scene')sceneTick();
+    else{if(cm==='herd')herdTick();if(cm==='snip')snipTick();if(cm==='face')faceTick();if(cm==='order')ordTick();if(cm==='tm')tmTick();if(cm==='scene')sceneTick();
       if(cm==='chip'&&T.chip){const f=Math.min(1,(tn-T.roundStart)/(roundTime()*850));const r=T.chip.start+(1-T.chip.start)*f;setRate(r);T.chip.rate=r}
       const on=activeUnits();const all=on.length>0&&on.every(unitDone);if(tn>=T.deadline||all)reveal()}
   }else if(T.phase==='quick'&&T.quick&&T.quick.sub==='play'){const on=activeUnits();const all=on.length>0&&on.every(x=>T.quick.ans.has(x.id));if(tn>=T.deadline||all)quickShow()}
@@ -2680,6 +2730,7 @@ function prefetch(){T.pre=null;const s=T.settings;const cm=isBoard()?(T.board&&T
   if(!isBoard()&&T.segRound>=segRounds())return;
   if(cardMode()&&s.quick&&T.sinceQuick>=s.quick)return;
   if(['tm','scene','snd'].includes(cm))return;
+  if(cm==='face'){const job={mode:cm,done:false};job.p=faceRound().then(r=>{job.done=true;if(r)preloadAudio(r.song);return r}).catch(()=>{job.done=true;return null});T.pre=job;return}
   const multi=cm==='herd'||cm==='vibe'||cm==='order';const ny=['hitster','year','hl','order'].includes(cm);
   const job={mode:cm,done:false};
   job.p=(multi?Promise.all((cm==='order'?[0,1,2,3,4,5]:[0,1,2,3]).map(()=>getPlayableSong(cm==='order'))).then(r=>r.filter(Boolean)):getPlayableSong(ny,cm==='film'?srcPool():cm==='esc'?escPool():undefined))
@@ -3152,7 +3203,7 @@ function resultsHTML(){const cm=curMode();
     else if(cm==='who')mid=r.none?`<span class="bad">${t('late')}</span>`:`${esc(r.voteEmoji)} ${esc(r.vote)} <span class="${r.maj?'ok':'bad'}">${r.maj?'✔':'✖'}</span>`;
     else if(cm==='snd')mid=r.judge?`${T.snd&&T.snd.v==='jury'?'⚖️ '+t('sndJudgeWord'):'🗳️ '+t('sndVoterWord')}`:r.card?`${r.win?'🏆 ':''}<span class="${r.win?'ok':''}">${esc(r.card.title)}</span>${T.snd&&T.snd.v!=='jury'?' · 🗳️'+r.votes:''}`:`<span class="bad">${t('late')}</span>`;
     else if(cm==='esc')mid=r.none?`<span class="bad">${t('late')}</span>`:r.ok?`<span class="ok douze">${r.douze} ${t('escPts')}</span>`:`<span class="bad">✖ ${esc(r.choice)}</span>`;
-    else if(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film')mid=r.none?`<span class="bad">${t('late')}</span>`:r.ok?`<span class="ok">✔ ${t('correct')}</span>`:`<span class="bad">✖ ${esc(r.choice)}</span>`;
+    else if(cm==='chip'||cm==='snip'||cm==='cover'||cm==='film'||cm==='face')mid=r.none?`<span class="bad">${t('late')}</span>`:r.ok?`<span class="ok">✔ ${t('correct')}</span>`:`<span class="bad">✖ ${esc(r.choice)}</span>`;
     else if(cm==='fake')mid=`${r.ok?`<span class="ok">✔ ${t('foundReal')}</span>`:`<span class="bad">✖</span>`}${r.fooled?` <span class="gold">🎭 ${t('fooledN',{n:r.fooled})}</span>`:''}`;
     else if(cm==='herd')mid=r.none?`<span class="bad">${t('late')}</span>`:`${'ABCD'[r.pick]} ${r.ok?'<span class="ok">🐄 '+t('withHerd')+'</span>':'<span class="bad">✖</span>'}${r.alone?' 🐑':''}`;
     else if(cm==='vibe')mid=r.dj&&r.pos==null?`<span class="gold">🎧 DJ</span>`:r.none?`<span class="bad">${t('late')}</span>`:`🎯 ${r.pos} <span class="${r.base>=3?'ok':r.base?'gold':'bad'}">±${r.d}</span>${r.dj?' 🎧':''}`;
@@ -3174,6 +3225,8 @@ function unlockHTML(){return `<div class="tv unlock" data-act="unlock"><div clas
 const vinylHTML=(lbl,spin=true,dur='')=>`<div class="deck"><div class="vinyl ${spin?'spin':''}" ${dur?`style="animation-duration:${dur}"`:''}><div class="label">${lbl}</div></div><div class="arm"><i></i></div></div>`;
 const coverHTML=c=>`<div class="cov">${c&&c.cover?`<img src="${esc(c.cover)}" alt="" onerror="this.remove()">`:''}</div>`;
 const songTile=(c,cls='',lbl='')=>`<div class="stile ${cls}">${lbl?`<span class="sl">${lbl}</span>`:''}${coverHTML(c)}<b>${esc(c.title)}</b><small>${esc(c.artist)}</small></div>`;
+const faceTile=(f,i,o)=>`<div class="fctile ${o.cls||''}"><img src="${esc(f.u)}" alt="" onerror="this.style.visibility='hidden'"><span class="fcn">${i+1}</span>${o.name?`<b>${esc(f.n)}</b>`:''}<i>${esc(faceBy(f))}</i></div>`;
+const faceGrid=(F,nm)=>`<div class="fcgrid ${F.faces.length>7?'r2':'r1'}" style="--k:${F.faces.length>7?Math.ceil(F.faces.length/2):F.faces.length}">${F.faces.map((f,i)=>faceTile(f,i,{name:nm,cls:F.gone.includes(i)?'gone':''})).join('')}</div>`;
 function roundScreen(){const s=T.settings,cm=curMode();let stage,ask;
   if(cm==='hl'&&T.anchor){const a=T.anchor;stage=`<div class="anchor-tv" style="--c:${decCol(a.year)}"><div class="lb">${t('prevSong')}</div><div class="y">${a.year}</div><div class="t">${esc(a.title)}</div><div class="a">${esc(a.artist)}</div></div><div class="hlarrows"><span>⏪ ${t('older')}</span><span>${t('newer')} ⏩</span></div>${vinylHTML('?')}`;ask=`<b>${t('askHL',{y:a.year})}</b>${t('askHLSub')}`}
   else if(cm==='buzz'){stage=`<div class="eq">${bars(10)}</div><div class="buzzring">BUZZ!</div><div class="eq">${bars(10)}</div>`;ask=`<b>${t('askBuzz')}</b>${t('askBuzzSub')}`}
@@ -3183,6 +3236,7 @@ function roundScreen(){const s=T.settings,cm=curMode();let stage,ask;
   else if(cm==='who'&&T.who){const c=T.cur;const on=[...T.players.values()].filter(p=>p.online);stage=`<div class="whowrap">${songTile(c,'playing')}<div class="whoq">🙋 ${esc(T.who.q)}</div></div>`;ask=`<b>${t('whoTv')}</b>${t('whoVotes',{a:T.who.votes.size,b:on.length})}`}
   else if(cm==='film'){const q=T.bonusQ;stage=`<div class="covq"><div class="filmreel">${vinylHTML('🎞️')}</div><div class="fopts">${q.options.map((o,i)=>`<div class="fopt"><span class="ltr L${i%4}">${'ABCD'[i]}</span><span>${esc(o)}</span></div>`).join('')}</div></div>`;ask=`<b>${t('askFilm')}</b>${t('askFilmSub')}`}
   else if(cm==='esc'){const q=T.bonusQ;stage=`<div class="covq"><div class="filmreel escmic">${vinylHTML('🎤')}</div><div class="fopts">${q.options.map((o,i)=>`<div class="fopt"><span class="ltr L${i%4}">${'ABCD'[i]}</span><span>${esc(o)}</span></div>`).join('')}</div></div>`;ask=`<b>${t('escAsk_'+q.type)}</b>${t('escAskSub')}`}
+  else if(cm==='face'&&T.face){stage=faceGrid(T.face,s.faceNm);ask=`<b>${t(T.face.kind==='film'?'faceAskF':'faceAskA')}</b>${t(T.face.gone.length?'faceSubGone':'faceSub',{n:T.face.drop.length})}`}
   else if(cm==='scene'&&T.scn){const S0=T.scn;stage=`<div class="herdwrap"><div class="herdq">🍿 ${t('askScene',{f:'<b class="gold">'+esc(S0.name)+'</b>'})}</div><div class="htiles">${S0.songs.map((c,i)=>`<div class="stile ${i===S0.playing?'playing':''} ${i<S0.heard?'':'hid'}"><span class="sl">${'ABC'[i]}</span><div class="cov scov">${i===S0.playing?'🔊':i<S0.heard?'🎵':'⏳'}</div><b>${t('sceneSong',{l:'ABC'[i]})}</b><small>${i===S0.playing?t('nowPlaying'):i<S0.heard?t('heardIt'):t('tmSoon')}</small></div>`).join('')}</div></div>`;ask=t('askSceneSub')}
   else if(cm==='snd'&&T.snd){const S0=T.snd;const jp=T.players.get(S0.judge);const jury=jp?`${jp.emoji} <b>${esc(jp.name)}</b>`:'';
     const duelN=S0.duel?S0.duel.map(id=>{const q=T.players.get(id);return q?q.emoji+' <b>'+esc(q.name)+'</b>':''}).join(' 🥊 '):'';
@@ -3216,6 +3270,7 @@ function revealScreen(){const s=T.settings,cm=curMode(),c=T.cur;let extra='';
     extra=`<div class="bonusline">🙋 ${esc(W0.q)}</div><div class="hbars">${cs.map(([id,n])=>{const q=T.players.get(id);const vs=[...W0.votes.values()].filter(x=>x.target===id).map(x=>{const b=T.players.get(x.by);return b?b.emoji:''}).join('');return `<div class="hbar ${(W0.tops||[]).includes(id)?'win':''}"><span class="ht">${(W0.tops||[]).includes(id)?'👑 ':''}${q?q.emoji+' '+esc(q.name):'?'}</span><span class="hb"><i style="width:${n/mx*100}%"></i></span><b>${vs}</b></div>`}).join('')||`<p>${t('whoNobody')}</p>`}</div>`}
   if(cm==='esc'&&c&&c.cc){const ord=[...T.units.values()].filter(u=>u.res&&u.res.douze).sort((a,b)=>b.res.douze-a.res.douze);
     extra=`<div class="bonusline">🎤 ${esc(escCountry(c.cc))} · ${t('escAt',{y:'<b class="gold">'+c.year+'</b>'})} ${c.win?`· <b class="gold">🏆 ${t('escWon')}</b>`:''}</div>${ord.length?`<div class="escboard">${ord.map((u,i)=>`<div class="escrow" style="animation-delay:${(.3+i*.35).toFixed(2)}s"><b class="ep">${u.res.douze}</b><span>${u.emoji} ${esc(uName(u))}</span></div>`).join('')}</div>`:''}`}
+  if(cm==='face'&&T.face){const F=T.face,me=F.faces[F.me];extra=`<div class="bonusline">${me.em} <b class="gold">${esc(me.n)}</b>${F.kind==='film'?' · '+esc(me.sub):me.sub?' · '+esc(me.sub):''}</div><div class="fcgrid rv" style="--k:${Math.ceil(F.faces.length/2)}">${F.faces.map((f,i)=>faceTile(f,i,{name:1,cls:i===F.me?'win':'dim'})).join('')}</div>`}
   if(cm==='film')extra=`<div class="bonusline">🎞️ ${t('filmWas',{f:'<b class="gold">'+esc(srcName(c))+'</b>'})}</div>`;
   if(cm==='scene'&&T.scn){const S0=T.scn;extra=`<div class="bonusline">🍿 ${esc(S0.name)}</div><div class="olist">${S0.songs.map((sg,i)=>`<div class="orow ${i===S0.target?'win':''}" style="animation-delay:${(.2+i*.3).toFixed(2)}s;--c:${i===S0.target?'#3ee08f':'#666'}"><span class="ltr L${i}">${'ABC'[i]}</span><span class="ot">${esc(sg.title)} <small>${esc(sg.artist)} · ${esc(srcName(sg))}</small></span><span class="oy">${i===S0.target?'✔':''}</span></div>`).join('')}</div>`}
   if(cm==='snd'&&T.snd){const S0=T.snd;const tl=S0.tally||[];extra=`<div class="bonusline">🎭 ${esc(S0.prompt)}</div><div class="olist">${S0.order.map((x,i)=>{const q=T.players.get(x.pid);const top=(S0.ties||[]).includes(i);return `<div class="orow ${top?'win':''}" style="animation-delay:${(.2+i*.25).toFixed(2)}s;--c:${top?'#ffd23f':(q?q.color:'#666')}"><span class="oy">${top?'🏆':'ABCDEFGHIJKL'[i]}</span><span class="ot">${esc(x.song.title)} <small>${q?q.emoji+' '+esc(q.name):''}</small></span><span class="oy">${S0.v==='jury'?'':'🗳️'+(tl[i]||0)}</span></div>`}).join('')}</div><div class="bonusline">${S0.winName?t('sndWinner',{n:'<b>'+esc(S0.winName)+'</b>'}):t('sndNoWin')}</div>`}
@@ -3225,7 +3280,7 @@ function revealScreen(){const s=T.settings,cm=curMode(),c=T.cur;let extra='';
       return `<div class="frow ${o.real?'real':''}" style="animation-delay:${(.3+i*.25).toFixed(2)}s"><span class="ltr L${i%4}">${'ABCDEF'[i]}</span><span class="ft">${esc(o.text)}</span><span class="fa">${o.real?'✅ '+t('realTitle'):o.bot?'🤖':au.map(u=>u.emoji+' '+esc(uName(u))).join(', ')}</span><span class="fv">${vs.map(u=>u.emoji).join('')}</span></div>`}).join('')}</div>`;
   if(cm==='herd'&&T.herd){const H=T.herd;const mx=Math.max(1,...H.counts);extra=`<div class="bonusline">🐑 ${esc(tList('herdQs')[H.q])}</div><div class="hbars">${H.songs.map((sg,i)=>`<div class="hbar ${i===H.win?'win':''}"><span class="ltr L${i}">${'ABCD'[i]}</span><span class="ht">${esc(sg.title)}</span><span class="hb"><i style="width:${H.counts[i]/mx*100}%"></i></span><b>${[...H.votes.entries()].filter(([,v])=>v.i===i).map(([uid])=>(T.units.get(uid)||{}).emoji||'').join('')||'0'}</b></div>`).join('')}</div><div class="bonusline">${H.win>=0?t('herdWin'):t('herdTie')}</div>`}
   if(cm==='vibe'&&T.vibe){const V=T.vibe;const sc=tList('vibeScales')[V.scale].split('/');const marks=[...T.units.values()].filter(u=>u.res&&u.res.pos!=null).map(u=>({pos:u.res.pos,color:u.color,emoji:u.emoji}));extra=scaleHTML(sc,V.target,marks)+`<div class="bonusline">🎧 ${t('vibeDj',{n:'<b>'+esc(pName(V.dj))+'</b>'})}</div>`}
-  return `<div class="tv reveal"><div class="rv-card">${coverHTML(c)}<div class="year">${c.year||'♪'}</div><div class="ttl">${esc(c.title)}</div><div class="art">${esc(c.artist)}</div>${festLine(c)}</div>
+  return `<div class="tv reveal"><div class="rv-card">${cm==='face'&&T.face?`<div class="cov fcov"><img src="${esc(faceBig(T.face.faces[T.face.me].u))}" alt="" onerror="this.onerror=null;this.src='${esc(T.face.faces[T.face.me].u)}'"></div>`:coverHTML(c)}<div class="year">${c.year||'♪'}</div><div class="ttl">${esc(c.title)}</div><div class="art">${esc(c.artist)}</div>${festLine(c)}</div>
     <div class="rv-side">${tvHead()}<h2>${t('howDid')}</h2>${extra}${['fake','herd','snd','who'].includes(cm)?'':'<div id="results" class="res"></div>'}<div id="scores" class="scores"></div><div class="hint">${t('hostNext')} · ⭐ ${t('rateHint')}</div></div></div>`}
 function battleScreen(){const B=T.battle;const head=tvHead(['predict','duel'].includes(B.sub)?timerSVG():'');
   if(B.sub==='predict')return `<div class="tv col">${head}<div class="center"><h1 class="wintitle sm">🥊 ${t('battlePredict')}</h1><div class="sub">${t('battlePredictSub')}</div></div><div class="bgrid8 n${B.size}">${B.songs.map((c,i)=>songTile(c,'',i+1)).join('')}</div><footer id="chips" class="chips"></footer></div>`;
@@ -3314,7 +3369,7 @@ function renderTV(){if(MODE!=='tv')return;LANG=T.settings.lang;const app=$('#app
   if(!T.unlocked){if(T.probing)return;if(tvKey!=='unlock'+LANG){tvKey='unlock'+LANG;app.innerHTML=unlockHTML();const b=$('#unlockBtn');if(b&&b.focus)b.focus()}return}
   const cm=curMode();
   lights();eraSet();
-  const key=[T.phase,!!T.opening,T.fd&&T.phase==='fdpick'?T.fd.sub+[...T.fd.votes].join():'',T.round,T.segRound,T.ev?T.ev.idx:'',T.quick?T.quick.i+T.quick.sub:'',T.bingo?T.bingo.i+T.bingo.sub:'',T.buzz?T.buzz.by:'',T.fake?T.fake.sub:'',T.herd?T.herd.playing:'',T.vibe?T.vibe.sub:'',
+  const key=[T.phase,!!T.opening,T.fd&&T.phase==='fdpick'?T.fd.sub+[...T.fd.votes].join():'',T.round,T.segRound,T.ev?T.ev.idx:'',T.quick?T.quick.i+T.quick.sub:'',T.bingo?T.bingo.i+T.bingo.sub:'',T.buzz?T.buzz.by:'',T.fake?T.fake.sub:'',T.face?T.face.gone.length:'',T.herd?T.herd.playing:'',T.vibe?T.vibe.sub:'',
     T.battle?T.battle.sub+T.battle.duel+T.battle.side:'',T.board?T.board.sub+T.board.turn+(T.board.msg?T.board.msg.txt:''):'',T.esc&&T.phase==='escape'?T.esc.i+T.esc.sub+T.esc.wrong.length+(T.esc.done?'d':'')+T.esc.playing+(T.esc.hint?JSON.stringify(T.esc.hint):''):'',T.who&&cm==='who'?T.who.votes.size:'',!!T.practice,T.pot?[T.pot.sub,T.pot.holder,T.pot.qi,T.pot.wrong.length,T.pot.bombs,[...T.pot.lives.values()].join('')].join(','):'',T.snd&&cm==='snd'?T.snd.sub+T.snd.subs.size+'v'+T.snd.votes.size+'/'+T.snd.playing+(T.snd.order?T.snd.order.length:''):'',T.scn?T.scn.playing+'/'+T.scn.heard:'',T.ord?T.ord.playing:'',T.tm?T.tm.i:'',T.settings.mode,cm,T.settings.play,LANG,['error','boot'].includes(T.phase)?T.msg:'',T.phase==='deal'&&T.anchor?'a':''].join('|');
   if(key!==tvKey){tvKey=key;let h;try{h=tvScreen()}catch(e){console.warn('tvScreen',e);tvKey='';h=`<div class="tv col"><div class="big-center">${vinylHTML('♪',true,'5s')}</div></div>`}if(T.practice&&['round','reveal','loading','deal'].includes(T.phase))h=`<div class="pracban">🧪 ${t('practiceBan')}</div>`+h;app.innerHTML=h;afterTV()}
   tvUpdate()}
@@ -3587,6 +3642,7 @@ function phKey(v){const a=v.ans||{};let k=[v.phase,v.round,v.me.host,v.lang,v.mo
     else if(m==='year')k+='|'+(a.year==null?'pick':'done');
     else if(m==='hl')k+='|'+(a.dir?'done':'pick');
     else if(m==='chip'||m==='snip'||m==='cover'||m==='film'||m==='esc')k+='|'+(a.choice!=null)+(m==='snip'&&v.snip?'|'+v.snip.i:'');
+    else if(m==='face'&&v.face)k+='|'+(a.choice!=null)+v.face.gone.length;
     else if(m==='scene'&&v.scn)k+='|'+(a.choice!=null)+v.scn.heard+v.scn.playing;
     else if(m==='snd'&&v.snd)k+='|'+v.snd.sub+'|'+v.snd.mine+'|'+v.snd.isJudge+v.snd.voted+(v.snd.order?v.snd.order.length:'')+'|'+v.snd.nSubs+'|'+v.snd.nVotes+'|'+v.snd.hand.map(c=>c.title).join(',');
     else if(m==='type'&&v.typ)k+='|'+v.typ.gotT+v.typ.gotA+v.typ.tries;
@@ -3712,6 +3768,8 @@ function roundPhone(v){const H=v.me.host,u=v.unit,a=v.ans||{},m=v.mode,me=v.me;
     return `<div class="sndprompt">🙋 ${esc(Wv.q)}</div>${bar}<p>${t('whoTip')}</p><div class="opts">${Wv.opts.map((o,i)=>`<button class="opt o${i%4}" data-act="wvote" data-v="${esc(o.id)}"><span class="ltr">${o.emoji}</span><span>${esc(o.name)}${o.id===v.me.id?' <small>('+t('you')+')</small>':''}</span></button>`).join('')}</div>${H?hostCtl():''}`}
   if(m==='esc'&&v.q){if(a.choice==null)return `<div><h2>${t('escAsk_'+v.q.type)}</h2><p>${t('escTip')}</p></div>${teamNote}${bar}<div class="opts">${optBtns(v.q.options,'chip',null)}</div>${H?hostCtl():''}`;
     return waiting('🎤',t('answerIn'))}
+  if(m==='face'&&v.face){if(a.choice==null)return `<div><h2>${t(v.face.kind==='film'?'faceAskF':'faceAskA')}</h2><p>${t(v.face.gone.length?'faceTipGone':'faceTip')}</p></div>${teamNote}${bar}<div class="fcph">${v.face.L.map((f,i)=>`<button class="fcb ${v.face.gone.includes(i)?'gone':''}" data-act="face" data-i="${i}" ${v.face.gone.includes(i)?'disabled':''} aria-label="${esc(f.n||t('facePhoto',{n:i+1}))}"><img src="${esc(f.u)}" alt="" onerror="this.style.visibility='hidden'"><span>${i+1}</span>${f.n?`<b>${esc(f.n)}</b>`:''}</button>`).join('')}</div>${H?hostCtl():''}`;
+    return waiting('📸',t('answerIn'))}
   if(m==='film'&&v.q){if(a.choice==null)return `<div><h2>${t('askFilm')}</h2><p>${t('filmTip')}</p></div>${teamNote}${bar}<div class="opts">${optBtns(v.q.options,'chip',null)}</div>${H?hostCtl():''}`;
     return waiting('🎞️',t('answerIn'))}
   if(m==='scene'&&v.scn){if(a.choice==null)return `<div><h2>${t('askScene',{f:esc(v.scn.src)})}</h2><p>${t('sceneTip')}</p></div>${teamNote}${bar}<div class="opts">${[...Array(v.scn.n)].map((_,i)=>`<button class="opt o${i}" data-act="spick" data-v="${i}" ${i<v.scn.heard?'':'disabled'}><span class="ltr">${'ABC'[i]}</span><span>${t('sceneSong',{l:'ABC'[i]})}<small>${i===v.scn.playing?'🔊 '+t('nowPlaying'):i<v.scn.heard?t('heardIt'):'⏳ '+t('tmSoon')}</small></span></button>`).join('')}</div>${H?hostCtl():''}`;
@@ -3818,6 +3876,8 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
     else if(m==='snd'){const Sv=v.snd||{};verdict=r.judge?`<div class="verdict gold">${Sv.v==='jury'?'⚖️ '+t('sndWasJudge'):'🗳️ '+t('sndWasVoter')}</div>`:r.win?`<div class="verdict ok">🏆 ${t('sndYouWin')} +${r.pts}</div>`:r.card?(r.pts?`<div class="verdict gold">🗳️ ${t('sndGotVotes',{n:r.votes})} +${r.pts}</div>`:`<div class="verdict bad">${t('sndNotChosen')}</div>`):`<div class="verdict bad">${t('tooLate')}</div>`;
       extra=Sv.prompt?`<div class="sndprompt">🎭 ${esc(Sv.prompt)}</div><p class="center">${Sv.winName?t('sndWinner',{n:'<b>'+esc(Sv.winName)+'</b>'}):t('sndNoWin')}</p><div class="sec">${(Sv.order||[]).map((c,i)=>`<div class="hrow ${(c.votes&&Sv.winName&&c.votes===Math.max(...Sv.order.map(o=>o.votes||0)))?'win':''}"><span>${Sv.v==='jury'?'':'🗳️'+(c.votes||0)}</span><span class="n">${esc(c.title)}</span><b>${esc(c.who||'')}</b></div>`).join('')}</div>`:''}
     else if(m==='esc')verdict=(v.escInfo?`<p class="center">🎤 ${esc(v.escInfo.country)} · ${v.escInfo.year}${v.escInfo.win?' · 🏆 '+t('escWon'):''}</p>`:'')+(r.none?`<div class="verdict bad">${t('tooLate')}</div>`:r.ok?`<div class="verdict ok">🎤 ${r.douze} ${t('escPts')}${r.douze!==r.pts?' (+'+r.pts+')':''}</div>`:`<div class="verdict bad">${t('wrongV')}</div>`);
+    else if(m==='face'&&v.face){const me=v.face.L[v.face.me];verdict=(r.none?`<div class="verdict bad">${t('tooLate')}</div>`:r.ok?`<div class="verdict ok">${t('ptsV',{n:r.pts})}</div>`:`<div class="verdict bad">${t('wrongV')}</div>`)+`<div class="fcwas"><img src="${esc(me.u)}" alt=""><div><b>${esc(me.n)}</b><small>${esc(me.s||'')}</small>${!r.none&&!r.ok?`<small>${t('faceYou',{n:'<b>'+esc(r.choice)+'</b>'})}</small>`:''}</div></div>`;
+      extra=`<details class="fcall"><summary>${t('faceAll')}</summary>${v.face.L.map((f,i)=>`<div class="fcrow"><img src="${esc(f.u)}" alt="" loading="lazy"><div><b>${i+1}. ${esc(f.n)}</b><small>${f.p?`<a href="${esc(f.p)}" target="_blank" rel="noopener">${esc(f.b||'bron')}</a>`:esc(f.b)}</small></div><button class="btn ghost" data-act="facebad" data-i="${i}" aria-label="${t('faceBad')}">🚩</button></div>`).join('')}<p class="small">${t('faceBadTip')}</p></details>`}
     else if(m==='chip'||m==='snip'||m==='cover'||m==='film')verdict=r.none?`<div class="verdict bad">${t('tooLate')}</div>`:r.ok?`<div class="verdict ok">${t('ptsV',{n:r.pts})}</div>`:`<div class="verdict bad">${t('wrongV')}</div>`;
     else if(m==='fake'){verdict=`<div class="verdict ${r.ok?'ok':'bad'}">${r.ok?t('foundRealV'):t('fooledV')}</div>`;extra=`<p class="center">${t('realWas',{t:'<b>'+esc(v.answer)+'</b>'})}</p>${r.fooled?`<p class="gold center">🎭 ${t('fooledN',{n:r.fooled})}</p>`:''}${r.pts?`<p class="gold center">+${r.pts} ⭐</p>`:''}`}
     else if(m==='herd'&&v.herd){const Hd=v.herd;verdict=r.none?`<div class="verdict bad">${t('tooLate')}</div>`:`<div class="verdict ${r.ok?'ok':'bad'}">${r.ok?t('withHerdV'):Hd.win<0?t('herdTieV'):t('notHerdV')}</div>`;
@@ -3843,7 +3903,7 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
   case 'error':return W(`<div class="hero"><div class="em">😵</div><h2>${t('oops')}</h2><p>${esc(v.msg)}</p></div>${H?`<button class="btn big" data-act="next">${t('tryAgain')}</button><button class="btn ghost big" data-act="lobby">${t('backStart')}</button>`:''}`);
   }return W('')}
 function localPool(s){if(s.src==='fest')return festOf(s.fest,s.festYear).songs.length;if(s.src==='pack')return SONGS.filter(x=>[...s.pack].some(c=>x.tags.includes(c))).length;if(s.src==='live')return P.v&&P.v.live?P.v.live.n:0;return SONGS.filter(x=>[...x.tags].some(c=>s.genres.includes(c))&&s.decades.includes(Math.max(1950,decade(x.year)))).length}
-const MODE_GROUPS=[['guess','🎯',['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','esc']],['film','🎬',['film','scene']],['party','🎉',['fake','herd','vibe','snd','who','potato']],['coop','🤝',['escape']],['long','🏆',['evening','fday','tour','board','bingo','battle']]];
+const MODE_GROUPS=[['guess','🎯',['hitster','year','hl','buzz','chip','snip','cover','type','order','tm','esc']],['film','🎬',['face','film','scene']],['party','🎉',['fake','herd','vibe','snd','who','potato']],['coop','🤝',['escape']],['long','🏆',['evening','fday','tour','board','bingo','battle']]];
 /* festival kiezen op de telefoon: festival, jaar en de affiche */
 function festPicker(s,set){const s2=festFix(Object.assign({},s)),f=festMeta(s2.fest),on=s.src==='fest';
   set('sfestb',on?`<button class="festban" data-act="festgo"><span>${f[1]}</span><div><b>${esc(f[2])} ${s2.festYear}</b><small>${t('festOnS')}</small></div><em>✎</em></button>`:`<button class="festban" data-act="festgo"><span>🎪</span><div><b>${t('festBanT')}</b><small>${t('festBanS')}</small></div><em>›</em></button>`);
@@ -3851,7 +3911,7 @@ function festPicker(s,set){const s2=festFix(Object.assign({},s)),f=festMeta(s2.f
   const E=festOf(s2.fest,s2.festYear);
   set('sfest',`<h4>${t('festPick')}</h4><div class="packgrid fgrid">${FESTS.filter(x=>FEST[x[0]]).map(x=>`<button class="pack ${s2.fest===x[0]?'on':''}" data-act="set" data-k="fest" data-v="${x[0]}"><span>${x[1]}</span><div>${esc(x[2])}</div></button>`).join('')}</div>
     <h4>${t('festYear')}</h4><div class="chipset">${festYears(s2.fest).map(y=>`<button class="tg ${s2.festYear===y?'on':''}" data-act="set" data-k="festYear" data-v="${y}">${y}</button>`).join('')}<button class="tg" data-act="festrnd">🎲 ${t('festRnd')}</button></div>
-    ${['film','scene','esc'].includes(s.mode)?`<p class="small">⚠️ ${t('festOwn',{m:t('m_'+s.mode)})}</p>`:''}
+    ${['film','scene','esc'].includes(s.mode)||(s.mode==='face'&&s.face==='film')?`<p class="small">⚠️ ${t('festOwn',{m:t('m_'+s.mode)})}</p>`:''}
     <div class="faff" style="--fa:${f[4]};--fb:${f[5]}"><h3>${esc(f[2])} ${s2.festYear}</h3><p class="fp">🎤 ${t('festCount',{b:E.bands,n:E.songs.length})}</p>${E.stages.map(x=>`${x.name?`<h5>${esc(x.name)}</h5>`:'<h5>'+(E.named?t('festAlso'):esc(f[3]))+'</h5>'}<p class="fb">${x.bands.map(b=>b.on?`<s>${esc(b.n)}</s>`:`<u>${esc(b.n)}</u>`).join(' <i>·</i> ')}</p>`).join('')}<p class="fn">${E.stages.some(x=>x.bands.some(b=>!b.on))?t('festFade'):''} ${E.named?'':t(E.stages[0]&&E.stages[0].bands.length>15?'festThinS':'festThin')}</p></div>
     <button class="btn ghost" data-act="src" data-v="mix" style="width:100%;margin-top:12px">✕ ${t('festOff')}</button>`)}
 function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const k=JSON.stringify(v.wishes||{})+v.myWish+LANG;if(wg.dataset.k!==k){wg.dataset.k=k;wg.innerHTML=MODES.map(([id,em])=>`<button class="tg ${v.myWish===id?'on':''}" data-act="wish" data-v="${id}">${em} ${t('m_'+id)}${v.wishes&&v.wishes[id]?' · '+v.wishes[id]:''}</button>`).join('')}}}const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};const s=v.settings;
@@ -3873,6 +3933,7 @@ function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const 
   if(s.mode==='tour'){set('sev',`<h4>${t('tourLenLbl')}</h4><div class="chipset">${[4,6,8].map(n=>`<button class="tg ${(s.tourLen||6)===n?'on':''}" data-act="set" data-k="tourLen" data-v="${n}">🚌 ${t('tourLenN',{n})}</button>`).join('')}</div><h4>${t('spiceLbl')}</h4><div class="chipset">${[['family','🧸'],['stout','🌶️'],['zwart','💀']].map(([k,e])=>`<button class="tg ${(s.spice||'family')===k?'on':''}" data-act="set" data-k="spice" data-v="${k}">${e} ${t('spice_'+k)}</button>`).join('')}</div>`)}
   if(s.mode==='escape'){set('sev',`<h4>${t('escMinLbl')}</h4><div class="chipset">${[4,6,8].map(n=>`<button class="tg ${(s.escMin||6)===n?'on':''}" data-act="set" data-k="escMin" data-v="${n}">⏱ ${t('escMinN',{n})}</button>`).join('')}</div><p class="small">${t('escTip')}</p>`)}else
   if(s.mode==='snd'){set('sev',`<h4>${t('sndVarLbl')}</h4><div class="chipset">${[['jury','⚖️'],['crowd','🗳️'],['duel','🥊']].map(([k,e])=>`<button class="tg ${(s.sndVar||'jury')===k?'on':''}" data-act="set" data-k="sndVar" data-v="${k}">${e} ${t('sndVar_'+k)}</button>`).join('')}</div><p class="small">${t('sndVarTip_'+(s.sndVar||'jury'))}</p><div class="chipset"><button class="tg ${s.sndMe?'on':''}" data-act="tog" data-v="sndMe">👥 ${t('sndMeLbl')}</button></div><p class="small">${t('sndMeTip')}</p><h4>${t('spiceLbl')}</h4><div class="chipset">${[['family','🧸'],['stout','🌶️'],['zwart','💀']].map(([k,e])=>`<button class="tg ${(s.spice||'family')===k?'on':''}" data-act="set" data-k="spice" data-v="${k}">${e} ${t('spice_'+k)}</button>`).join('')}</div><p class="small">${t('spiceTip_'+(s.spice||'family'))}</p>`)}else
+  if(s.mode==='face'){set('sev',`<h4>${t('faceWhoLbl')}</h4><div class="chipset">${[['film','🎬'],['art','🎤'],['mix','🔀']].map(([k,e])=>`<button class="tg ${(s.face||'mix')===k?'on':''}" data-act="set" data-k="face" data-v="${k}">${e} ${t('face_'+k)}</button>`).join('')}</div><p class="small">${t('faceTip_'+(s.face||'mix'))}</p><h4>${t('faceNLbl')}</h4><div class="chipset">${[6,8,10].map(n=>`<button class="tg ${(s.faceN||10)===n?'on':''}" data-act="set" data-k="faceN" data-v="${n}">${n}</button>`).join('')}</div><div class="chipset" style="margin-top:10px"><button class="tg ${s.faceNm?'on':''}" data-act="tog" data-v="faceNm">🏷️ ${t('faceNmLbl')}</button></div>`)}else
   if(s.mode==='board'){set('sev',`<h4>${t('boardModesLbl')}</h4><div class="chipset">${BOARD_MODES.map(m=>`<button class="tg ${s.boardModes.includes(m)?'on':''}" data-act="bm" data-v="${m}">${modeEm(m)} ${t('m_'+m)}</button>`).join('')}</div><h4>${t('boardLenLbl')}</h4><div class="chipset">${[20,30,40].map(n=>`<button class="tg ${s.boardLen===n?'on':''}" data-act="set" data-k="boardLen" data-v="${n}">${t('boardLenN',{n})}</button>`).join('')}</div><p class="small">${t('boardTip')}</p>`)}else
   set('sev',s.mode==='evening'?`<h4>${t('evParts')}</h4><div class="chipset"><button class="tg all" data-act="evall" data-v="1">✔ ${t('allOn')}</button><button class="tg all" data-act="evall" data-v="0">✖ ${t('allOff')}</button>${s.evModes.length?'':`<span class="small" style="flex-basis:100%;color:#ff8a8f">⚠️ ${t('evPickOne')}</span>`}${EV_MODES.map(m=>`<button class="tg ${s.evModes.includes(m)?'on':''}" data-act="ev" data-v="${m}">${modeEm(m)} ${t('m_'+m)}</button>`).join('')}</div><h4>${t('evRoundsLbl')}</h4><div class="chipset">${[3,4,5].map(n=>`<button class="tg ${s.evRounds===n?'on':''}" data-act="set" data-k="evRounds" data-v="${n}">${t('roundsN',{n})}</button>`).join('')}</div><p class="small">${t('evTip')}</p>`:'');
   const noCoop=!COOP_OK.includes(s.mode);const soloOnly=['snd','who','potato','tour'].includes(s.mode);const coopOnly=s.mode==='escape';
@@ -3901,7 +3962,7 @@ function lobbyUpdate(v){{const wg=document.getElementById('wishg');if(wg){const 
   const livesAble=s.play!=='coop'&&!['board','fday','snd','who','escape','potato','tour'].includes(m)&&(m==='evening'||LIVES_OK.includes(m));
   if(livesAble)rules+=`<h4>💀 ${t('lastStanding')}</h4><div class="chipset">${chips('lives',[0,3],n=>n?t('livesN',{n}):t('off'))}</div>`;
   const dblAble=!['fday','bingo','hitster','board','snd','who','escape','potato','tour'].includes(m);
-  if(['hitster','year','hl','buzz','chip','fake','herd','cover','order','type','tm','film','scene','esc'].includes(m))rules+=`<h4>🧪 ${t('practiceLbl')}</h4><div class="chipset"><button class="tg ${s.practice?'on':''}" data-act="ptog">${s.practice?'✔ '+t('practiceOn'):t('off')}</button></div><p class="small">${t('practiceTip')}</p>`;
+  if(['hitster','year','hl','buzz','chip','fake','herd','cover','order','type','tm','film','scene','esc','face'].includes(m))rules+=`<h4>🧪 ${t('practiceLbl')}</h4><div class="chipset"><button class="tg ${s.practice?'on':''}" data-act="ptog">${s.practice?'✔ '+t('practiceOn'):t('off')}</button></div><p class="small">${t('practiceTip')}</p>`;
   if(dblAble)rules+=`<h4>×2 ${t('doublePts')}</h4><div class="chipset">${chips('double',[0,1,3],n=>n===0?t('off'):n===1?t('dblLast'):t('dblLast3'))}</div>`;
   set('srules',rules+(livesAble&&s.lives?`<p class="small">${t('livesTip')}</p>`:'')+(dblAble&&s.double?`<p class="small">${t(m==='evening'?'dblTipEv':'dblTip')}</p>`:''));
   set('sfame',['hits','mix','all'].map(f=>`<button class="tg ${s.fame===f?'on':''}" data-act="set" data-k="fame" data-v="${f}">${t('fameIco_'+f)} ${t('fame_'+f)}</button>`).join(''));set('sfametip',t('fameTip_'+s.fame));
@@ -3962,6 +4023,8 @@ function phoneClick(e){keepAwake();const b=e.target.closest&&e.target.closest('[
   case 'rate':FAV.put(v&&v.song,+b.dataset.v);{const fn=document.getElementById('favnote');if(fn)fn.textContent=+b.dataset.v>=4?t('favIn'):t('favTip')}send({t:'rate',stars:+b.dataset.v});(b.parentElement?b.parentElement.querySelectorAll('button'):[]).forEach((x,i)=>x.classList.toggle('on',i<+b.dataset.v));return;
   case 'slot':P.sel=+b.dataset.i;draft({t:'place',slot:P.sel});document.querySelectorAll('.slot').forEach(sl=>{sl.classList.toggle('sel',sl===b);sl.textContent=sl===b?t('placeHere'):sl.dataset.l});{const pb=document.getElementById('placeBtn');if(pb)pb.disabled=false}return;
   case 'place':if(P.sel!=null){send({t:'place',slot:P.sel});b.disabled=true}return;
+  case 'face':{const g=b.parentNode;if(g.dataset.done)return;g.dataset.done=1;g.classList.add('done');b.classList.add('picked');send({t:'face',i:+b.dataset.i});return}
+  case 'facebad':send({t:'facebad',i:+b.dataset.i});b.disabled=true;b.textContent='✔';toast('🚩 '+t('faceBadPh'));return;
   case 'bonus':case 'quick':case 'bans':case 'chip':send({t:a,choice:b.dataset.v});lockOpts(b);return;
   case 'fvote':case 'herd':case 'vpick':case 'bpick':send({t:a,i:+b.dataset.v});lockOpts(b);return;
   case 'bvote':send({t:'bvote',side:+b.dataset.v});lockOpts(b);return;
