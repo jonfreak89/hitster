@@ -1,92 +1,122 @@
-/* "Wie zingt dit?": personages, artiestengroepen en foto's. Gedeeld door Draaitafel (tv) en Jukebox (één gsm). Laden na muziek.js.
-   Foto's van personages: echte mensen in kostuum (cosplay, pretparken) van Wikimedia Commons, vrij te gebruiken met naamsvermelding.
-   Foto's van artiesten: Commons als er een van rond het jaar van het liedje is, anders de artiestenfoto van Deezer.
-   De foto's worden ter plekke opgezocht en de links 30 dagen onthouden (localStorage dt_faces). */
+/* "Wie zingt dit?": personages, artiestengroepen en liedjes. Gedeeld door Draaitafel (tv) en Jukebox (één gsm). Laden na muziek.js en fotos.js.
+   De foto's staan in fotos.js: nummers van bestanden op Wikimedia Commons, één voor één bekeken en gekozen (29 dec. 2026).
+   Personages zijn echte mensen in kostuum (cosplay, pretparken). Artiesten krijgen de foto die het dichtst bij het jaar van het liedje ligt.
+   Heeft een artiest geen gekozen foto, dan komt zijn artiestenfoto van Deezer. Maker en licentie worden bij Commons opgevraagd en getoond.
+   Personage erbij: regel in CHAR_RAW, foto's in PIN_C (fotos.js) en liedjes in CSONG_RAW. */
 'use strict';
-/* id|teken|naam~Engels|film~Engels|jaar|groepen|categorieën op Commons (;)|zoekwoorden als de categorie leeg is
-   groepen: p prinses en heldin, h held, s schurk, d dier en grappige helper, g griezel, m musical */
+/* id|teken|naam~Engels|film~Engels|jaar|groepen
+   groepen: p prinses en heldin, h held, s schurk, d dier en grappige helper, g griezel, m musical, c strip en game, k k-pop, v Vlaams */
 const CHAR_RAW = `
-elsa|❄️|Elsa|Frozen|2013|p|Cosplay of Elsa;Elsa (Disney)|Elsa Frozen cosplay
-anna|🧣|Anna|Frozen|2013|p|Cosplay of Anna (Frozen);Cosplay of Anna;Anna (Disney)|Anna Frozen cosplay
-olaf|⛄|Olaf|Frozen|2013|d|Cosplay of Olaf;Olaf (Disney)|Olaf Frozen Disney
-kristoff|🦌|Kristoff|Frozen|2013|h|Cosplay of Kristoff;Kristoff (Disney)|Kristoff Frozen cosplay
-hans|🧤|Hans|Frozen|2013|h,s|Cosplay of Hans (Frozen);Hans (Disney)|Hans Frozen cosplay
-rapunzel|🌼|Rapunzel|Tangled|2010|p|Cosplay of Rapunzel;Rapunzel (Disney)|Rapunzel Tangled cosplay
-flynn|🎒|Flynn Rider|Tangled|2010|h|Cosplay of Flynn Rider;Flynn Rider;Flynn Rider (Disney)|Flynn Rider cosplay
-gothel|🪞|Moeder Gothel~Mother Gothel|Tangled|2010|s|Cosplay of Mother Gothel;Mother Gothel|Mother Gothel cosplay
-ariel|🧜‍♀️|Ariel|De kleine zeemeermin~The Little Mermaid|1989|p|Cosplay of Ariel;Cosplay of Ariel (The Little Mermaid);Ariel (Disney)|Ariel Little Mermaid cosplay
-ursula|🐙|Ursula|De kleine zeemeermin~The Little Mermaid|1989|s|Cosplay of Ursula;Cosplay of Ursula (The Little Mermaid);Ursula (Disney)|Ursula Little Mermaid cosplay
-sebastian|🦀|Sebastiaan~Sebastian|De kleine zeemeermin~The Little Mermaid|1989|d|Sebastian (Disney);Sebastian (The Little Mermaid)|Sebastian crab Little Mermaid Disney
-belle|📖|Belle|Belle en het Beest~Beauty and the Beast|1991|p|Cosplay of Belle;Belle (Disney)|Belle Beauty and the Beast cosplay
-beest|🦁|Het Beest~The Beast|Belle en het Beest~Beauty and the Beast|1991|h,g|Cosplay of Beast (Beauty and the Beast);Cosplay of the Beast;Beast (Disney)|Beast Beauty and the Beast Disney cosplay
-gaston|💪|Gaston|Belle en het Beest~Beauty and the Beast|1991|s,h|Cosplay of Gaston;Gaston (Disney);Gaston at Disney Experiences|Gaston Disney cosplay
-lumiere|🕯️|Lumière~Lumiere|Belle en het Beest~Beauty and the Beast|1991|d|Cosplay of Lumière;Cosplay of Lumiere;Lumière (Disney)|Lumiere Beauty and the Beast costume
-potts|🫖|Mevrouw Tuit~Mrs. Potts|Belle en het Beest~Beauty and the Beast|1991|d|Cosplay of Mrs. Potts;Mrs. Potts|Mrs Potts Beauty and the Beast costume
-jasmine|🐅|Jasmine|Aladdin|1992|p|Cosplay of Jasmine;Cosplay of Jasmine (Aladdin);Cosplay of Princess Jasmine;Jasmine (Disney)|Jasmine Aladdin cosplay
-aladdin|🪔|Aladdin|Aladdin|1992|h|Cosplay of Aladdin;Aladdin (Disney character);Aladdin at Disney Experiences|Aladdin cosplay
-genie|🧞|De Geest~Genie|Aladdin|1992|d|Cosplay of Genie;Cosplay of Genie (Aladdin);Genie (Disney)|Genie Aladdin Disney cosplay
-jafar|🐍|Jafar|Aladdin|1992|s|Cosplay of Jafar;Cosplay of Jafar (Aladdin);Jafar (Disney);Jafar (Disney character)|Jafar Aladdin cosplay
-pocahontas|🍃|Pocahontas|Pocahontas|1995|p|Cosplay of Pocahontas;Pocahontas (Disney);Pocahontas (Disney character)|Pocahontas Disney cosplay
-mulan|⚔️|Mulan|Mulan|1998|p|Cosplay of Mulan;Cosplay of Fa Mulan;Mulan (Disney);Fa Mulan (Disney)|Mulan Disney cosplay
-shang|🥋|Shang|Mulan|1998|h|Cosplay of Li Shang;Li Shang|Li Shang Mulan cosplay
-tiana|🐸|Tiana|De prinses en de kikker~The Princess and the Frog|2009|p|Cosplay of Tiana;Tiana (Disney)|Tiana Princess and the Frog cosplay
-facilier|🎩|Dr. Facilier|De prinses en de kikker~The Princess and the Frog|2009|s,g|Cosplay of Dr. Facilier;Cosplay of Doctor Facilier;Dr. Facilier;Doctor Facilier|Facilier cosplay
-vaiana|🌊|Vaiana~Moana|Vaiana~Moana|2016|p|Cosplay of Moana;Moana (Disney);Moana (character)|Moana Disney cosplay
-maui|🪝|Maui|Vaiana~Moana|2016|h,d|Cosplay of Maui;Cosplay of Maui (Moana);Maui (Disney)|Maui Moana cosplay
-merida|🏹|Merida|Brave|2012|p|Cosplay of Merida;Merida (Disney);Merida (Brave)|Merida Brave cosplay
-mirabel|🦋|Mirabel|Encanto|2021|p|Cosplay of Mirabel Madrigal;Mirabel Madrigal;Mirabel (Disney)|Mirabel Encanto cosplay
-luisa|🏋️|Luisa|Encanto|2021|p|Cosplay of Luisa Madrigal;Luisa Madrigal|Luisa Encanto cosplay
-isabela|🌺|Isabela|Encanto|2021|p|Cosplay of Isabela Madrigal;Isabela Madrigal|Isabela Encanto cosplay
-megara|🏺|Megara|Hercules|1997|p|Cosplay of Megara;Megara (Disney);Megara (Disney character)|Megara Hercules cosplay
-hercules|🏛️|Hercules|Hercules|1997|h|Cosplay of Hercules (Disney);Cosplay of Hercules;Hercules (Disney);Hercules (Disney character)|Hercules Disney cosplay
-hades|🔥|Hades|Hercules|1997|s,g|Cosplay of Hades (Disney);Cosplay of Hades;Hades (Disney)|Hades Disney cosplay
-sneeuwwitje|🍎|Sneeuwwitje~Snow White|Sneeuwwitje~Snow White|1937|p|Cosplay of Snow White;Cosplay of Snow White (Disney);Snow White (Disney)|Snow White Disney cosplay
-assepoester|👠|Assepoester~Cinderella|Assepoester~Cinderella|1950|p|Cosplay of Cinderella;Cinderella (Disney);Cinderella (Disney character)|Cinderella Disney cosplay
-petemoei|🪄|De goede fee~Fairy Godmother|Assepoester~Cinderella|1950|d|Cosplay of Fairy Godmother;Fairy Godmother (Disney)|Fairy Godmother Disney Cinderella
-doornroosje|🌹|Doornroosje~Aurora|Doornroosje~Sleeping Beauty|1959|p|Cosplay of Aurora;Cosplay of Aurora (Disney);Cosplay of Princess Aurora;Aurora (Disney)|Aurora Sleeping Beauty Disney cosplay
-maleficent|🐉|Maleficent|Doornroosje~Sleeping Beauty|1959|s,g|Cosplay of Maleficent;Maleficent;Maleficent (Disney)|Maleficent cosplay
-boze koningin|🧪|De boze koningin~The Evil Queen|Sneeuwwitje~Snow White|1937|s|Cosplay of Evil Queen (Disney);Cosplay of the Evil Queen;Cosplay of Evil Queen;Evil Queen (Disney)|Evil Queen Snow White cosplay
-cruella|🐾|Cruella de Vil|101 Dalmatiërs~101 Dalmatians|1961|s|Cosplay of Cruella de Vil;Cruella de Vil|Cruella de Vil cosplay
-haak|🪝|Kapitein Haak~Captain Hook|Peter Pan|1953|s|Cosplay of Captain Hook;Captain Hook (Disney);Captain Hook|Captain Hook cosplay
-peterpan|🪶|Peter Pan|Peter Pan|1953|h|Cosplay of Peter Pan;Peter Pan (Disney);Peter Pan (Disney character)|Peter Pan Disney cosplay
-tinkerbel|🧚|Tinkerbel~Tinker Bell|Peter Pan|1953|p,d|Cosplay of Tinker Bell;Tinker Bell;Tinker Bell (Disney)|Tinker Bell cosplay
-alice|🐇|Alice|Alice in Wonderland|1951|p|Cosplay of Alice (Alice in Wonderland);Cosplay of Alice (Disney);Alice (Disney);Alice (Disney character)|Alice in Wonderland cosplay blue dress
-hoedenmaker|🎩|De gekke hoedenmaker~The Mad Hatter|Alice in Wonderland|1951|d,g|Cosplay of the Mad Hatter;Cosplay of Mad Hatter;Mad Hatter (Disney)|Mad Hatter cosplay
-esmeralda|💃|Esmeralda|De klokkenluider van de Notre Dame~The Hunchback of Notre Dame|1996|p|Cosplay of Esmeralda;Cosplay of Esmeralda (Disney);Esmeralda (Disney)|Esmeralda Hunchback cosplay
-quasimodo|🔔|Quasimodo|De klokkenluider van de Notre Dame~The Hunchback of Notre Dame|1996|h,g|Cosplay of Quasimodo;Quasimodo (Disney)|Quasimodo costume Notre Dame
-frollo|⛪|Frollo|De klokkenluider van de Notre Dame~The Hunchback of Notre Dame|1996|s|Cosplay of Claude Frollo;Cosplay of Frollo;Claude Frollo (Disney)|Frollo cosplay
-simba|🦁|Simba|De leeuwenkoning~The Lion King|1994|d|Cosplay of Simba;Simba (Disney character);Simba (Disney)|Simba Lion King Disney costume
-scar|🌒|Scar|De leeuwenkoning~The Lion King|1994|s,d|Cosplay of Scar (The Lion King);Scar (Disney character)|Scar Lion King costume
-timon|🐛|Timon|De leeuwenkoning~The Lion King|1994|d|Cosplay of Timon;Timon (Disney);Timon (The Lion King);Timon and Pumbaa|Timon Lion King Disney character
-baloe|🐻|Baloe~Baloo|Jungle Book|1967|d|Cosplay of Baloo;Baloo (Disney);Baloo|Baloo Disney character
-louie|🦧|Koning Louie~King Louie|Jungle Book|1967|d|Cosplay of King Louie;King Louie|King Louie Disney character
-stitch|👽|Stitch|Lilo & Stitch|2002|d|Cosplay of Stitch;Stitch (Lilo & Stitch)|Stitch Disney cosplay
-goofy|🐶|Goofy|Goofy|1932|d|Cosplay of Goofy;Goofy|Goofy Disney character
-teigetje|🐯|Teigetje~Tigger|Winnie de Poeh~Winnie the Pooh|1968|d|Cosplay of Tigger;Tigger|Tigger Disney character
-woody|🤠|Woody|Toy Story|1995|h,d|Cosplay of Woody (Toy Story);Cosplay of Woody;Woody (Toy Story)|Woody Toy Story cosplay
-jessie|🐎|Jessie|Toy Story 2|1999|p,d|Cosplay of Jessie (Toy Story);Cosplay of Jessie;Jessie (Toy Story)|Jessie Toy Story cosplay
-miguel|🎸|Miguel|Coco|2017|h,d|Cosplay of Miguel Rivera;Miguel Rivera|Miguel Coco cosplay guitar
-giselle|👗|Giselle|Enchanted|2007|p|Cosplay of Giselle (Enchanted);Cosplay of Giselle;Giselle (Enchanted)|Giselle Enchanted cosplay
-jack|🎃|Jack Skellington|The Nightmare Before Christmas|1993|g|Cosplay of Jack Skellington;Jack Skellington;Jack Skellington at Disney Experiences|Jack Skellington cosplay
-sally|🧵|Sally|The Nightmare Before Christmas|1993|g,p|Cosplay of Sally (The Nightmare Before Christmas);Cosplay of Sally;Sally (The Nightmare Before Christmas)|Sally Nightmare Before Christmas cosplay
-oogie|🎲|Oogie Boogie|The Nightmare Before Christmas|1993|g,s|Cosplay of Oogie Boogie;Oogie Boogie|Oogie Boogie cosplay
-emily|💍|Emily, de dode bruid~Emily, the Corpse Bride|Corpse Bride|2005|g|Cosplay of Emily (Corpse Bride);Cosplay of Corpse Bride|Corpse Bride cosplay
-beetlejuice|🪲|Beetlejuice|Beetlejuice|1988|g|Cosplay of Beetlejuice;Cosplay of Betelgeuse|Beetlejuice cosplay
-poppins|☂️|Mary Poppins|Mary Poppins|1964|m,p|Cosplay of Mary Poppins;Mary Poppins (Disney);Mary Poppins (character)|Mary Poppins cosplay
-bert|🧹|Bert|Mary Poppins|1964|m,h|Cosplay of Bert (Mary Poppins);Bert (Mary Poppins)|Bert Mary Poppins Disney
-elphaba|🧙‍♀️|Elphaba|Wicked|2003|m,g|Cosplay of Elphaba;Elphaba|Elphaba Wicked cosplay
-glinda|🫧|Glinda|Wicked|2003|m,p|Cosplay of Glinda;Cosplay of Glinda the Good Witch;Glinda|Glinda Wicked cosplay
-dorothy|👟|Dorothy|The Wizard of Oz|1939|m,p|Cosplay of Dorothy Gale;Dorothy Gale|Dorothy Wizard of Oz cosplay
-frank|💄|Frank-N-Furter|The Rocky Horror Picture Show|1975|m,g|Cosplay of Dr. Frank-N-Furter;Cosplay of Frank-N-Furter;Cosplay of The Rocky Horror Picture Show|Frank-N-Furter Rocky Horror
-phantom|🎭|Het spook van de opera~The Phantom|The Phantom of the Opera|1986|m,g|Cosplay of The Phantom of the Opera;Cosplay of Erik (The Phantom of the Opera)|Phantom of the Opera cosplay mask
-wonka|🍫|Willy Wonka|Sjakie en de chocoladefabriek~Willy Wonka & the Chocolate Factory|1971|m,h|Cosplay of Willy Wonka;Willy Wonka|Willy Wonka cosplay
-jareth|🔮|Jareth|Labyrinth|1986|g,s,m|Cosplay of Jareth;Cosplay of Jareth (Labyrinth);Cosplay of Labyrinth (1986 film)|Jareth Labyrinth cosplay
-jessica|👠|Jessica Rabbit|Who Framed Roger Rabbit|1988|p,m|Cosplay of Jessica Rabbit;Jessica Rabbit|Jessica Rabbit cosplay
-rumi|🗡️|Rumi|KPop Demon Hunters|2025|p|Cosplay of Rumi (KPop Demon Hunters);Cosplay of Rumi;Cosplay of KPop Demon Hunters|Rumi KPop Demon Hunters cosplay
-sandy|🕶️|Sandy|Grease|1978|m,p|Cosplay of Sandy Olsson;Cosplay of Grease (film)|Sandy Grease costume
-megamind|⚡|Megamind|Megamind|2010|s|Cosplay of Megamind;Megamind|Megamind cosplay
-shrek|🧅|Shrek|Shrek|2001|d,h|Cosplay of Shrek;Shrek (character)|Shrek cosplay
-fiona|👑|Fiona|Shrek|2001|p|Cosplay of Princess Fiona;Cosplay of Fiona;Princess Fiona|Fiona Shrek cosplay
+elsa|❄️|Elsa|Frozen|2013|p
+anna|🧣|Anna|Frozen|2013|p
+olaf|⛄|Olaf|Frozen|2013|d
+kristoff|🦌|Kristoff|Frozen|2013|h
+hans|🧤|Hans|Frozen|2013|h,s
+rapunzel|🌼|Rapunzel|Tangled|2010|p
+flynn|🎒|Flynn Rider|Tangled|2010|h
+ariel|🧜‍♀️|Ariel|De kleine zeemeermin~The Little Mermaid|1989|p
+ursula|🐙|Ursula|De kleine zeemeermin~The Little Mermaid|1989|s
+belle|📖|Belle|Belle en het Beest~Beauty and the Beast|1991|p
+gaston|💪|Gaston|Belle en het Beest~Beauty and the Beast|1991|s,h
+lumiere|🕯️|Lumière~Lumiere|Belle en het Beest~Beauty and the Beast|1991|d
+jasmine|🐅|Jasmine|Aladdin|1992|p
+aladdin|🪔|Aladdin|Aladdin|1992|h
+genie|🧞|De Geest~Genie|Aladdin|1992|d
+jafar|🐍|Jafar|Aladdin|1992|s
+pocahontas|🍃|Pocahontas|Pocahontas|1995|p
+mulan|⚔️|Mulan|Mulan|1998|p
+tiana|🐸|Tiana|De prinses en de kikker~The Princess and the Frog|2009|p
+facilier|🎩|Dr. Facilier|De prinses en de kikker~The Princess and the Frog|2009|s,g
+vaiana|🌊|Vaiana~Moana|Vaiana~Moana|2016|p
+maui|🪝|Maui|Vaiana~Moana|2016|h
+merida|🏹|Merida|Brave|2012|p
+mirabel|🦋|Mirabel|Encanto|2021|p
+megara|🏺|Megara|Hercules|1997|p
+hercules|🏛️|Hercules|Hercules|1997|h
+hades|🔥|Hades|Hercules|1997|s,g
+sneeuwwitje|🍎|Sneeuwwitje~Snow White|Sneeuwwitje~Snow White|1937|p
+koningin|🧪|De boze koningin~The Evil Queen|Sneeuwwitje~Snow White|1937|s
+assepoester|👠|Assepoester~Cinderella|Assepoester~Cinderella|1950|p
+stiefmoeder|🗝️|De boze stiefmoeder~Lady Tremaine|Assepoester~Cinderella|1950|s
+petemoei|🪄|De goede fee~The Fairy Godmother|Assepoester~Cinderella|1950|d
+doornroosje|🌹|Doornroosje~Aurora|Doornroosje~Sleeping Beauty|1959|p
+maleficent|🐉|Maleficent|Doornroosje~Sleeping Beauty|1959|s,g
+cruella|🐾|Cruella de Vil|101 Dalmatiërs~101 Dalmatians|1961|s
+haak|🏴‍☠️|Kapitein Haak~Captain Hook|Peter Pan|1953|s
+peterpan|🪶|Peter Pan|Peter Pan|1953|h
+tinkerbel|🧚|Tinkerbel~Tinker Bell|Peter Pan|1953|p,d
+alice|🐇|Alice|Alice in Wonderland|1951|p
+hoedenmaker|🎩|De gekke hoedenmaker~The Mad Hatter|Alice in Wonderland|1951|g,d
+harten|♥️|De hartenkoningin~The Queen of Hearts|Alice in Wonderland|1951|s
+cheshire|😼|De Cheshire Kat~The Cheshire Cat|Alice in Wonderland|1951|d,g
+esmeralda|💃|Esmeralda|De klokkenluider van de Notre Dame~The Hunchback of Notre Dame|1996|p
+simba|🦁|Simba|De leeuwenkoning~The Lion King|1994|d
+minnie|🎀|Minnie Mouse|Mickey Mouse|1928|d,c
+pinokkio|🤥|Pinokkio~Pinocchio|Pinokkio~Pinocchio|1940|d
+woody|🤠|Woody|Toy Story|1995|h,d
+jessie|🐎|Jessie|Toy Story 2|1999|p,d
+buzz|🚀|Buzz Lightyear|Toy Story|1995|h,d
+giselle|👗|Giselle|Enchanted|2007|p
+vanellope|🏎️|Vanellope|Wreck-It Ralph|2012|p,c
+jane|☂️|Jane|Tarzan|1999|p
+kuzco|🦙|Kuzco|Keizer Kuzco~The Emperor's New Groove|2000|h
+baymax|🤍|Baymax|Big Hero 6|2014|d,c
+sulley|👾|Sulley|Monsters en co.~Monsters, Inc.|2001|d
+elastigirl|🦸‍♀️|Elastigirl|The Incredibles|2004|p,c
+judy|🐰|Judy Hopps|Zootropolis~Zootopia|2016|d,c
+nick|🦊|Nick Wilde|Zootropolis~Zootopia|2016|d,c
+kim|📟|Kim Possible|Kim Possible|2002|p,c
+jack|🎃|Jack Skellington|The Nightmare Before Christmas|1993|g
+sally|🧵|Sally|The Nightmare Before Christmas|1993|g
+oogie|🎲|Oogie Boogie|The Nightmare Before Christmas|1993|g,s
+emily|💍|Emily, de dode bruid~Emily, the Corpse Bride|Corpse Bride|2005|g
+beetlejuice|🪲|Beetlejuice|Beetlejuice|1988|g
+edward|✂️|Edward Scissorhands|Edward Scissorhands|1990|g
+wednesday|🖤|Wednesday Addams|The Addams Family|1991|g
+coraline|🔘|Coraline|Coraline|2009|g
+winifred|🔮|Winifred Sanderson|Hocus Pocus|1993|g,s
+joker|🃏|Joker|Joker|2019|g,s
+mask|💛|The Mask|The Mask|1994|g,h
+jareth|🔮|Jareth|Labyrinth|1986|g,m
+frank|💄|Frank-N-Furter|The Rocky Horror Picture Show|1975|g,m
+phantom|🎭|Het spook van de opera~The Phantom|The Phantom of the Opera|1986|m,g
+poppins|☂️|Mary Poppins|Mary Poppins|1964|m,p
+elphaba|🧙‍♀️|Elphaba|Wicked|2003|m,g
+glinda|🫧|Glinda|Wicked|2003|m,p
+dorothy|👟|Dorothy|The Wizard of Oz|1939|m,p
+vogel|🌾|De vogelverschrikker~The Scarecrow|The Wizard of Oz|1939|m,d
+wonka|🍫|Willy Wonka|Willy Wonka & the Chocolate Factory|1971|m,h
+cats|🐈|Een kat uit Cats~A cat from Cats|Cats|1981|m,d
+marilyn|💎|Marilyn Monroe|Gentlemen Prefer Blondes|1953|m,p
+jessica|💋|Jessica Rabbit|Who Framed Roger Rabbit|1988|p,m
+barbie|👛|Barbie|Barbie|2023|p,m
+ken|🐴|Ken|Barbie|2023|h,m
+sparrow|🧭|Jack Sparrow|Pirates of the Caribbean|2003|h
+vader|⚫|Darth Vader|Star Wars|1977|s,c
+rumi|🗡️|Rumi|KPop Demon Hunters|2025|k,p
+mira|🥢|Mira|KPop Demon Hunters|2025|k,p
+zoey|🐢|Zoey|KPop Demon Hunters|2025|k,p
+shrek|🧅|Shrek|Shrek|2001|d,h
+fiona|👑|Fiona|Shrek|2001|p,d
+megamind|⚡|Megamind|Megamind|2010|s,c
+minion|🍌|Een Minion~A Minion|Despicable Me|2010|c,d
+grinch|🎄|De Grinch~The Grinch|How the Grinch Stole Christmas|2000|c,s
+smurfin|🍄|Smurfin~Smurfette|De Smurfen~The Smurfs|1981|c,p
+mario|🍄|Mario|The Super Mario Bros. Movie|2023|c,h
+luigi|💚|Luigi|The Super Mario Bros. Movie|2023|c,h
+peach|🍑|Prinses Peach~Princess Peach|The Super Mario Bros. Movie|2023|c,p
+bowser|🐢|Bowser|The Super Mario Bros. Movie|2023|c,s
+spongebob|🧽|SpongeBob|SpongeBob SquarePants|1999|c,d
+patrick|⭐|Patrick Ster~Patrick Star|SpongeBob SquarePants|1999|c,d
+kermit|🐸|Kermit de Kikker~Kermit the Frog|The Muppets|1979|c,d
+piggy|🐷|Miss Piggy|The Muppets|1979|c,d
+popeye|💪|Popeye|Popeye|1933|c,h
+marceline|🎸|Marceline|Adventure Time|2010|c,g
+bubblegum|🍬|Prinses Bubblegum~Princess Bubblegum|Adventure Time|2010|c,p
+plop|🍺|Kabouter Plop|Kabouter Plop|1997|v,d
+piet|🏴‍☠️|Piet Piraat|Piet Piraat|2001|v,h
+mindy|💗|Mega Mindy|Mega Mindy|2006|v,p
+samson|🐕|Samson|Samson & Gert|1990|v,d
 `;
 /* personage|titel|zanger|jaar. Alleen nummers die (bijna) helemaal door dat personage gezongen worden. */
 const CSONG_RAW = `
@@ -194,6 +224,61 @@ jareth|As the World Falls Down|David Bowie|1986
 jessica|Why Don't You Do Right?|Amy Irving|1988
 rumi|Golden|HUNTR/X|2025
 sandy|Hopelessly Devoted to You|Olivia Newton-John|1978
+vanellope|A Place Called Slaughter Race|Sarah Silverman|2018
+cheshire|'Twas Brillig|Sterling Holloway|1951
+winifred|I Put a Spell on You|Bette Midler|1993
+emily|Tears to Shed|Helena Bonham Carter|2005
+beetlejuice|The Whole "Being Dead" Thing|Alex Brightman|2019
+joker|For Once in My Life|Joaquin Phoenix|2024
+joker|The Joker|Joaquin Phoenix|2024
+mask|Cuban Pete|Jim Carrey|1994
+marilyn|Diamonds Are a Girl's Best Friend|Marilyn Monroe|1953
+marilyn|I Wanna Be Loved by You|Marilyn Monroe|1959
+marilyn|My Heart Belongs to Daddy|Marilyn Monroe|1960
+cats|Memory|Elaine Paige|1981
+cats|Memory|Jennifer Hudson|2019
+bowser|Peaches|Jack Black|2023
+spongebob|Ripped Pants|SpongeBob SquarePants|1999
+spongebob|The Best Day Ever|SpongeBob SquarePants|2006
+spongebob|The F.U.N. Song|SpongeBob SquarePants|2001
+kermit|Rainbow Connection|Kermit|1979
+kermit|Bein' Green|Kermit|1970
+piggy|Never Before, Never Again|Miss Piggy|1979
+ken|I'm Just Ken|Ryan Gosling|2023
+grinch|You're a Mean One Mr. Grinch|Jim Carrey|2000
+vogel|If I Only Had a Brain|Ray Bolger|1939
+marceline|I'm Just Your Problem|Olivia Olson|2011
+marceline|Everything Stays|Olivia Olson|2015
+minion|I Swear|The Minions|2013
+minion|Y.M.C.A.|The Minions|2013
+minion|Another Irish Drinking Song|The Minions|2013
+fiona|Morning Person|Sutton Foster|2008
+shrek|When Words Fail|Brian d'Arcy James|2008
+popeye|I'm Popeye the Sailor Man|Billy Costello|1933
+popeye|I Yam What I Yam|Robin Williams|1980
+glinda|Thank Goodness|Kristin Chenoweth|2003
+sneeuwwitje|I'm Wishing|Adriana Caselotti|1937
+assepoester|Sing Sweet Nightingale|Ilene Woods|1950
+assepoester|A Dream Is a Wish Your Heart Makes|Lily James|2015
+aladdin|Proud of Your Boy|Clay Aiken|2004
+frank|I Can Make You a Man|Tim Curry|1975
+phantom|The Point of No Return|Gerard Butler|2004
+poppins|A Cover Is Not the Book|Emily Blunt|2018
+poppins|Can You Imagine That?|Emily Blunt|2018
+plop|Kabouter Plop|Kabouter Plop|1998
+plop|Kabouterdans|Kabouter Plop|2000
+plop|Kaboutertje|Kabouter Plop|1999
+plop|Lalala|Kabouter Plop|1999
+piet|Piet Piraat|Piet Piraat|2001
+piet|Piraten potpourri|Piet Piraat|2003
+mindy|Mega Mindy|Mega Mindy|2006
+mindy|Mega Mindy Tijd|Mega Mindy|2007
+samson|Samsonrock|Samson & Gert|1991
+samson|Alles is op|Samson & Gert|1994
+samson|De leeuw is los|Samson & Gert|1995
+samson|Wij zijn bij de brandweer|Samson & Gert|1992
+samson|Als je bang bent|Samson & Gert|1996
+samson|Mexico|Samson & Gert|1997
 `;
 /* artiesten die op elkaar lijken: zelfde soort, zelfde tijd. "=…" is de naam van de categorie op Commons als die anders is. */
 const AGRP_RAW = `
@@ -222,7 +307,7 @@ Franstalige sterren|Édith Piaf;Jacques Brel;Charles Aznavour;Johnny Hallyday;Se
 Country en singer-songwriters|Dolly Parton;Shania Twain;Kenny Rogers;Willie Nelson;Johnny Cash;Faith Hill;Carrie Underwood;Garth Brooks;Luke Combs;Chris Stapleton;Billy Ray Cyrus;Emmylou Harris;John Denver;Alanis Morissette;Sheryl Crow;Tracy Chapman;Norah Jones;Suzanne Vega;Joan Osborne;Natalie Merchant;James Blunt;Jack Johnson;Damien Rice;Passenger;Jason Mraz;John Mayer;Bob Seger;Leonard Cohen;Joni Mitchell;Carly Simon;James Taylor;Cat Stevens;Van Morrison;Neil Young;Paul Simon;Tom Waits;Nick Cave;Tori Amos;Ed Sheeran;Ben Howard;Amy Macdonald;KT Tunstall;Milow;Jewel=Jewel (singer);Sinéad O'Connor;Enya;Dolores O'Riordan;Jeff Buckley;Elliott Smith;Sufjan Stevens;Kris Kristofferson;Tammy Wynette;Loretta Lynn;Zach Bryan;Morgan Wallen;Kacey Musgraves
 `;
 
-const CHARS = new Map(); CHAR_RAW.trim().split('\n').forEach((l) => { const [id, em, nm, fm, y, g, cats, find] = l.split('|'); const two = (s) => { const p = s.split('~'); return [p[0], p[1] || p[0]]; }; CHARS.set(id, { id, em, nm: two(nm), fm: two(fm), y: +y, g: g.split(','), cats: cats.split(';'), find }); });
+const CHARS = new Map(); CHAR_RAW.trim().split('\n').forEach((l) => { const [id, em, nm, fm, y, g] = l.split('|'); const two = (x) => { const p = x.split('~'); return [p[0], p[1] || p[0]]; }; if (PIN_C[id]) CHARS.set(id, { id, em, nm: two(nm), fm: two(fm), y: +y, g: g.split(','), pins: PIN_C[id].split('.').map((x) => parseInt(x, 36)) }); });
 const CH_SONGS = CSONG_RAW.trim().split('\n').map((l) => { const [ch, title, artist, year] = l.split('|'); return { key: 'k' + hashKey(norm(title) + '|' + norm(artist)), title, artist, year: +year, tags: 'pW', ch, esc: true }; }).filter((s) => CHARS.has(s.ch));
 const AGRP = AGRP_RAW.trim().split('\n').map((l) => { const i = l.indexOf('|'); return { nm: l.slice(0, i), L: l.slice(i + 1).split(';').map((x) => { const k = x.indexOf('='); return k > 0 ? { n: x.slice(0, k), cat: x.slice(k + 1) } : { n: x }; }) }; });
 /* pas opbouwen als het nodig is: 10.000 nummers */
@@ -230,74 +315,43 @@ let aSongM = null; const aSongs = () => { if (!aSongM) { aSongM = new Map(); SON
 const A_GRP = new Map(); AGRP.forEach((g) => g.L.forEach((a) => { const k = norm(a.n); a.k = k; if (!A_GRP.has(k)) A_GRP.set(k, []); A_GRP.get(k).push(g); }));
 const fLg = () => (typeof LANG !== 'undefined' && LANG === 'en' ? 1 : 0);
 
-/* ---------- foto's opzoeken ---------- */
-const F_KID = /\b(child|children|kids?|baby|babies|toddlers?|little (girl|boy)|girls?|boys?|enfants?|kinder|niñ[ao]s?|teens?|teenagers?|school|young|students?|famil(y|ies)|daughter|son|minor)\b/i;
-const F_BAD = /\b(sexy|nude|topless|bikini|lingerie|body ?paint\w*|erotic|fetish|naked|swimsuit|logos?|posters?|statues?|sculptures?|wax(work)?|tussauds?|toys?|dolls?|lego|figurines?|plush|balloons?|cakes?|murals?|graffiti|signs?|tickets?|signatures?|autographs?|walk of fame|star on|handprints?|drawings?|sketch|fan ?art|books?|covers?|pants|shoes?|museum|exhibit\w*|floats?|crowds?|audience|fans|mash-?ups?|zombie|t-?shirts?|merch\w*|store|shop|ride|attraction|hotel|street|avenue|grave|tomb|house|building|map|chart|diagram|spoken|record label|album|vinyl|guitar case|tour bus|unidentified)\b/i;
-const F_MORE = /\b(and|with|et|y|und|en|vs|two|three|four|duo|trio|group|couple|friends|cast|meets?|together)\b|&/i;
-const charRx = [...CHARS.values()].map((c) => ({ id: c.id, r: new RegExp('\\b(' + [...new Set([c.nm[1].replace(/^the /i, '').replace(/,.*$/, '')])].map((x) => x.replace(/[^\w\s.-]/g, '.')).join('|') + ')\\b', 'i') }));
+/* ---------- foto's ---------- */
 const F_API = 'https://commons.wikimedia.org/w/api.php';
+/* gekozen foto's per artiest: [bestandsnummer, jaar of 0] */
+let pinA = null; const artPins = (k) => { if (!pinA) { pinA = new Map(); PIN_A.trim().split('\n').forEach((l) => { const i = l.indexOf('|'); pinA.set(norm(l.slice(0, i)), l.slice(i + 1).split(',').map((x) => { const [n, y] = x.split('.'); return [parseInt(n, 36), y ? 1930 + parseInt(y, 36) : 0]; })); }); } return pinA.get(k) || []; };
 let faceC = null, faceT = 0;
-const faceStore = () => { if (!faceC) { faceC = store.get('dt_faces', {}) || {}; const cut = Date.now() - 30 * 864e5; for (const k in faceC) if (!faceC[k] || !(faceC[k].at > (faceC[k].L.length ? cut : Date.now() - 2 * 864e5))) delete faceC[k]; } return faceC; };
-function faceSave() { clearTimeout(faceT); faceT = setTimeout(() => { const c = faceStore(), ks = Object.keys(c); if (ks.length > 420) ks.sort((a, b) => c[a].at - c[b].at).slice(0, ks.length - 380).forEach((k) => delete c[k]); store.set('dt_faces', c); }, 900); }
+const faceStore = () => { if (!faceC) { faceC = store.get('dt_faces2', {}) || {}; const cut = Date.now() - 30 * 864e5; for (const k in faceC) if (!faceC[k] || !(faceC[k].at > cut)) delete faceC[k]; try { localStorage.removeItem('dt_faces'); } catch (e) {} } return faceC; };
+function faceSave() { clearTimeout(faceT); faceT = setTimeout(() => { const c = faceStore(), ks = Object.keys(c); if (ks.length > 900) ks.sort((a, b) => c[a].at - c[b].at).slice(0, ks.length - 800).forEach((k) => delete c[k]); store.set('dt_faces2', c); }, 900); }
 let faceBad = null; const badFaces = () => faceBad || (faceBad = new Set(store.get('dt_faces_bad', []) || []));
 /* foto klopt niet: nooit meer tonen op dit toestel */
-function faceReport(u) { if (!u) return; badFaces().add(u); store.set('dt_faces_bad', [...badFaces()].slice(-300)); }
-/* hoogstens 4 vragen tegelijk aan Commons */
-let cRun = 0; const cWait = []; const cSlot = () => cRun < 4 ? (cRun++, Promise.resolve()) : new Promise((r) => cWait.push(r)); const cFree = () => { const n = cWait.shift(); if (n) n(); else cRun--; };
+function faceReport(f) { const k = f && (f.id0 || f.u); if (!k) return; badFaces().add(k); store.set('dt_faces_bad', [...badFaces()].slice(-300)); }
 const strip = (h) => String(h || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
-async function commons(search, n) {
-  const q = new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrsearch: search, gsrnamespace: '6', gsrlimit: String(n), prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '330', iiextmetadatafilter: 'Artist|LicenseShortName|DateTimeOriginal|Categories|ImageDescription' });
-  await cSlot(); const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 7000);
-  try {
-    const rs = await fetch(F_API + '?' + q, ac ? { signal: ac.signal } : {}); if (!rs.ok) throw new Error('net'); const d = await rs.json(); if (d.error) throw new Error('net');
-    return Object.values((d.query && d.query.pages) || {}).map((p) => {
-      const i = (p.imageinfo || [])[0]; if (!i || !i.thumburl || !/^image\/(jpeg|png|webp)$/.test(i.mime)) return null; const m = i.extmetadata || {}, v = (k) => strip((m[k] || {}).value);
-      const dt = /\b(19[3-9]\d|20[0-3]\d)\b/.exec(v('DateTimeOriginal'));
-      return { t: p.title.replace(/^File:/, '').replace(/\.\w+$/, '').replace(/_/g, ' '), u: i.thumburl, w: i.width, h: i.height, by: v('Artist').slice(0, 40), lic: v('LicenseShortName').slice(0, 24), pg: i.descriptionurl, y: dt ? +dt[1] : 0, cat: v('Categories'), ds: v('ImageDescription').slice(0, 400) };
-    }).filter(Boolean);
-  } finally { clearTimeout(tm); cFree(); }
-}
-/* geen kinderen, geen poppen of posters, niemand anders in de titel, en liefst een staande foto van dichtbij */
-function photoScore(p, me) {
-  if (F_BAD.test(p.t.replace(/toy story/gi, ' ')) || F_KID.test(p.t) || F_KID.test(p.ds) || /children|kids|minors/i.test(p.cat) || badFaces().has(p.u)) return -9;
-  const r = p.h / p.w; let s = r >= 1.15 && r <= 1.9 ? 3 : r >= .9 && r < 1.15 ? 2 : r > 1.9 ? 0 : r >= .62 ? 0 : -4;
-  if (me) { const fm = CHARS.get(me).fm[1], cut = (x) => x.replace(new RegExp('(beauty and the beast|alice in wonderland|phantom of the opera|' + fm.replace(/[^\w\s]/g, '.') + ')', 'gi'), (h) => (CHARS.get(me).nm[1].toLowerCase() === h.toLowerCase() ? h : ' ')).replace(/\bbelle of\b/gi, ' '), o = (x) => charRx.some((c) => c.id !== me && c.r.test(x));
-    if (o(cut(p.t))) return -9; if (o(cut(p.ds))) s -= 1.5; }
-  if (F_MORE.test(p.t.replace(/\(.*?\)/g, ''))) s -= 2.5;
-  if (p.w < 400) s -= 2; return s;
-}
-const keep = (p) => ({ u: p.u, b: p.by, l: p.lic, p: p.pg, y: p.y });
-async function charPhotos(id) {
-  const c = CHARS.get(id), S = faceStore(), k = 'c:' + id; if (S[k]) return S[k].L.filter((p) => !badFaces().has(p.u));
-  let L = [], net = 0; const add = (r, own) => { r.forEach((p) => { p.s = photoScore(p, id) + Math.random() * .9; if (own && !charRx.find((x) => x.id === id).r.test(p.t)) p.s = -9; if (p.s > -2 && !L.some((x) => x.u === p.u)) L.push(p); }); };
-  try { add(await commons(`incategory:"${c.cats.join('|')}" filetype:bitmap`, 50)); } catch (e) { net++; }
-  if (L.filter((p) => p.s >= 0).length < 2) try { add(await commons(c.find + ' filetype:bitmap', 30), true); } catch (e) { net++; }
-  if (net === 2) throw new Error('net');
-  L.sort((a, b) => b.s - a.s); if (L.length && L[0].s >= 1.5) L = L.filter((p) => p.s >= 1.5);   // goede foto's genoeg? Dan geen groepsfoto's
-  L = L.slice(0, 6).map(keep); if (!net || L.length) { S[k] = { at: Date.now(), L }; faceSave(); } return L;
-}
-async function dzPhoto(name) {
-  const S = faceStore(), k = 'd:' + norm(name); if (S[k]) return S[k].L[0] || null;
-  const d = await dz('/search/artist', { q: name, limit: 6 }); const h = ((d && d.data) || []).filter((a) => norm(a.name) === norm(name)).sort((a, b) => (b.nb_fan || 0) - (a.nb_fan || 0))[0];
-  const u = h && (h.picture_big || h.picture_medium), ok = u && !/\/artist\/\/|\/images\/artist\/(\d+x|$)/.test(u); const L = ok ? [{ u, b: 'Deezer', l: '', p: h.link || '', y: 0 }] : []; S[k] = { at: Date.now(), L }; faceSave(); return L[0] || null;
-}
-/* artiest: foto van rond het jaar van het liedje, als die er is */
-async function yearPhoto(a, year) {
-  if (!a.cat && toks(a.n).length < 2) return null; const S = faceStore(), b = Math.round(year / 4) * 4, k = 'y:' + a.k + ':' + b; let L;
-  if (S[k]) L = S[k].L; else {
-    const base = a.cat || a.n, ys = []; for (let d = 0; d <= 4; d++) ys.push(...(d ? [b - d, b + d] : [b]));
-    const r = await commons(`incategory:"${ys.map((y) => base + ' in ' + y).join('|')}" filetype:bitmap`, 40).catch(() => null), r2 = a.cat ? [] : await commons(`intitle:"${a.n}" filetype:bitmap`, 50).catch(() => null); if (!r && (a.cat || !r2)) return null;
-    L = (r || []).concat(r2 || []).filter((p) => norm(p.t).includes(a.k) && p.y && Math.abs(p.y - year) <= 5).map((p) => { const rest = norm(p.t).replace(a.k, ' '); p.s = photoScore(Object.assign({}, p, { t: rest })) + (norm(p.t).startsWith(a.k) ? 1 : 0) - Math.abs(p.y - year) * .25; return p; }).filter((p) => p.s >= 2).sort((x, y) => y.s - x.s).slice(0, 4).map(keep);
-    S[k] = { at: Date.now(), L }; faceSave();
+/* adres, maker en licentie van een hele rij foto's in één vraag; wordt 30 dagen onthouden */
+async function pinInfo(ids) {
+  const S = faceStore(), miss = [...new Set(ids)].filter((i) => !S[i]).slice(0, 50);
+  if (miss.length) {
+    const q = new URLSearchParams({ action: 'query', format: 'json', origin: '*', pageids: miss.join('|'), prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: '330', iiextmetadatafilter: 'Artist|LicenseShortName' });
+    const get = async () => { const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 8000); try { const r = await fetch(F_API + '?' + q, ac ? { signal: ac.signal } : {}); if (!r.ok) throw new Error('net'); return await r.json(); } finally { clearTimeout(tm); } };
+    let d; try { d = await get(); } catch (e) { await new Promise((r) => setTimeout(r, 700)); try { d = await get(); } catch (x) { throw new Error('net'); } }
+    const pg = (d.query && d.query.pages) || {}; for (const k in pg) { const i = (pg[k].imageinfo || [])[0]; if (!i || !i.thumburl) continue; const m = i.extmetadata || {}; S[k] = { at: Date.now(), u: i.thumburl, b: strip((m.Artist || {}).value).slice(0, 40), l: strip((m.LicenseShortName || {}).value).slice(0, 24), p: i.descriptionurl }; }
+    faceSave();
   }
-  L = L.filter((p) => !badFaces().has(p.u)); return L.length ? rnd(L) : null;
+  return S;
 }
-async function artPhoto(a, year) { const [c, d] = await Promise.all([yearPhoto(a, year).catch(() => null), dzPhoto(a.n).catch(() => null)]); return c || (d && !badFaces().has(d.u) ? d : null); }
+const seenPin = [];   // dezelfde foto niet te vlug opnieuw
+function takePin(L) { const ok = L.filter((x) => !badFaces().has(x)), f = ok.filter((x) => !seenPin.includes(x)), r = rnd(f.length ? f : ok); if (r) { seenPin.push(r); if (seenPin.length > 90) seenPin.shift(); } return r; }
+/* artiest: uit de foto's die het dichtst bij het jaar liggen */
+function yearPin(k, year) { const L = artPins(k).filter((x) => !badFaces().has(x[0])); if (!L.length) return null; const d = (x) => (x[1] ? Math.abs(x[1] - year) : 14), m = Math.min(...L.map(d)), id = takePin(L.filter((x) => d(x) <= m + 3).map((x) => x[0])); return L.find((x) => x[0] === id) || null; }
+async function dzPhoto(name) {
+  const S = faceStore(), k = 'd:' + norm(name); if (S[k]) return S[k].u && !badFaces().has(S[k].u) ? S[k] : null;
+  const d = await dz('/search/artist', { q: name, limit: 6 }); const h = ((d && d.data) || []).filter((a) => norm(a.name) === norm(name)).sort((a, b) => (b.nb_fan || 0) - (a.nb_fan || 0))[0];
+  const u = h && (h.picture_big || h.picture_medium), ok = u && !/\/artist\/\/|\/images\/artist\/(\d+x|$)/.test(u); S[k] = { at: Date.now(), u: ok ? u : '', b: 'Deezer', l: '', p: (h && h.link) || '' }; faceSave(); return ok ? S[k] : null;
+}
 
 /* ---------- een ronde maken ---------- */
 const artOf = (name) => { const k = norm(name); for (const g of A_GRP.get(k) || []) { const a = g.L.find((x) => x.k === k); if (a) return a; } return { n: name, k }; };
-const cface = (c, p) => ({ id: c.id, n: c.nm[fLg()], sub: c.fm[fLg()], em: c.em, u: p.u, b: p.b, l: p.l, p: p.p });
-const aface = (a, p) => ({ id: a.k, n: a.n, sub: p.y ? (fLg() ? 'photo from ' : 'foto uit ') + p.y : '', em: '🎤', u: p.u, b: p.b, l: p.l, p: p.p });
+const cface = (c, id, p) => ({ id: c.id, id0: id, n: c.nm[fLg()], sub: c.fm[fLg()], em: c.em, u: p.u, b: p.b, l: p.l, p: p.p });
+const aface = (a, id, y, p) => ({ id: a.k, id0: id, n: a.n, sub: y ? (fLg() ? 'photo from ' : 'foto uit ') + y : '', em: '🎤', u: p.u, b: p.b, l: p.l, p: p.p });
 function charRivals(c) { const o = [...CHARS.values()].filter((x) => x.id !== c.id), w = (x) => (x.g[0] === c.g[0] ? 0 : x.g.some((g) => c.g.includes(g)) ? 25 : 120) + Math.min(60, Math.abs(x.y - c.y)) * .35 + Math.random() * 22; return o.map((x) => [w(x), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); }
 /* rivalen van een artiest: eerst dezelfde groep, dan wie in dezelfde stijl en jaren zit (op een festival: wie daar ook speelde) */
 function artRivals(song, own) {
@@ -309,7 +363,12 @@ function artRivals(song, own) {
   return out;
 }
 const soft = (p, ms) => Promise.race([p.catch(() => null), new Promise((r) => setTimeout(() => r(null), ms))]);
-async function gather(list, get, need) { const out = []; let i = 0; while (out.length < need && i < list.length && i < need + 24) { const b = list.slice(i, i + Math.max(4, need - out.length + 2)); i += b.length; (await Promise.all(b.map((x) => soft(get(x), 9000)))).forEach((f) => { if (f && out.length < need && !out.some((o) => o.u === f.u || o.n === f.n)) out.push(f); }); } return out; }
+/* een rij artiesten met hun foto: eerst de gekozen foto's in één keer, de rest bij Deezer */
+async function artFaces(L, year, need) {
+  const P = L.map((a) => yearPin(a.k, year)); let S = {}; const ids = P.filter(Boolean).map((x) => x[0]); if (ids.length) S = await pinInfo(ids).catch(() => ({}));
+  const out = await Promise.all(L.map(async (a, i) => { const p = P[i], q = p && S[p[0]]; if (q) return aface(a, p[0], p[1], q); const d = await soft(dzPhoto(a.n), 6000); return d ? aface(a, 0, 0, d) : null; }));
+  return out.filter((f, i) => f && out.findIndex((o) => o && (o.u === f.u || o.n === f.n)) === i).slice(0, need);
+}
 /* liedjes voor deze spelvorm uit de gekozen muziek */
 function artPool(P) { P = P.filter((s) => !/[fv]/.test(s.tags || '')); const g = P.filter((s) => A_GRP.has(norm(s.artist))); if (g.length >= 12) return g; const o = P.filter((s) => (aSongs().get(norm(s.artist)) || []).length >= 2 && !/&| x |feat|, /i.test(s.artist)); return o.length >= 8 ? o : SONGS.filter((s) => A_GRP.has(norm(s.artist)) && /[pr]/.test(s.tags)); }
 /* o: {kind: film|art|mix, n: aantal foto's, pool, fest: bool, get: (lijst) => liedje met muziek} → {song, faces, options, answer, kind} */
@@ -317,12 +376,16 @@ async function makeFace(o) {
   let net = 0;
   for (let j = 0; j < 6; j++) {
     const kind = o.kind === 'mix' ? (!net && Math.random() < .5 ? 'film' : 'art') : o.kind, bl = repBlocked();
-    const song = await o.get(kind === 'film' ? CH_SONGS.filter((s) => !bl.has(s.key) && !(faceStore()['c:' + s.ch] && !faceStore()['c:' + s.ch].L.length)) : artPool(o.pool)); if (!song) continue;
+    const song = await o.get(kind === 'film' ? CH_SONGS.filter((s) => !bl.has(s.key) ) : artPool(o.pool)); if (!song) continue;
     let me = null, L = [];
     try {
-      if (kind === 'film') { const c = CHARS.get(song.ch), p = await charPhotos(c.id); if (!p.length) continue; me = cface(c, rnd(p.slice(0, 4))); L = await gather(charRivals(c), async (x) => { const q = await charPhotos(x.id); return q.length ? cface(x, rnd(q.slice(0, 4))) : null; }, o.n - 1); }
-      else { const a = artOf(song.artist), p = await artPhoto(a, song.year); if (!p) continue; me = aface(a, p); L = await gather(artRivals(song, o.fest ? o.pool : null), async (x) => { const q = await artPhoto(x, song.year); return q ? aface(x, q) : null; }, o.n - 1); }
-    } catch (e) { if (++net >= 3) throw e; continue; }
+      if (kind === 'film') {
+        const c = CHARS.get(song.ch), R = [c].concat(charRivals(c).slice(0, o.n + 1)).map((x) => [x, takePin(x.pins)]).filter((x) => x[1]), S = await pinInfo(R.map((x) => x[1]));
+        const F = R.filter((x) => S[x[1]]).map((x) => cface(x[0], x[1], S[x[1]])); me = F[0]; if (!me || me.id !== c.id) continue; L = F.slice(1, o.n);
+      } else {
+        const a = artOf(song.artist), F = await artFaces([a].concat(artRivals(song, o.fest ? o.pool : null).slice(0, o.n + 5)), song.year, o.n + 6); me = F.find((x) => x.id === a.k); if (!me) continue; L = F.filter((x) => x !== me).slice(0, o.n - 1);
+      }
+    } catch (e) { if (++net >= 2) throw e; continue; }
     if (L.length < 3) continue;
     const faces = shuffle(L.concat([me])); faces.forEach((f) => { try { new Image().src = f.u; } catch (e) {} });
     return { song, kind, faces, options: faces.map((f) => f.n), answer: me.n, me: faces.indexOf(me) };
