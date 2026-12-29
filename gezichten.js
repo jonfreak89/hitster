@@ -353,6 +353,7 @@ function artRivals(song, own) {
   if (out.length < 14) { const tg = [...song.tags].filter((c) => /[rdhmnbqcPwul]/.test(c)); const c = []; aSongs().forEach((L, kk) => { if (seen.has(kk) || L.length < 3 || /&| x |feat|, /i.test(L[0].artist)) return; const n = L.find((s) => Math.abs(s.year - song.year) <= 6); if (n) c.push([-[...n.tags].filter((x) => tg.includes(x)).length * 3 - Math.min(4, L.length / 4) + Math.random() * 3, n.artist]); }); c.sort((a, b) => a[0] - b[0]).slice(0, 24).forEach((x) => add(artOf(x[1]))); }
   return out;
 }
+const picOk = (u, ms) => new Promise((r) => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); setTimeout(() => r(false), ms); i.src = u; });
 const soft = (p, ms) => Promise.race([p.catch(() => null), new Promise((r) => setTimeout(() => r(null), ms))]);
 /* een rij artiesten met hun foto: eerst de gekozen foto's in één keer, de rest bij Deezer */
 async function artFaces(L, year, need) {
@@ -371,14 +372,17 @@ async function makeFace(o) {
     let me = null, L = [];
     try {
       if (kind === 'film') {
-        const c = CHARS.get(song.ch), R = [c].concat(charRivals(c).slice(0, o.n + 1)).map((x) => [x, takePin(x.pins)]).filter((x) => x[1]), S = await pinInfo(R.map((x) => x[1]));
-        const F = R.filter((x) => S[x[1]]).map((x) => cface(x[0], x[1], S[x[1]])); me = F[0]; if (!me || me.id !== c.id) continue; L = F.slice(1, o.n);
+        const c = CHARS.get(song.ch), R = [c].concat(charRivals(c).slice(0, o.n + 2)).map((x) => [x, takePin(x.pins)]).filter((x) => x[1]), S = await pinInfo(R.map((x) => x[1]));
+        const F = R.filter((x) => S[x[1]]).map((x) => cface(x[0], x[1], S[x[1]])); me = F[0]; if (!me || me.id !== c.id) continue; L = F.slice(1);
       } else {
-        const a = artOf(song.artist), F = await artFaces([a].concat(artRivals(song, o.fest ? o.pool : null).slice(0, o.n + 5)), song.year, o.n + 6); me = F.find((x) => x.id === a.k); if (!me) continue; L = F.filter((x) => x !== me).slice(0, o.n - 1);
+        const a = artOf(song.artist), F = await artFaces([a].concat(artRivals(song, o.fest ? o.pool : null).slice(0, o.n + 5)), song.year, o.n + 6); me = F.find((x) => x.id === a.k); if (!me) continue; L = F.filter((x) => x !== me).slice(0, o.n + 2);
       }
     } catch (e) { if (++net >= 2) throw e; continue; }
     if (L.length < 3) continue;
-    const faces = shuffle(L.concat([me])); faces.forEach((f) => { try { new Image().src = f.u; } catch (e) {} });
+    /* pas tonen als de foto's er zijn; een foute foto die niet of te traag laadt, wordt vervangen */
+    const ok = await Promise.all([me].concat(L).map((f) => picOk(f.u, 5000))); if (!ok[0] && !(await picOk(me.u, 4000))) continue;
+    L = L.filter((f, i) => ok[i + 1]).concat(L.filter((f, i) => !ok[i + 1])).slice(0, o.n - 1);
+    const faces = shuffle(L.concat([me]));
     return { song, kind, faces, options: faces.map((f) => f.n), answer: me.n, me: faces.indexOf(me) };
   }
   if (net) throw new Error('net'); return null;
