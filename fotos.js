@@ -967,7 +967,7 @@ Sheryl Crow|21ezx.20,3m5rn.26,5ui98.27
 Tracy Chapman|8t3sp.1m,2wcq7o.1w,14q9b
 Norah Jones|1g1189.25,6h09x.28,9q96j.28,400ce.25
 Suzanne Vega|3tz8r.26,62n39.26,ij992.2c,1tlkc3.2f
-Joan Osborne|1jor0a.1u,5uceb.27,1c7m1r.2g,2wc0pn.2n
+Joan Osborne|5uceb.27,1c7m1r.2g,2wc0pn.2n
 Natalie Merchant|tyza9.2e,1aqj33.2f,1aqj7i.2f,1aqj9n.2f
 Jack Johnson|kj6ma.2c
 Damien Rice|v7q0.21,feqt.21,4n3ee.25,20qjnt.28
