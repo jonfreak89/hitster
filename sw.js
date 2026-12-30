@@ -3,7 +3,7 @@
    De liedjes (songs.js) komen meteen uit de cache; op de achtergrond wordt de nieuwste versie opgehaald. */
 const CACHE='draaitafel-v1';
 const STATIC=/^https:\/\/(unpkg\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
-const LOCAL=['songs.js','festivals.js','jonb.js','muziek.js','zalen.js','gezichten.js','fotos.js'];
+const LOCAL=['songs.js','festivals.js','jonb.js','muziek.js','zalen.js','gezichten.js','fotos.js','podium.js'];
 const isLocal=url=>url.origin===self.location.origin&&LOCAL.some(f=>url.pathname.endsWith('/'+f));
 const tell=async()=>{const cl=await self.clients.matchAll({type:'window'});cl.forEach(x=>x.postMessage({t:'dt-update'}))};
 self.addEventListener('install',e=>{self.skipWaiting();
@@ -21,7 +21,7 @@ async function netFirst(e,key,req,type){const c=await caches.open(CACHE);const h
   return (await Promise.race([net,new Promise(res=>setTimeout(()=>res(null),3000))]))||hit}
 self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);
   if(req.mode==='navigate'&&url.origin===self.location.origin){e.respondWith(netFirst(e,'page',req,'text/html; charset=utf-8'));return}
-  if(url.origin===self.location.origin&&/\/(jonb|muziek|zalen|gezichten|fotos)\.js$/.test(url.pathname)){e.respondWith(netFirst(e,url.href,url.href,'text/javascript; charset=utf-8'));return}
+  if(url.origin===self.location.origin&&/\/(jonb|muziek|podium|zalen|gezichten|fotos)\.js$/.test(url.pathname)){e.respondWith(netFirst(e,url.href,url.href,'text/javascript; charset=utf-8'));return}
   if(isLocal(url)){e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match(url.href);
     if(hit){const old=await hit.clone().text();e.waitUntil(freshLocal(url,c,old));return hit}
     const r=await freshLocal(url,c,null);return r||Response.error()})());return}
