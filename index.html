@@ -379,6 +379,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .cell b{font-size:1rem;line-height:1.12;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .cell small{font-size:.8rem;font-weight:700;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
 .bgrid.n3 .cell{aspect-ratio:.95}.bgrid.n3 .cell b{font-size:1.3rem}.bgrid.n3 .cell small{font-size:.95rem}
+.cell.press{border-color:#fff;background:rgba(255,255,255,.28)}.bgrid.fit{--ch:clamp(54px,calc((100svh - 308px)/var(--n)),130px)}.bgrid.fit .cell{aspect-ratio:auto;height:var(--ch)}.bgrid.fit.n4 .cell b{font-size:clamp(.78rem,calc(var(--ch)*.17),1rem);-webkit-line-clamp:3}.bgrid.fit.n4 .cell small{font-size:clamp(.66rem,calc(var(--ch)*.135),.8rem);-webkit-line-clamp:1}
+.bsong{min-height:2.7em;margin:2px 0 6px!important;line-height:1.3}.bsong small{color:var(--yel);font-weight:800}.cell,.opt,.btn{touch-action:manipulation}
 .cell.on{background:var(--c);border-color:#fff;color:#111}
 .cell.on small{color:#333}
 .cell.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font:900 2.4rem var(--hd);color:rgba(0,0,0,.25)}
@@ -1070,7 +1072,7 @@ buzzTip:"Herken je het? Druk zo snel mogelijk!",buzzLocked:"Fout gebuzzerd",buzz
 buzzOther:"{n} buzzerde!",buzzTeam:"Je teamgenoot {n} antwoordt…",buzzWaitSub:"Duimen maar…",buzzYou:"🔔 Jij had het! +3",
 quickAnswered:"Antwoord gegeven — even wachten…",correct:"✅ Goed!",wrongA:"❌ Fout",
 next:"Volgende ▶",again:"🔁 Nog een spel",backStart:"Terug naar start",tryAgain:"Opnieuw proberen",toEnd:"Naar de uitslag ▶",
-bingoTip:"Hoor je een nummer dat op je kaart staat? Tik het aan! Fout = 5 sec op slot.",bingoYou:"BINGO! Jij wint! 🎉",bingoOther:"BINGO voor {n}!"
+bingoTip:"Hoor je een nummer dat op je kaart staat? Tik het aan zolang het speelt! Fout = 5 sec op slot. ✗ = al voorbij.",bingoYou:"BINGO! Jij wint! 🎉",bingoGone:"Dit nummer is al voorbij. Je kunt het niet meer aantikken.",bingoLast:"Staat het op je kaart? Je kunt het nu nog aantikken!",bingoOther:"BINGO voor {n}!"
 };
 I18N.vl=Object.assign({},I18N.nl,{
 tagline:"De muziekquiz voor heel de zetel 🎶",nobody:"Nog niemand… scan de code, allez! 📱",searching:"Seffens… nummer zoeken",
@@ -1150,7 +1152,7 @@ buzzTip:"Recognise it? Press as fast as you can!",buzzLocked:"Wrong buzz",buzzLo
 buzzOther:"{n} buzzed!",buzzTeam:"Your teammate {n} is answering…",buzzWaitSub:"Fingers crossed…",buzzYou:"🔔 You got it! +3",
 quickAnswered:"Answer locked in — hang on…",correct:"✅ Right!",wrongA:"❌ Wrong",
 next:"Next ▶",again:"🔁 Play again",backStart:"Back to start",tryAgain:"Try again",toEnd:"To the results ▶",
-bingoTip:"Hear a song that's on your card? Tap it! Wrong = locked for 5 sec.",bingoYou:"BINGO! You win! 🎉",bingoOther:"BINGO for {n}!"
+bingoTip:"Hear a song that's on your card? Tap it while it plays! Wrong = locked for 5 sec. ✗ = already gone.",bingoYou:"BINGO! You win! 🎉",bingoGone:"This song has already been. You can't tap it anymore.",bingoLast:"On your card? You can still tap it now!",bingoOther:"BINGO for {n}!"
 };
 
 /* ---------- v3 vertalingen ---------- */
@@ -1900,7 +1902,7 @@ async function buildDeck(n){const out=[],spare=[];let tries=0,net=0;
   while(out.length<n&&tries<n*3){const batch=[];for(let i=0;i<Math.min(6,n-out.length);i++){const s=drawSong();if(s)batch.push(s)}
     if(!batch.length)break;tries+=batch.length;
     const r=await Promise.all(batch.map(s=>resolveTrack(s).then(d=>d&&d.preview?Object.assign(mergeSong(s,d),{rank:d.rank}):null).catch(()=>{net++;return null})));
-    r.forEach(x=>{if(!x||out.some(o=>o.key===x.key)||spare.some(o=>o.key===x.key))return;if(famous(x))out.push(x);else spare.push(x)});
+    r.forEach(x=>{const nt=z=>norm(z.title).replace(/^(de|het|een|the|a|le|la|les) /,'');if(!x||out.concat(spare).some(o=>o.key===x.key||nt(o)===nt(x)))return;if(famous(x))out.push(x);else spare.push(x)});
     if(net>=6&&!out.length&&!spare.length)throw new Error('net')}
   spare.sort((a,b)=>(b.rank||0)-(a.rank||0));while(out.length<n&&spare.length)out.push(spare.shift());
   return out}
@@ -2305,7 +2307,7 @@ async function startBingo(){const s=T.settings;T.phase='bingoload';sync();const 
   if(deck.length<size*size+2)return fail(t('errNone'));
   T.bingo={size,deck,order:shuffle(deck.map((_,i)=>i)),i:-1,sub:'play',cards:new Map(),marks:new Map(),lock:new Map(),winner:null,endAt:0};
   T.units.forEach(u=>bingoCard(u));T.phase='bingo';speak(t('sayBingoStart'));bingoNext()}
-function bingoCard(u){const B=T.bingo;if(!B||B.cards.has(u.id))return;B.cards.set(u.id,shuffle(B.deck.map((_,i)=>i)).slice(0,B.size*B.size));B.marks.set(u.id,new Set())}
+function bingoCard(u){const B=T.bingo;if(!B||B.cards.has(u.id))return;const past=new Set(B.i>=0?B.order.slice(0,B.i+1):[]),al=shuffle(B.deck.map((_,i)=>i));B.cards.set(u.id,shuffle(al.filter(i=>!past.has(i)).concat(al.filter(i=>past.has(i))).slice(0,B.size*B.size)));B.marks.set(u.id,new Set())}
 /* nummers op de kaart die al voorbij zijn gekomen maar niet aangetikt werden */
 function bingoMissed(uid){const B=T.bingo;if(!B)return[];const cl=B.cards.get(uid)||[],mk=B.marks.get(uid)||new Set();const done=new Set(B.order.slice(0,Math.max(0,B.sub==='play'?B.i:B.i+1)));return cl.map((di,i)=>done.has(di)&&!mk.has(i)?i:-1).filter(i=>i>=0)}
 function bingoNext(){const B=T.bingo;if(!B||T.phase!=='bingo')return;B.i++;if(B.i>=B.order.length)return endGame();
@@ -2313,10 +2315,13 @@ function bingoNext(){const B=T.bingo;if(!B||T.phase!=='bingo')return;B.i++;if(B.
 function bingoShow(){const B=T.bingo;if(!B||B.sub!=='play')return;B.sub='show';T.deadline=now()+SHOW_MS;setVol(.5);sync();speak(t('saySong',{t:T.cur.title,a:T.cur.artist}))}
 function hasLine(mk,n){for(let r=0;r<n;r++){let a=true,b=true;for(let c=0;c<n;c++){if(!mk.has(r*n+c))a=false;if(!mk.has(c*n+r))b=false}if(a||b)return true}
   let d1=true,d2=true;for(let k=0;k<n;k++){if(!mk.has(k*n+k))d1=false;if(!mk.has(k*n+(n-1-k)))d2=false}return d1||d2}
-function bingoMark(p,i){const B=T.bingo,u=unitOf(p);if(!B||!u||T.phase!=='bingo'||B.sub==='win')return;
+/* n = het nummer dat op de telefoon stond bij het tikken; vlak na de wissel telt een tik voor het vorige nummer nog mee */
+function bingoMark(p,i,n){const B=T.bingo,u=unitOf(p);if(!B||!u||T.phase!=='bingo'||B.sub==='win')return;
   const cardL=B.cards.get(u.id),mk=B.marks.get(u.id);if(!cardL||!Number.isInteger(i)||i<0||i>=cardL.length||mk.has(i))return;
   if(now()<(B.lock.get(u.id)||0))return;
-  if(cardL[i]===B.order[B.i]){mk.add(i);stat(p.id,'marks');credit(p.id,true,{ms:now()-T.roundStart,year:T.cur.year});u.score=mk.size;sfx('stamp');
+  const late=n===B.i&&B.i>0&&now()-T.roundStart<3000;if(late&&cardL[i]!==B.order[B.i]&&cardL[i]!==B.order[B.i-1])return;
+  if(bingoMissed(u.id).includes(i)&&!late)return;   /* al voorbij: geen straf */
+  if(cardL[i]===B.order[B.i]||(late&&cardL[i]===B.order[B.i-1])){mk.add(i);stat(p.id,'marks');credit(p.id,true,{ms:now()-T.roundStart,year:T.cur.year});u.score=mk.size;sfx('stamp');
     if(hasLine(mk,B.size)){B.winner=u.id;B.sub='win';u.score+=10;B.endAt=now()+8000;fadeOut();sfx('bingo');crowd('cheer');sync();speak(t('sayBingo',{n:uName(u)}));return}}
   else{B.lock.set(u.id,now()+5000);credit(p.id,false);sfx('wrong')}
   sync()}
@@ -2573,7 +2578,7 @@ function onMsg(conn,m,fp){
     case 'bvote':if(T.phase==='battle'&&T.battle&&T.battle.sub==='duel'&&u&&!u.out&&!T.battle.votes.has(u.id)&&(m.side===0||m.side===1)){T.battle.votes.set(u.id,{side:m.side,by:p.id,t:tnow-T.battle.startedAt});sync()}return;
     case 'buzz':doBuzz(p);return;
     case 'bans':if(T.buzz&&T.buzz.by===p.id&&T.bonusQ.options.includes(m.choice))resolveBuzz(m.choice);return;
-    case 'cell':bingoMark(p,m.i);return;
+    case 'cell':bingoMark(p,m.i,+m.n||0);return;
     case 'quick':if(T.phase==='quick'&&T.quick&&T.quick.sub==='play'&&u&&!T.quick.ans.has(u.id)&&T.quick.list[T.quick.i].q.options.includes(m.choice)){T.quick.ans.set(u.id,{c:m.choice,t:tnow-T.roundStart,by:p.id});sync()}return;
     case 'rescue':if(T.phase==='reveal'&&cm==='hitster'&&u&&u.res&&!u.res.ok&&!u.res.rescued&&u.coins>=3){u.coins-=3;insertCard(u,T.cur);u.res.rescued=true;if(isEvening())u.res.pts=addPts(u,1);sfx('coin');sync()}return;
   }
@@ -3895,7 +3900,7 @@ function phScreen(v){const me=v.me,H=me.host,u=v.unit;
   case 'quickend':return W(`<div class="hero"><div class="em">⚡</div><h2>${t('quickDone')}</h2></div><div id="rank"></div>${nextBtn()}`);
   case 'bingo':{const B=v.bingo;
     if(B.sub==='win'){const w=B.winner;return W(`<div class="hero"><div class="em">${w?w.emoji:'🎉'}</div><h2>${w&&w.me?t('bingoYou'):t('bingoOther',{n:esc(w?w.name:'')})}</h2></div>${nextBtn(t('toEnd'))}`)}
-    return W(`<div class="row"><b style="flex:1">🎱 ${t('songN',{i:B.i,n:B.n})}</b></div><div class="pbarw"><div id="pbar"></div></div><p class="small">${t('bingoTip')}</p><div id="bgrid" class="bgrid n${B.size}" style="--n:${B.size}"></div><p id="bsong" class="center"></p>${H?`<div class="hostctl"><button class="btn ghost" data-act="next">⏭ ${t('skipSong')}</button></div>`:''}`)}
+    return W(`<div class="row"><b style="flex:1">🎱 ${t('songN',{i:B.i,n:B.n})}</b></div><div class="pbarw"><div id="pbar"></div></div><p id="bsong" class="center bsong"></p><div id="bgrid" class="bgrid fit n${B.size}" style="--n:${B.size}"></div>${H?`<div class="hostctl"><button class="btn ghost" data-act="next">⏭ ${t('skipSong')}</button></div>`:''}`)}
   case 'end':{const rk=v.ranking||[];const w=rk[0];let title;
     if(v.play==='coop')title=v.coopWon?t('coopWin'):t('coopLose');else title=w?(v.unit&&w.id===v.unit.id?t('youWin'):t('wins',{n:esc(w.name)})):t('end');
     const rec=v.record?`<p class="center">${t('scoreN',{n:v.record.score})} · ${v.record.isNew?t('newRecord'):t('record',{n:v.record.old})}</p>`:'';
@@ -3988,8 +3993,10 @@ function phUpdate(v){const me=v.me,u=v.unit;const set=(id,h)=>{const e=document.
   if(rk)set('rank',rk.map((x,i)=>`<div class="rankrow" style="--c:${x.color};animation-delay:${(i*.08).toFixed(2)}s"><span class="pos">${i+1}</span><span>${x.emoji}</span><span class="n">${esc(x.name)}${x.out?' 💀':''}</span><span>${v.baseMode==='board'?'📍':v.cardMode?'🃏':'⭐'} ${x.score}</span>${v.cardMode?`<span class="gold">🪙 ${x.coins}</span>`:''}</div>`).join(''));
   if(v.awards)set('awl',v.awards.length?v.awards.map((a,i)=>`<div class="awardrow ${a.pid===me.id?'mine':''}" style="--c:${a.color};animation-delay:${(i*.12).toFixed(2)}s"><span class="ae">${a.em}</span><div><b>${esc(a.title)}</b><small>${a.emoji} ${esc(a.name)} · ${esc(a.d)}</small></div></div>`).join(''):`<p>${t('awardsNone')}</p>`);
   if(v.bingo){const B=v.bingo;const mk=new Set(B.marks),ms=new Set(B.missed||[]);const col=u?u.color:'#ffd23f';
-    set('bgrid',B.cells.map((c,i)=>`<button class="cell ${mk.has(i)?'on':ms.has(i)?'miss':''} ${mk.has(i)&&!P.prevMarks.has(i)?'just':''}" style="--c:${col}" data-act="cell" data-i="${i}" ${mk.has(i)||ms.has(i)?'disabled':''}><b>${esc(c.title)}</b><small>${esc(c.artist)}</small></button>`).join('')+'<div id="block"></div>');
-    P.prevMarks=mk;set('bsong',B.song?`${t('thatWas')} <b>${esc(B.song.title)}</b> — ${esc(B.song.artist)}`:'');updLock()}
+    /* de vakjes blijven staan (anders kan een tik verloren gaan terwijl iemand anders iets aantikt); alleen hun uitzicht verandert */
+    const g=document.getElementById('bgrid');if(g){const gk=JSON.stringify(B.cells);if(g._k!==gk){g._k=gk;g.innerHTML=B.cells.map((c,i)=>`<button class="cell" style="--c:${col}" data-act="cell" data-i="${i}"><b>${esc(c.title)}</b><small>${esc(c.artist)}</small></button>`).join('')+'<div id="block"></div>'}
+      g.querySelectorAll('.cell').forEach((e,i)=>{const on=mk.has(i),c='cell'+(on?' on':ms.has(i)?' miss':'')+(on&&(!P.prevMarks.has(i)||(e.classList.contains('just')&&now()-(e._t||0)<600))?' just':'');if(on&&!P.prevMarks.has(i))e._t=now();if(e.className!==c)e.className=c})}
+    P.prevMarks=mk;set('bsong',B.song?`${t('thatWas')} <b>${esc(B.song.title)}</b> — ${esc(B.song.artist)}${B.sub==='show'?`<br><small>${t('bingoLast')}</small>`:''}`:`<span class="small">${t('bingoTip')}</span>`);updLock()}
   if(v.phase==='lobby'||v.phase==='boot')lobbyUpdate(v);
   const pp=document.getElementById('ppos');if(pp&&u)pp.textContent=(u.pos||0)+1;
   updPausePhone(v)}
@@ -3997,11 +4004,11 @@ function updLock(){const b=document.getElementById('block');if(!b)return;const r
 function renderPhone(){if(MODE!=='phone')return;const app=$('#app');if(!app)return;
   if(!P.joined){LANG=P.lang;P.key='';app.innerHTML=joinHTML();return}
   const v=P.v;LANG=v.lang;const k=phKey(v);
-  if(k!==P.key){P.key=k;P.sel=null;app.innerHTML=phScreen(v);window.scrollTo(0,0);if(v.phase!=='bingo')P.prevMarks=new Set();
+  if(k!==P.key){P.key=k;P.sel=null;const same=P.lastPh==='bingo'&&v.phase==='bingo';if(same)P.keepY=window.scrollY;P.lastPh=v.phase;app.innerHTML=phScreen(v);if(!same)window.scrollTo(0,0);if(v.phase!=='bingo')P.prevMarks=new Set();
     if(v.phase==='round'&&v.typ&&v.typ.tries>0){const ti=document.getElementById('tyin');if(ti&&ti.focus)try{ti.focus()}catch(e){}}
     if(v.phase==='round'&&v.mode==='order')updOrd(v);haptic(v)}
   try{document.body.classList.toggle('wizmode',v.phase==='lobby'&&!!v.me.host)}catch(e){}
-  phUpdate(v)}
+  phUpdate(v);if(P.keepY!=null){window.scrollTo(0,P.keepY);P.keepY=null}}
 function pushSettings(s){const v=P.v;const prevMode=v.settings&&v.settings.mode;v.settings=s;if(s.mode!==prevMode){v.mode=s.mode;v.baseMode=s.mode}v.play=s.play;v.teams=s.teams;v.pool=localPool(s);if(s.lang!==v.lang||s.theme!==v.theme){v.lang=s.lang;v.theme=s.theme;applyTheme(s.theme);P.key=''}renderPhone();send({t:'settings',settings:s})}
 function setYear(y){P.ypick=Math.max(YEAR_MIN+10,Math.min(CURY,Math.round(y)));const b=document.getElementById('ybig');if(b)b.textContent=P.ypick;const r=document.getElementById('yrange');if(r)r.value=P.ypick;draft({t:'year',year:P.ypick})}
 function setVpos(x){P.vpos=Math.max(0,Math.min(100,Math.round(x)));const g=document.getElementById('pguess');if(g)g.style.left=P.vpos+'%';draft({t:'vguess',pos:P.vpos})}
@@ -4062,7 +4069,8 @@ function phoneClick(e){keepAwake();const b=e.target.closest&&e.target.closest('[
   case 'vsend':send({t:'vguess',pos:P.vpos});b.disabled=true;return;
   case 'hl':send({t:'hl',dir:b.dataset.v});lockOpts(b);return;
   case 'buzz':send({t:'buzz'});buzz(80);return;
-  case 'cell':if(now()<P.lockUntil)return;send({t:'cell',i:+b.dataset.i});return;
+  case 'cell':{const B=v&&v.bingo,i=+b.dataset.i;if(!B||now()<P.lockUntil||b.classList.contains('on'))return;if(b.classList.contains('miss')){toast('✗ '+t('bingoGone'));return}
+    b.classList.add('press');setTimeout(()=>b.classList.remove('press'),350);send({t:'cell',i,n:B.i});return}
   case 'rescue':send({t:'rescue'});b.disabled=true;return;
   case 'team':send({t:'team',team:b.dataset.v});v.me.team=b.dataset.v;phUpdate(v);return;
   case 'shuffle':send({t:'shuffle'});return;
